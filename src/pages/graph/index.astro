@@ -1,0 +1,262 @@
+---
+import { withBase } from '../../lib/paths';
+import Base from '../../layouts/Base.astro';
+import { loadCatalog, url } from '../../lib/catalog';
+import { buildGraph, type NodeKind } from '../../lib/graph';
+import { RELATION_KIND } from '../../lib/vocab';
+import { USE_ORDER } from '../../lib/relations';
+
+const catalog = await loadCatalog();
+const graph = buildGraph({ ...catalog, href: url });
+// Escape "<" so entry text can never close the JSON script element.
+const json = JSON.stringify(graph).replace(/</g, '\\u003c');
+
+const KINDS: { kind: NodeKind; label: string; swatch: string }[] = [
+  { kind: 'organ', label: 'Organ', swatch: 'rounded-full bg-ink' },
+  { kind: 'disease', label: 'Disease', swatch: 'rounded-full bg-eosin' },
+  { kind: 'task', label: 'Clinical task', swatch: 'rounded-sm bg-eosin-soft border border-eosin' },
+  { kind: 'family', label: 'Task family', swatch: 'rotate-45 bg-paper-2 border border-ink-3' },
+  { kind: 'dataset', label: 'Dataset', swatch: 'bg-hema' },
+  { kind: 'method', label: 'Method', swatch: 'rounded-full bg-moss' },
+];
+const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a, b) => a.label.localeCompare(b.label));
+---
+
+<Base title="Graph" description="Interactive map of how organs, diseases, tasks, datasets and methods in the atlas link to each other.">
+  <div class="wrap pt-12">
+    <p class="eyebrow">Explore</p>
+    <h1 class="mt-2 text-4xl md:text-5xl">Graph</h1>
+    <p class="mt-4 max-w-2xl text-ink-2">
+      Every verified entry and the links between them. Select a node to see its neighbours; method–dataset lines are coloured
+      by how the dataset was used. The same information is listed on the <a href={withBase('/organs/')}>Organs</a>, <a href={withBase('/tasks/')}>Tasks</a>, <a href={withBase('/datasets/')}>Datasets</a> and <a href={withBase('/methods/')}>Methods</a> pages.
+    </p>
+
+    <form class="mt-8 grid gap-4 border-y border-rule py-4 text-sm md:grid-cols-[1fr_1fr_16rem]" data-graph-controls>
+      <fieldset>
+        <legend class="field-label">Show entries</legend>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+          {KINDS.map((k) => (
+            <label class="inline-flex items-center gap-2">
+              <input type="checkbox" name="kind" value={k.kind} checked />
+              <span class={`inline-block h-3 w-3 ${k.swatch}`} aria-hidden="true"></span>
+              {k.label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <fieldset>
+        <legend class="field-label">Show method–dataset relations</legend>
+        <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
+          {USE_ORDER.map((u) => (
+            <label class="inline-flex items-center gap-2">
+              <input type="checkbox" name="use" value={u} checked />
+              <span class="inline-block w-5 shrink-0 border-t-2" data-use-swatch={u} aria-hidden="true"></span>
+              {RELATION_KIND[u].short}
+            </label>
+          ))}
+        </div>
+      </fieldset>
+      <label class="block">
+        <span class="field-label">Go to entry</span>
+        <select name="focus" class="mt-2 w-full border border-rule-strong bg-card px-2 py-1.5">
+          <option value="">Choose…</option>
+          {KINDS.map((k) => (
+            <optgroup label={k.label}>
+              {byKind(k.kind).map((n) => <option value={n.id}>{n.label}</option>)}
+            </optgroup>
+          ))}
+        </select>
+      </label>
+    </form>
+
+    <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_20rem]">
+      <div
+        data-graph
+        class="h-[70vh] min-h-[26rem] border border-rule bg-card"
+        aria-label="Graph of atlas entries. Use the Go to entry list to select a node with the keyboard."
+        role="img"
+      >
+      </div>
+      <aside class="self-start border-l border-rule pl-6 text-sm" aria-live="polite" data-graph-panel>
+        <p class="text-ink-3" data-empty>Select a node, or choose one from the list, to see what it links to.</p>
+        <div hidden data-detail>
+          <p class="eyebrow" data-kind></p>
+          <h2 class="mt-1 text-2xl" data-title></h2>
+          <p class="mt-2 text-ink-2" data-summary></p>
+          <a class="btn mt-4" data-href>Open page</a>
+          <p class="field-label mt-6">Linked entries</p>
+          <ul class="mt-2 space-y-1" data-links></ul>
+        </div>
+      </aside>
+    </div>
+  </div>
+
+  <script type="application/json" id="graph-data" set:html={json} />
+</Base>
+
+<script>
+  import cytoscape from 'cytoscape';
+  import type { GraphEdge, GraphNode } from '../../lib/graph';
+  import { RELATION_KIND } from '../../lib/vocab';
+  import { USE_ORDER } from '../../lib/relations';
+
+  const el = document.querySelector<HTMLElement>('[data-graph]')!;
+  const form = document.querySelector<HTMLFormElement>('[data-graph-controls]')!;
+  const panel = document.querySelector<HTMLElement>('[data-graph-panel]')!;
+  const { nodes, edges } = JSON.parse(document.getElementById('graph-data')!.textContent!) as {
+    nodes: GraphNode[];
+    edges: GraphEdge[];
+  };
+
+  const css = getComputedStyle(document.documentElement);
+  const c = (name: string) => css.getPropertyValue(`--color-${name}`).trim();
+  const USE_COLOR = { evaluation: c('hema'), 'fine-tuning': c('eosin'), pretraining: c('amber'), background: c('ink-3') };
+  const USE_LINE = { evaluation: 'solid', 'fine-tuning': 'solid', pretraining: 'dashed', background: 'dotted' } as const;
+  const KIND_LABEL = { organ: 'Organ', disease: 'Disease', task: 'Clinical task', family: 'Task family', dataset: 'Dataset', method: 'Method' };
+  document.querySelectorAll<HTMLElement>('[data-use-swatch]').forEach((s) => {
+    const u = s.dataset.useSwatch as keyof typeof USE_COLOR;
+    s.style.borderColor = USE_COLOR[u];
+    s.style.borderTopStyle = USE_LINE[u];
+  });
+  // Strongest recorded use decides the line style.
+  const topUse = (e: GraphEdge) => USE_ORDER.find((u) => e.uses?.includes(u));
+
+  const cy = cytoscape({
+    container: el,
+    elements: [
+      ...nodes.map((n) => ({ group: 'nodes' as const, data: { ...n } })),
+      ...edges.map((e) => ({ group: 'edges' as const, data: { ...e, top: topUse(e) ?? '' } })),
+    ],
+    minZoom: 0.3,
+    maxZoom: 3,
+    style: [
+      {
+        selector: 'node',
+        style: {
+          label: 'data(label)',
+          'font-family': css.getPropertyValue('font-family'),
+          'font-size': 14,
+          color: c('ink'),
+          'text-valign': 'bottom',
+          'text-margin-y': 4,
+          'text-wrap': 'wrap',
+          'text-max-width': '110px',
+          width: 16,
+          height: 16,
+          'border-width': 1,
+          'border-color': c('card'),
+        },
+      },
+      { selector: 'node[kind="organ"]', style: { 'background-color': c('ink'), width: 30, height: 30, 'font-size': 17, 'font-weight': 600 } },
+      { selector: 'node[kind="disease"]', style: { 'background-color': c('eosin'), width: 20, height: 20 } },
+      { selector: 'node[kind="task"]', style: { shape: 'round-rectangle', 'background-color': c('eosin-soft'), 'border-color': c('eosin') } },
+      { selector: 'node[kind="family"]', style: { shape: 'diamond', 'background-color': c('paper-2'), 'border-color': c('ink-3'), width: 22, height: 22 } },
+      { selector: 'node[kind="dataset"]', style: { shape: 'rectangle', 'background-color': c('hema') } },
+      { selector: 'node[kind="method"]', style: { 'background-color': c('moss'), width: 13, height: 13 } },
+      { selector: 'edge', style: { width: 1, 'line-color': c('rule-strong'), 'curve-style': 'bezier' } },
+      { selector: 'edge[kind="built-for"]', style: { 'line-style': 'dashed', 'line-color': c('rule') } },
+      ...USE_ORDER.map((u) => ({
+        selector: `edge[top="${u}"]`,
+        style: { width: u === 'evaluation' ? 2 : 1.5, 'line-color': USE_COLOR[u], 'line-style': USE_LINE[u] } as const,
+      })),
+      { selector: '.faded', style: { opacity: 0.12 } },
+      { selector: 'node:selected', style: { 'border-width': 3, 'border-color': c('hema-2') } },
+      { selector: '.hidden', style: { display: 'none' } },
+    ],
+  });
+
+  // Rings by kind give a stable start; cose then pulls linked entries together.
+  const LOOSE = new Set(['built-for', 'broader']);
+  const RING = { organ: 0, disease: 1, task: 2, family: 2, dataset: 3, method: 4 };
+  cy.layout({ name: 'concentric', concentric: (n) => 5 - RING[n.data('kind') as keyof typeof RING], levelWidth: () => 1, animate: false }).run();
+  cy.layout({ name: 'cose', randomize: false, animate: false, nodeRepulsion: () => 60000,
+    nodeOverlap: 20,
+    // Family edges link almost every method; keep them long and weak so they don't collapse everything into one knot.
+    idealEdgeLength: (e) => (LOOSE.has(e.data('kind')) ? 180 : 80),
+    edgeElasticity: (e) => (LOOSE.has(e.data('kind')) ? 600 : 100) }).run();
+
+  const detail = panel.querySelector<HTMLElement>('[data-detail]')!;
+  const empty = panel.querySelector<HTMLElement>('[data-empty]')!;
+  const focusSelect = form.elements.namedItem('focus') as HTMLSelectElement;
+
+  function edgeText(e: GraphEdge, otherIsTarget: boolean) {
+    if (e.kind === 'relation') return (e.uses ?? []).map((u) => RELATION_KIND[u].short).join(', ');
+    if (e.kind === 'built-for') return otherIsTarget ? 'built for' : 'method built for this';
+    if (e.kind === 'broader') return otherIsTarget ? 'task family' : 'clinical task in family';
+    return '';
+  }
+
+  function select(id: string) {
+    const n = cy.getElementById(id);
+    if (n.empty()) return clear();
+    const hood = n.closedNeighborhood();
+    cy.elements().addClass('faded').unselect();
+    hood.removeClass('faded');
+    n.select();
+    cy.animate({ center: { eles: n }, duration: 250 });
+    const d = n.data() as GraphNode;
+    detail.hidden = false;
+    empty.hidden = true;
+    detail.querySelector('[data-kind]')!.textContent = KIND_LABEL[d.kind];
+    detail.querySelector('[data-title]')!.textContent = d.title;
+    detail.querySelector('[data-summary]')!.textContent = d.summary;
+    detail.querySelector<HTMLAnchorElement>('[data-href]')!.href = d.href;
+    const list = detail.querySelector('[data-links]')!;
+    list.replaceChildren(
+      ...n.connectedEdges().map((e) => {
+        const ed = e.data() as GraphEdge;
+        const otherIsTarget = ed.source === id;
+        const other = cy.getElementById(otherIsTarget ? ed.target : ed.source).data() as GraphNode;
+        const li = document.createElement('li');
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'text-left text-hema underline decoration-rule underline-offset-2 hover:decoration-hema';
+        b.textContent = other.label;
+        b.addEventListener('click', () => select(other.id));
+        const note = edgeText(ed, otherIsTarget);
+        li.append(b, ...(note ? [` · ${note}`] : []), document.createTextNode(` (${KIND_LABEL[other.kind].toLowerCase()})`));
+        return li;
+      }),
+    );
+    focusSelect.value = id;
+    const u = new URL(location.href);
+    u.searchParams.set('node', id);
+    history.replaceState(null, '', u);
+  }
+
+  function clear() {
+    cy.elements().removeClass('faded').unselect();
+    detail.hidden = true;
+    empty.hidden = false;
+    focusSelect.value = '';
+    const u = new URL(location.href);
+    u.searchParams.delete('node');
+    history.replaceState(null, '', u);
+  }
+
+  function applyFilters() {
+    const kinds = new Set(new FormData(form).getAll('kind'));
+    const uses = new Set(new FormData(form).getAll('use'));
+    cy.batch(() => {
+      cy.nodes().forEach((n) => {
+        n.toggleClass('hidden', !kinds.has(n.data('kind')));
+      });
+      cy.edges('[kind="relation"]').forEach((e) => {
+        e.toggleClass('hidden', !(e.data('uses') as string[]).some((u) => uses.has(u)));
+      });
+    });
+  }
+
+  cy.on('tap', 'node', (ev) => select(ev.target.id()));
+  cy.on('tap', (ev) => {
+    if (ev.target === cy) clear();
+  });
+  form.addEventListener('change', (ev) => {
+    if (ev.target === focusSelect) return focusSelect.value ? select(focusSelect.value) : clear();
+    applyFilters();
+  });
+  form.addEventListener('submit', (ev) => ev.preventDefault());
+
+  const start = new URLSearchParams(location.search).get('node');
+  if (start) select(start);
+</script>
