@@ -89,6 +89,48 @@ datasets:
     evidence: phikon-supplement
     note: >-
       "TCGA-BRCA[Hist]" (IDC vs ILC; 938 patients, 1,001 slides, 79.8% IDC, supplement Table D1): ABMIL on frozen features, 5 x 5 nested cross-validation within TCGA, no external test. Supplement Table F1: AUC 96.2 ± 1.5. TCGA-BRCA is also in the pretraining set; the paper does not discuss this overlap.
+  - dataset: bach
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): BACH 0.722.
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Crc 0.936.
+  - dataset: mhist
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Mhist 0.799.
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Pcam 0.922.
+  - dataset: camelyon16
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Cam16 0.797.
+  - dataset: panda
+    use: evaluation
+    task: gleason-grading
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Panda 0.640.
+  - dataset: bcnb
+    use: evaluation
+    task: breast-receptor-status
+    evidence: phikon2-preprint
+    note: >-
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): BCNB ER 0.803, PR 0.780, HER2 0.699 (heads trained on TCGA-BRCA).
 limitations:
   - value: Trained on TCGA tiles, so evaluations on TCGA cohorts can overlap with pretraining data.
     source: phikon-model-card
@@ -122,5 +164,15 @@ sources:
   - key: phikon-supplement
     title: "Filiot et al. Scaling self-supervised learning for histopathology with masked image modeling. medRxiv supplementary material (media-1.pdf, v3 path)"
     url: https://www.medrxiv.org/content/medrxiv/early/2024/12/18/2023.07.21.23292757/DC1/embed/media-1.pdf
+    kind: preprint
+    accessed: 2026-11-28
+  - key: h0mini-preprint
+    title: "Filiot et al. Distilling foundation models for robust and efficient models in digital pathology. arXiv 2501.16239v3"
+    url: https://arxiv.org/abs/2501.16239v3
+    kind: preprint
+    accessed: 2026-11-28
+  - key: phikon2-preprint
+    title: "Filiot et al. Phikon-v2, a large and public feature extractor for biomarker prediction. arXiv 2409.09173v1"
+    url: https://arxiv.org/abs/2409.09173v1
     kind: preprint
     accessed: 2026-11-28

@@ -1,15 +1,20 @@
 ---
 id: colorectum
 title: Colorectum
-tagline: Patch-level tissue classification on H&E, with a training set and an independent test set released together.
+tagline: Patch-level tissue classification of cancer resections, and polyp typing on a small, noisily labelled benchmark.
 featured: false
 summary: >-
-  Colorectal pathology enters the atlas through tissue-type classification of small H&E patches.
-  NCT-CRC-HE-100K and CRC-VAL-HE-7K were released together as a training set and a test set from
-  different patients, and many pathology encoders report results on that pair.
+  Colorectal pathology enters the atlas through two patch-level tasks. Tissue-type classification uses
+  NCT-CRC-HE-100K and CRC-VAL-HE-7K, released together as a training set and a test set from different
+  patients; polyp classification uses MHIST, hyperplastic polyp vs sessile serrated adenoma.
 review_status: verified
-last_verified: 2026-11-20
+last_verified: 2026-11-28
 sources:
+  - key: mhist-paper
+    title: "Wei J. et al. A Petri Dish for Histopathology Image Analysis. AIME 2021 (arXiv 2101.12355 v2)"
+    url: https://arxiv.org/abs/2101.12355v2
+    kind: preprint
+    accessed: 2026-11-28
   - key: zenodo-crc
     title: "Kather J. N., Halama N., Marx A. 100,000 histological images of human colorectal cancer and healthy tissue. Zenodo, v0.1 (2018)"
     url: https://doi.org/10.5281/zenodo.1214456
@@ -35,3 +40,9 @@ different patients, and the release itself suggests that use.
 Before comparing numbers across papers, check two things the cards below record: whether a model
 used the colour-normalised or the unnormalised training images, and whether it reports balanced
 accuracy, since the classes are only roughly balanced.
+
+**Polyp classification** is a different question: is a colorectal polyp hyperplastic or a sessile
+serrated adenoma, which needs earlier follow-up? MHIST packs it into 3,152 small patches with a fixed
+train / test split. Its labels are majority votes of seven pathologists who often disagree, so the
+ceiling on any score is lower than it looks, and the images cannot be traced back to slides or
+patients.

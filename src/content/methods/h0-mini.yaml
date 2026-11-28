@@ -64,6 +64,12 @@ datasets:
     evidence: h0mini-preprint
     note: >-
       Training cohort only for ER, PR (and HER2): logistic regression on mean-pooled tile features trained on 1,109 TCGA-BRCA slides and tested on private cohorts (CLB, GR, CuriMeta) that are not catalogued (Section 2.2; Table 4, e.g. ER AUC 0.95 on CLB).
+  - dataset: mhist
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: h0mini-preprint
+    note: >-
+      arXiv v3 Table 1 (caption above the table), "Mhist" column: balanced accuracy 0.790. eva benchmark with [CLS] embeddings; the paper does not give the eva version, split or head.
 limitations:
   - value: Pretraining tiles come from TCGA, so downstream TCGA-based evaluations can overlap with pretraining.
     source: h0mini-preprint

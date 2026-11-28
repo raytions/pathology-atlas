@@ -9,11 +9,17 @@ summary: >-
   A binary patch-level task on polyp tissue, separate from nine-class tissue typing of cancer
   resections: the labels describe a polyp type, not a tissue component, and reference labels are
   themselves uncertain because pathologists disagree on many images.
-review_status: draft
+review_status: verified
+last_verified: 2026-11-28
 sources:
   - key: mhist-paper
     title: "Wei J. et al. A Petri Dish for Histopathology Image Analysis. AIME 2021 (arXiv 2101.12355 v2)"
     url: https://arxiv.org/abs/2101.12355v2
     kind: preprint
-    accessed: 2026-11-21
+    accessed: 2026-11-28
     note: Defines the HP vs SSA task (Section 3.1). The "predominant histological pattern" wording is from the MHIST project page.
+  - key: mhist-site
+    title: "MHIST: A Minimalist Histopathology Image Analysis Dataset (BMIRDS project page)"
+    url: https://bmirds.github.io/MHIST/
+    kind: official-site
+    accessed: 2026-11-28

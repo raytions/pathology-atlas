@@ -105,6 +105,24 @@ datasets:
     evidence: conch-preprint
     note: >-
       "TCGA BRCA" IDC vs ILC (1,048 diagnostic slides: 837 IDC, 211 ILC). Zero-shot on a 150-slide balanced test subset: arXiv v2 Table 1 (prompt ensembling, balanced accuracy 0.840) and Table 8 (without). Supervised ABMIL on frozen features, trained on 881 slides from patients not in the test set and tested on the same 150: Table 15 (balanced accuracy 0.847). No external test.
+  - dataset: bcnb
+    use: evaluation
+    task: breast-receptor-status
+    evidence: phikon2-preprint
+    note: >-
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): BCNB ER 0.835, PR 0.782, HER2 0.700 (heads trained on TCGA-BRCA).
+  - dataset: panda
+    use: evaluation
+    task: gleason-grading
+    evidence: phikon2-preprint
+    note: >-
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): PANDA ISUP 0.922 (authors' own case-stratified split).
+  - dataset: camelyon16
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: phikon2-preprint
+    note: >-
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): CAMELYON16 0.981 (official split).
 limitations:
   - value: The publicly released weights omit the multimodal (captioning) decoder; the README states that the image and text encoders are intact.
     source: conch-repo
@@ -137,3 +155,8 @@ sources:
     url: https://github.com/mahmoodlab/CONCH
     kind: repository
     accessed: 2026-11-20
+  - key: phikon2-preprint
+    title: "Filiot et al. Phikon-v2, a large and public feature extractor for biomarker prediction. arXiv 2409.09173v1"
+    url: https://arxiv.org/abs/2409.09173v1
+    kind: preprint
+    accessed: 2026-11-28

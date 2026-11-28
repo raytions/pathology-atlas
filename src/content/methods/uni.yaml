@@ -134,6 +134,24 @@ datasets:
     evidence: uni-preprint
     note: >-
       "BRCA subtyping based on BACH (4 classes)": linear probe on frozen features, one label-stratified 80:20 split of the 400 Part A training images (320:80), no stain normalisation, at four image resolutions. arXiv v1 Extended Data Table 31 (caption below the table): balanced accuracy 0.925 at 224 px, 0.950 at 448 px; SimpleShot and KNN in Extended Data Table 32.
+  - dataset: mhist
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Mhist 0.844.
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Pcam 0.936.
+  - dataset: bcnb
+    use: evaluation
+    task: breast-receptor-status
+    evidence: phikon2-preprint
+    note: >-
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): BCNB ER 0.876, PR 0.816, HER2 0.736 (heads trained on TCGA-BRCA).
 limitations:
   - value: Pretraining data (Mass-100K) comes mostly from private BWH / MGH collections plus public GTEx slides and is not released, so pretraining cannot be reproduced end to end.
     source: uni-model-card
@@ -164,3 +182,13 @@ sources:
     kind: preprint
     accessed: 2026-11-20
     note: Preprint of the Nature Medicine paper; used for the CRC-100K table numbers. The Nature Methods (open copy PMC11403354) describe the same protocol.
+  - key: h0mini-preprint
+    title: "Filiot et al. Distilling foundation models for robust and efficient models in digital pathology. arXiv 2501.16239v3"
+    url: https://arxiv.org/abs/2501.16239v3
+    kind: preprint
+    accessed: 2026-11-28
+  - key: phikon2-preprint
+    title: "Filiot et al. Phikon-v2, a large and public feature extractor for biomarker prediction. arXiv 2409.09173v1"
+    url: https://arxiv.org/abs/2409.09173v1
+    kind: preprint
+    accessed: 2026-11-28

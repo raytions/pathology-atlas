@@ -34,7 +34,9 @@ test('colorectum topic -> task -> CRC-VAL-HE-7K -> model evidence rows', { skip:
     assert.ok(table.test(row), `${m} CRC row shows the evidence location`);
     assert.ok(mp.includes(`id="src-${src}"`), `${m} evidence source is listed on the page`);
   }
-  assert.ok(!/data-method="h-optimus-0" data-uses="evaluation"/.test(ds), 'H-optimus-0 has no CRC relation (conflicting description)');
+  // H-optimus-0's own README describes this test set inconsistently, so its CRC row may only cite a third-party source.
+  const hoRow = page('methods/h-optimus-0').match(new RegExp(`<tr id="${anchor}"[\\s\\S]*?</tr>`))?.[0];
+  assert.ok(!hoRow || !hoRow.includes('href="#src-hoptimus0-readme"'), 'H-optimus-0 CRC row does not cite its own README');
 });
 
 test('dataset cards show verified patch counts', { skip: !existsSync(join(dist, 'organs')) && 'dist/ not built' }, () => {
@@ -53,8 +55,9 @@ test('the four models from #8 are public', { skip: !existsSync(join(dist, 'metho
   }
 });
 
-test('draft colorectal polyp path stays off the public build', { skip: !existsSync(join(dist, 'organs')) && 'dist/ not built' }, () => {
+test('colorectal polyp path is public and linked from the colorectum topic', { skip: !existsSync(join(dist, 'organs')) && 'dist/ not built' }, () => {
   for (const p of ['datasets/mhist', 'tasks/colorectal-polyp-classification', 'diseases/colorectal-polyps', 'methods/kather2019-vgg19']) {
-    assert.ok(!existsSync(join(dist, p, 'index.html')), `${p} is draft and not built`);
+    assert.ok(existsSync(join(dist, p, 'index.html')), `${p} is built`);
   }
+  assert.ok(linksTo(page('organs/colorectum'), '/tasks/colorectal-polyp-classification/'), 'colorectum topic links the polyp task');
 });

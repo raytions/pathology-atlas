@@ -71,6 +71,12 @@ datasets:
     note: >-
       External test for the TCGA-BRCA-trained heads (Table 5: 1,033 BCNB slides per marker). Launch note
       Table 2, rows "BCNB", AUC: HER2 0.683 (SD 0.007), ER 0.903 (0.005), PR 0.854 (0.008).
+  - dataset: mhist
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: hoptimus1-launch-note
+    note: >-
+      Launch note Table 3, MHIST column: linear probe on the official 2,175 / 977 split, accuracy 0.835 (SD 0.001).
 limitations:
   - value: No full paper; the technical description is a conference abstract plus a company blog post, and the pretraining data is proprietary.
     source: hoptimus1-aacr-abstract
@@ -79,8 +85,6 @@ limitations:
 review_status: verified
 last_verified: 2026-11-28
 reviewer_notes: >-
-  MHIST (launch note Table 3, linear probe on the official 2,175 / 977 split, accuracy 0.835) is not
-  recorded while the MHIST entry is a draft.
   Successor in the same family as h-optimus-0 (the Bioptimus docs call H-optimus-0 "the previous
   generation"); kept as a separate entry because architecture size is the same but training data
   (1M+ vs 500k+ slides) and licence (CC BY-NC-ND 4.0 vs Apache 2.0) differ. No supersedes field is

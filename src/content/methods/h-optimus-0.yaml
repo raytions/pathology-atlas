@@ -63,6 +63,42 @@ datasets:
     evidence: hoptimus0-readme
     note: >-
       Training cohort only for HER2: ABMIL on frozen features trained on 1,087 TCGA-BRCA slides and tested on 192 Yale HER2 cases, which are not catalogued (README, "HER2 prediction in breast cancer"; AUC 0.828).
+  - dataset: mhist
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: hoptimus0-readme
+    note: >-
+      Tile-level linear probe on the official train / test split, test-set accuracy 0.828 (SD 0.005, mean of three runs) in the README tile-level table.
+  - dataset: bach
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): BACH 0.758 (row "H0").
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Pcam 0.942 (row "H0").
+  - dataset: panda
+    use: evaluation
+    task: gleason-grading
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Panda 0.645 (row "H0").
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: virchow2-preprint
+    note: >-
+      Third-party result, reported by the Virchow2 authors (Paige), not by this model's authors. arXiv v3 Table 2 (linear probe on frozen embeddings, weighted F1, CLS+mean): CRC 96.9, CRC no-norm 92.6.
+  - dataset: bcnb
+    use: evaluation
+    task: breast-receptor-status
+    evidence: phikon2-preprint
+    note: >-
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): BCNB ER 0.872, PR 0.836, HER2 0.697 (heads trained on TCGA-BRCA).
 limitations:
   - value: No peer-reviewed paper; the GitHub release README is the main technical description, and the training data is proprietary.
     source: hoptimus0-readme
@@ -90,5 +126,15 @@ sources:
   - key: phikon2-preprint
     title: "Filiot et al. Phikon-v2, a large and public feature extractor for biomarker prediction. arXiv 2409.09173v1 (2024)"
     url: https://arxiv.org/abs/2409.09173v1
+    kind: preprint
+    accessed: 2026-11-28
+  - key: h0mini-preprint
+    title: "Filiot et al. Distilling foundation models for robust and efficient models in digital pathology. arXiv 2501.16239v3"
+    url: https://arxiv.org/abs/2501.16239v3
+    kind: preprint
+    accessed: 2026-11-28
+  - key: virchow2-preprint
+    title: "Zimmermann et al. Virchow2: scaling self-supervised mixed magnification models in pathology. arXiv 2408.00738v3"
+    url: https://arxiv.org/abs/2408.00738v3
     kind: preprint
     accessed: 2026-11-28

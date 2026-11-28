@@ -52,32 +52,27 @@ limitations:
     source: mhist-paper
   - value: Single institution and a single scanner model.
     source: mhist-paper
-  - value: Images were shuffled and stripped of metadata, so patient- or slide-level analyses are not possible.
+  - value: Images were shuffled and stripped of metadata; links from patches to slides or patients are not released.
     source: mhist-paper
-review_status: draft
+review_status: verified
+last_verified: 2026-11-28
 reviewer_notes: >-
-  Results on MHIST are reported by catalogued models, but they are not linked yet because those
-  models are verified and a verified entry may not link to a draft. To add once MHIST is verified,
-  each checked against its source: H-optimus-0 (README tile-level table, MHIST row; appendix says
-  official train / test split, linear probe, mean over three runs), H0-mini (arXiv v3 Table 1,
-  "Mhist" column, via the eva mapping), Virchow2 (arXiv v3 Table 2, out-of-distribution tile-level tasks;
-  10% of training held out for validation) and Virchow (Methods "MHIST" paragraph; 217 training
-  images held out for validation; exact result table not yet located). The DUA's ban on derivative
-  works needs a human reading before the access summary is published.
+  The Research Use Agreement forbids modifying the dataset or creating derivative works from it, and
+  sharing download links. The atlas only describes the dataset and reproduces no images.
 sources:
   - key: mhist-site
     title: "MHIST: A Minimalist Histopathology Image Analysis Dataset (BMIRDS project page)"
     url: https://bmirds.github.io/MHIST/
     kind: official-site
-    accessed: 2026-11-21
+    accessed: 2026-11-28
   - key: mhist-paper
     title: "Wei J. et al. A Petri Dish for Histopathology Image Analysis. AIME 2021 (arXiv 2101.12355 v2)"
     url: https://arxiv.org/abs/2101.12355v2
     kind: preprint
-    accessed: 2026-11-21
+    accessed: 2026-11-28
     note: "Published version: Springer LNCS, doi 10.1007/978-3-030-77211-6_2 (not opened)."
   - key: mhist-dua
     title: MHIST Dataset Research Use Agreement (PDF linked from the project page)
     url: https://bmirds.github.io/MHIST/Dataset%20Research%20Use%20Agreement.pdf
     kind: official-site
-    accessed: 2026-11-21
+    accessed: 2026-11-28

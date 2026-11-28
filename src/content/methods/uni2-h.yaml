@@ -39,6 +39,36 @@ datasets:
     note: >-
       "ROI Benchmarks" table, column "C17-WILDS (2 classes, Public)": the CAMELYON17-WILDS patch
       derivative, not the original slide / pN-stage benchmark.
+  - dataset: bach
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): BACH 0.914.
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Crc 0.965.
+  - dataset: mhist
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Mhist 0.820.
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Pcam 0.949.
+  - dataset: camelyon16
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: h0mini-preprint
+    note: >-
+      Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Cam16 0.855.
 limitations:
   - value: No peer-reviewed paper describes UNI2-h (the model card links the original UNI paper); training details and benchmark protocol come from the model card and repository README only.
     source: uni2-model-card
@@ -61,3 +91,8 @@ sources:
     url: https://github.com/mahmoodlab/UNI#benchmarking-uni-2
     kind: repository
     accessed: 2026-11-20
+  - key: h0mini-preprint
+    title: "Filiot et al. Distilling foundation models for robust and efficient models in digital pathology. arXiv 2501.16239v3"
+    url: https://arxiv.org/abs/2501.16239v3
+    kind: preprint
+    accessed: 2026-11-28

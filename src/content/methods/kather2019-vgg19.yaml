@@ -51,20 +51,21 @@ limitations:
     source: kather-paper
   - value: The released network is a MATLAB file, so using it outside MATLAB needs conversion.
     source: kather-weights
-review_status: draft
+review_status: verified
+last_verified: 2026-11-28
 sources:
   - key: kather-paper
     title: "Kather J. N. et al. Predicting survival from colorectal cancer histology slides using deep learning: a retrospective multicenter study. PLoS Med 16, e1002730 (2019)"
     url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6345440/
     kind: paper
-    accessed: 2026-11-21
+    accessed: 2026-11-28
   - key: kather-weights
     title: "Kather J. N. Trained VGG19 model for multiclass histology image classification (Matlab). Zenodo, v0.1 (2018)"
     url: https://doi.org/10.5281/zenodo.1420524
     kind: data-portal
-    accessed: 2026-11-21
+    accessed: 2026-11-28
   - key: kather-code
     title: jnkather/deep-stroma-histology (GitHub)
     url: https://github.com/jnkather/deep-stroma-histology
     kind: repository
-    accessed: 2026-11-21
+    accessed: 2026-11-28

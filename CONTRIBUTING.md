@@ -148,6 +148,9 @@ list and filter (`getCollection(..., isPublic)` in `catalog.ts`).
 2. Remove anything you cannot confirm (it will show "Not verified").
 3. Check dataset relations: the `use` must be stated by the `evidence` source. "Could be used
    for" is not a relation; the task-family link covers that automatically.
+   Prefer the method's own sources. A third-party benchmark table (another paper that evaluates
+   this model) may be used only when the method's own sources report nothing on that dataset; the
+   note must start with "Third-party result, reported by …" and name the table.
 4. Set `review_status: verified` and `last_verified: YYYY-MM-DD` (today), then
    `npm run build`.
 
