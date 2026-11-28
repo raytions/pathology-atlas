@@ -1,0 +1,41 @@
+name: Report a factual error
+description: A number, licence, split, access route or relation on the site is wrong or out of date.
+title: "fact: <entry> – <field>"
+labels: [fact-check]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for checking. Every fact on the site points to a source, so the most useful report names the page, what it says, and a primary source (paper, official site, repository, model card or data portal) that says otherwise.
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: URL of the page with the error.
+      placeholder: https://raytions.github.io/pathology-atlas/datasets/camelyon16/
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What the site says
+      description: Quote the field or sentence.
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What it should say
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source
+      description: Link to the primary source, with the table, section or page number if you can.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else

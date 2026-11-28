@@ -1,0 +1,5 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Editorial policy
+    url: https://raytions.github.io/pathology-atlas/about/#editorial-policy
+    about: How entries are sourced and verified.

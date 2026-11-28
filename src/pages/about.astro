@@ -4,6 +4,7 @@ import RelationLegend from '../components/RelationLegend.astro';
 import { REVIEW_STATUS } from '../lib/vocab';
 import { loadCatalog } from '../lib/catalog';
 const catalog = await loadCatalog();
+const REPO = 'https://github.com/raytions/pathology-atlas';
 const counts = {
   datasets: catalog.datasets.length,
   methods: catalog.methods.length,
@@ -83,7 +84,21 @@ const counts = {
         <p>
           Entries live as YAML and Markdown files in the repository and are validated at build time for duplicate IDs, invalid
           values, broken links between entries and facts without a source. New entries start as draft and only become public after
-          review. See the repository README for the workflow.
+          review. The editing workflow is in
+          <a href={`${REPO}/blob/main/CONTRIBUTING.md`} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">CONTRIBUTING.md</a>.
+        </p>
+        <p>
+          Spotted a wrong number, licence or relation?
+          <a href={`${REPO}/issues/new?template=fact-error.yml`} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">Report a factual error</a>
+          with a link to the primary source. Want a dataset or model covered?
+          <a href={`${REPO}/issues/new?template=suggest-resource.yml`} target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">Suggest a resource</a>.
+        </p>
+        <h3 class="mb-2 mt-6 text-xl">Licence</h3>
+        <p>
+          Site text, entry data and illustrations are released under
+          <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">CC BY 4.0</a>;
+          the code is MIT licensed. Datasets, model weights and papers described here keep their own licences, which each entry
+          records.
         </p>
       </div>
     </section>

@@ -1,0 +1,43 @@
+name: Suggest a dataset, model or organ
+description: Propose a resource the atlas should cover.
+title: "suggest: <name>"
+labels: [suggestion]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Entries are added from primary sources and checked before they go public, so this can take a while. Resources used as benchmarks by several papers are added first.
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Dataset
+        - Method or model
+        - Organ or task topic
+    validations:
+      required: true
+  - type: input
+    id: name
+    attributes:
+      label: Name
+      placeholder: e.g. BCNB
+    validations:
+      required: true
+  - type: input
+    id: link
+    attributes:
+      label: Official link
+      description: Paper, project site, repository, model card or data portal.
+    validations:
+      required: true
+  - type: input
+    id: organ
+    attributes:
+      label: Organ and task
+      placeholder: e.g. breast, axillary lymph-node metastasis prediction
+  - type: textarea
+    id: used-in
+    attributes:
+      label: Papers that use it
+      description: Papers that report results on this dataset, or that evaluate this model. Helps us prioritise.
