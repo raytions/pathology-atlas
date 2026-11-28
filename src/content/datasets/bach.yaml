@@ -1,0 +1,68 @@
+id: bach
+title: BACH
+aliases: [ICIAR 2018 Grand Challenge on Breast Cancer Histology images]
+summary: >-
+  The ICIAR 2018 breast histology challenge. Part A is a balanced set of high-resolution microscopy
+  images labelled normal, benign, in situ or invasive carcinoma; Part B is a small set of whole slides
+  with region annotations of the same classes. Part A is a common four-class probe for pathology
+  encoders.
+organs: [breast]
+diseases: [breast-lesions]
+tasks: [breast-lesion-subtyping]
+specimen: H&E breast tissue. Part A images were acquired with a Leica DM 2000 LED microscope (2048 x 1536 px, 0.42 µm per pixel); Part B slides were scanned on a Leica SCN400 (0.467 µm per pixel).
+stains: [he]
+data_units: [roi, wsi]
+annotation_granularity: [roi-label, region-mask]
+scale:
+  rois:
+    value: 500
+    source: bach-paper
+    note: Part A microscopy images, 400 training (100 per class) and 100 test.
+  slides:
+    value: 40
+    source: bach-paper
+    note: Part B, 30 training WSIs (10 annotated, 20 unannotated) and 10 test WSIs.
+version:
+  value: Training data released 2017-11-01 and test data 2018-02-05; mirrored on Zenodo (DOI 10.5281/zenodo.3632035, 2019) without a version number.
+  source: bach-zenodo
+splits:
+  value: Fixed challenge split. Part A 400 training / 100 test images; Part B 30 training / 10 test slides. Test images come from a different set of patients.
+  source: bach-paper
+evaluation_protocol:
+  value: Part A scored by accuracy over the four classes; Part B by a score over pixel-wise four-class labels.
+  source: bach-paper
+access:
+  method: open-download
+  details: Training and test archives download from Zenodo without registration (about 10.4 GB and 3 GB). The original route was a request form on the challenge site.
+  source: bach-zenodo
+terms:
+  license: CC BY-NC-ND 4.0
+  redistribution: Allowed for non-commercial use without modification, with attribution (cite 10.1016/j.media.2019.05.010).
+  source: bach-zenodo
+  note: An older rules page on the challenge site still forbids redistribution outside registered teams; it also says the data is now under CC BY-NC-ND, which supersedes that rule.
+official_url: https://iciar2018-challenge.grand-challenge.org/
+primary_paper: bach-paper
+limitations:
+  - value: Test labels were hidden for the challenge; a public release of them is not documented, so papers usually cross-validate on the 400 training images.
+    source: bach-paper
+  - value: Patient of origin is only partly provided for the microscopy images, so patient-level splits of the training set cannot always be guaranteed.
+    source: bach-site
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: bach-paper
+    title: "Aresta et al. BACH: Grand challenge on breast cancer histology images. Med Image Anal 56, 122-139 (2019)"
+    url: https://arxiv.org/abs/1808.04277
+    kind: paper
+    accessed: 2026-11-28
+    note: arXiv version of the Medical Image Analysis paper (doi 10.1016/j.media.2019.05.010).
+  - key: bach-zenodo
+    title: "BACH: ICIAR 2018 Grand Challenge on BreAst Cancer Histology images (Zenodo record 3632035)"
+    url: https://zenodo.org/records/3632035
+    kind: data-portal
+    accessed: 2026-11-28
+  - key: bach-site
+    title: "ICIAR 2018 Grand Challenge: dataset page"
+    url: https://iciar2018-challenge.grand-challenge.org/Dataset/
+    kind: challenge-page
+    accessed: 2026-11-28

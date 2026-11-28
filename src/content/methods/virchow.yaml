@@ -34,6 +34,12 @@ datasets:
       Tile-level linear probing on Camelyon17-WILDS (96 x 96 tiles derived from CAMELYON17), one of the
       eight tile benchmarks in Fig. 5, with further metrics in Supplementary Table 4.2. Not the
       original slide / pN-stage benchmark.
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: virchow-preprint
+    note: >-
+      Tile-level linear probe on frozen embeddings with the official 262,144 / 32,768 / 32,768 split (Methods; Nat Med Fig. 5a). arXiv v6 Table A4 (caption below the table): balanced accuracy 0.933.
 limitations:
   - value: Pretraining data is an internal MSKCC collection and is not public.
     source: virchow-model-card
@@ -50,3 +56,8 @@ sources:
     url: https://huggingface.co/paige-ai/Virchow
     kind: model-card
     accessed: 2026-11-20
+  - key: virchow-preprint
+    title: "Vorontsov et al. Virchow: a million-slide digital pathology foundation model. arXiv 2309.07778v6"
+    url: https://arxiv.org/abs/2309.07778v6
+    kind: preprint
+    accessed: 2026-11-28

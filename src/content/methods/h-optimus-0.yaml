@@ -57,6 +57,12 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Reported by the Phikon-v2 authors, not by Bioptimus: ABMIL heads on frozen H-optimus-0 features trained on TCGA-KIRC + KIRP + KICH (949 slides) and tested on the external DHMC cohort, which is not catalogued (Phikon-v2 arXiv v1 Section 3.4; Table 2, DHMC AUC 0.996).
+  - dataset: tcga-brca
+    use: fine-tuning
+    task: breast-receptor-status
+    evidence: hoptimus0-readme
+    note: >-
+      Training cohort only for HER2: ABMIL on frozen features trained on 1,087 TCGA-BRCA slides and tested on 192 Yale HER2 cases, which are not catalogued (README, "HER2 prediction in breast cancer"; AUC 0.828).
 limitations:
   - value: No peer-reviewed paper; the GitHub release README is the main technical description, and the training data is proprietary.
     source: hoptimus0-readme

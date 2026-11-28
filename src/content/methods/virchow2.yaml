@@ -30,6 +30,12 @@ datasets:
     note: >-
       Tile-level benchmark on Camelyon17-WILDS (96 x 96 tiles at 10x upsampled to 224, derived from
       CAMELYON17), weighted F1 in Table 2 (out-of-distribution tile-level tasks) of arXiv v3; Table 3 in v1 and v2. Not the original slide / pN-stage benchmark.
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: virchow2-preprint
+    note: >-
+      Out-of-distribution tile benchmark: linear classifier on frozen embeddings (Section 5). arXiv v3 Table 2 (caption below the table): weighted F1 93.5 with CLS+mean and with CLS-only embeddings. The split is not described beyond the dataset citation.
 limitations:
   - value: Described in a preprint only; pretraining data is an internal MSKCC collection.
     source: virchow2-model-card

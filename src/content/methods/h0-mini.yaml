@@ -46,6 +46,24 @@ datasets:
       paper reports segmentation as "MonaiDiceScore", a name eva introduced on 2024-12-09 (PyPI 0.1.7),
       so the runs used eva 0.1.7, 0.1.8 or main between 2024-12-09 and arXiv v1 (2025-01-27); the eva
       0.1 docs give the same CRC mapping.
+  - dataset: bach
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: h0mini-preprint
+    note: >-
+      arXiv v3 Table 1 (caption above the table), "Bach" column: balanced accuracy 0.774. eva benchmark with [CLS] embeddings; the paper does not give the eva version, split or head. The authors leave BACH out of their averaged score.
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: h0mini-preprint
+    note: >-
+      arXiv v3 Table 1 (caption above the table), "Pcam" column: balanced accuracy 0.942. eva benchmark with [CLS] embeddings; the paper does not give the eva version, split or head.
+  - dataset: tcga-brca
+    use: fine-tuning
+    task: breast-receptor-status
+    evidence: h0mini-preprint
+    note: >-
+      Training cohort only for ER, PR (and HER2): logistic regression on mean-pooled tile features trained on 1,109 TCGA-BRCA slides and tested on private cohorts (CLB, GR, CuriMeta) that are not catalogued (Section 2.2; Table 4, e.g. ER AUC 0.95 on CLB).
 limitations:
   - value: Pretraining tiles come from TCGA, so downstream TCGA-based evaluations can overlap with pretraining.
     source: h0mini-preprint

@@ -3,8 +3,8 @@ title: Lymph-node metastasis detection
 scope: specific
 organs: [breast]
 diseases: [breast-cancer-nodal-metastasis]
-broader: [wsi-classification]
-prediction_target: Presence of metastasis per slide; optionally the location of each lesion.
+broader: [wsi-classification, roi-classification]
+prediction_target: Presence of metastasis per slide, per patch (PCam) or per lesion.
 summary: >-
   Finding tumour deposits in sentinel lymph node sections. Benchmarks score it either per slide
   (is there a metastasis?) or per lesion (where is each one?), and the two settings need

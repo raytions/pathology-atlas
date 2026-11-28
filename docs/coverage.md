@@ -189,3 +189,25 @@ Open points:
 - Not recorded (other tasks): mutation, survival and retrieval tasks on these projects in TITAN,
   THREADS, Prov-GigaPath and CONCH.
 
+
+## Breast completion (published 2026-11-28)
+
+New datasets `bcnb`, `bach`, `pcam`, `tcga-brca` (GDC Data Release 46.0); disease
+`invasive-breast-carcinoma`; tasks `breast-carcinoma-subtyping` (IDC vs ILC), `breast-receptor-status`
+(ER / PR / HER2 from H&E), `aln-metastasis-prediction` (nodal status from the primary biopsy).
+`lymph-node-metastasis-detection` now also sits under `roi-classification` so patch-level PCam fits.
+
+Relations: UNI and H0-mini on BACH; Virchow, Virchow2 and H0-mini on PCam; CONCH, Phikon and TITAN on
+TCGA-BRCA IDC vs ILC; TITAN on TCGA-BRCA and BCNB receptor status; Phikon-v2 and THREADS on BCNB
+(external test after TCGA-BRCA training); TCGA-BRCA as training cohort only for Phikon-v2, THREADS,
+H-optimus-0 and H0-mini; Phikon and Phikon-v2 pretraining on TCGA-BRCA.
+
+Open points:
+- No catalogued method reports `aln-metastasis-prediction` on BCNB yet.
+- Third-party benchmark rows (Phikon-v2 Table 2, H0-mini Table 1, Virchow2 Table 2) give results for
+  other encoders (e.g. UNI on BCNB, UNI2-h on BACH / PCam). Not recorded: relations cite the method's own
+  sources unless no own source exists for that use (as with H-optimus-0 on TCGA kidney).
+- PCam meta CSVs repeat (slide, x, y) coordinates within splits; counted by the editors, not stated by
+  the authors.
+- THREADS lists 1,124 TCGA breast slides in its pretraining table without naming the project; no
+  pretraining relation recorded.

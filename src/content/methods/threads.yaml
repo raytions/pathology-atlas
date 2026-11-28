@@ -52,6 +52,24 @@ datasets:
     evidence: threads-preprint
     note: >-
       Training cohort only: a linear probe on frozen THREADS slide embeddings is trained on "TCGA-Lung" (1,043 slides, 946 patients; LUAD 531, LUSC 512) and tested on the in-house MGB-Lung cohort (Online Methods, "TCGA (generalizability)"; Extended Data Table 39). No result on TCGA itself is reported.
+  - dataset: tcga-brca
+    use: fine-tuning
+    task: breast-receptor-status
+    evidence: threads-preprint
+    note: >-
+      Training cohort only: linear probes on frozen slide embeddings trained on TCGA-BRCA for IDC vs ILC (1,048 slides, tested on in-house MGB-Breast) and for ER and PR (tested on BCNB). Extended Data Table 39 and Extended Data Fig. 5.
+  - dataset: tcga-brca
+    use: fine-tuning
+    task: breast-carcinoma-subtyping
+    evidence: threads-preprint
+    note: >-
+      Training cohort only for IDC vs ILC (1,048 slides from 983 patients; 838 IDC, 210 ILC); the test cohort is in-house MGB-Breast, which is not catalogued (Online Methods; Extended Data Table 39).
+  - dataset: bcnb
+    use: evaluation
+    task: breast-receptor-status
+    evidence: threads-preprint
+    note: >-
+      Two protocols. (1) External test for TCGA-BRCA-trained ER and PR probes on all 1,058 BCNB patients: AUC 0.885 (ER) and 0.794 (PR) (main text; Extended Data Table 39). (2) Linear probe with 5-fold cross-validation within BCNB for ER, PR and HER2, not on the official split (Extended Data Table 11).
 limitations:
   - value: Described in a preprint only (arXiv v1, January 2025), and the weights have not been released, so its reported results cannot yet be reproduced with a released model.
     source: threads-preprint

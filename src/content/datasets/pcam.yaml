@@ -1,0 +1,65 @@
+id: pcam
+title: PatchCamelyon (PCam)
+aliases: [PCam]
+summary: >-
+  327,680 small patches cut from the CAMELYON16 lymph-node slides, each labelled by whether its centre
+  contains tumour. It turns metastasis detection into a balanced patch-classification benchmark that
+  fits in memory, and is a standard linear-probe task for pathology encoders.
+organs: [breast]
+diseases: [breast-cancer-nodal-metastasis]
+tasks: [lymph-node-metastasis-detection]
+specimen: Patches from the CAMELYON16 sentinel lymph-node WSIs, 96 x 96 px at 10x (about 0.97 µm per pixel).
+stains: [he]
+data_units: [patch]
+annotation_granularity: [patch-label]
+scale:
+  patches:
+    value: 327680
+    source: pcam-readme
+  slides:
+    value: 399
+    source: pcam-zenodo
+    note: Distinct source slides in the released metadata files (216 training, 54 validation, 129 test), counted by the atlas editors.
+version:
+  value: Single release (paper 2018; Zenodo record 2546921, no version number).
+  source: pcam-zenodo
+splits:
+  value: 262,144 training / 32,768 validation / 32,768 test patches. Follows the CAMELYON16 train / test split, with 20% of the training slides held out for validation; no slide appears in two splits.
+  source: pcam-readme
+evaluation_protocol:
+  value: A patch is positive if its centre 32 x 32 px region contains at least one tumour pixel; every split is balanced 50/50.
+  source: pcam-readme
+access:
+  method: open-download
+  details: Gzipped HDF5 files and metadata CSVs on Google Drive and a Zenodo mirror, no registration.
+  source: pcam-readme
+terms:
+  license: CC0
+  redistribution: Public-domain dedication, following the CAMELYON16 licence.
+  source: pcam-readme
+  note: The Zenodo record's licence field says MIT, which the README applies only to the repository code.
+official_url: https://github.com/basveeling/pcam
+primary_paper: pcam-paper
+limitations:
+  - value: Derived from CAMELYON16, not an independent cohort; results on PCam and on CAMELYON16 slides are not independent evidence.
+    source: pcam-readme
+  - value: The released metadata files contain repeated slide coordinates within each split (about 42,000 in training, 4,700 in validation and 3,400 in test, counted by the atlas editors); the sources do not mention this.
+    source: pcam-zenodo
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: pcam-readme
+    title: basveeling/pcam README (GitHub)
+    url: https://github.com/basveeling/pcam
+    kind: repository
+    accessed: 2026-11-28
+  - key: pcam-paper
+    title: "Veeling et al. Rotation equivariant CNNs for digital pathology. MICCAI 2018 (arXiv 1806.03962)"
+    url: https://arxiv.org/abs/1806.03962
+    kind: paper
+    accessed: 2026-11-28
+  - key: pcam-zenodo
+    title: "PatchCamelyon (PCam), Zenodo record 2546921 (data files and meta CSVs)"
+    url: https://zenodo.org/records/2546921
+    kind: data-portal
+    accessed: 2026-11-28

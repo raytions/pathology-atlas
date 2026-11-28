@@ -93,6 +93,24 @@ datasets:
     evidence: titan-preprint
     note: >-
       Linear probe on frozen slide embeddings, OncoTree code (3 classes) on TCGA-RCC; arXiv v1 Extended Data Table 20: logistic-regression balanced accuracy 0.942 on TCGA, 0.918 on the pooled CPTAC-DHMC external cohort (872 slides). External test only. CPTAC-CCRCC contains clear cell cases only and is scored together with DHMC-RCC, so there is no CPTAC-only result.
+  - dataset: tcga-brca
+    use: evaluation
+    task: breast-carcinoma-subtyping
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings, IDC vs ILC on 1,049 TCGA-BRCA slides (984 patients). arXiv v1 Extended Data Table 18 (caption below the table): logistic-regression AUROC 0.945, balanced accuracy 0.848. No external test.
+  - dataset: tcga-brca
+    use: evaluation
+    task: breast-receptor-status
+    evidence: titan-preprint
+    note: >-
+      Linear probe for ER, PR and HER2, five-fold splits within TCGA-BRCA (ER 937, PR 934, HER2 647 patients), with CPTAC-BRCA (not catalogued) as an external test. arXiv v1 Extended Data Tables 36-38: AUROC on TCGA ER 0.878, PR 0.785, HER2 0.661.
+  - dataset: bcnb
+    use: evaluation
+    task: breast-receptor-status
+    evidence: titan-preprint
+    note: >-
+      Linear probe for ER, PR and HER2 on the authors' own label-stratified 60:20:20 split (676:170:212 slides), not the official BCNB split. arXiv v1 Extended Data Tables 32-34 (captions say "BCNC"): AUROC ER 0.920, PR 0.857, HER2 0.761.
 limitations:
   - value: Pretraining slides (Mass-340K, mostly Mass General Brigham collections) and reports are not public.
     source: titan-paper

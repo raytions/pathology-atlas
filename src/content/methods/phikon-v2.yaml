@@ -88,6 +88,23 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Training cohort only: ABMIL heads on frozen features are trained on TCGA-KIRC + KIRP + KICH combined (949 FFPE slides, 897 patients; 5x magnification, 5-fold cross-validation, 25-model ensemble) and tested on the external DHMC cohort, which is not catalogued (arXiv v1 Section 3.4; Table 2, DHMC AUC 0.989). The paper notes that TCGA downstream training cohorts overlap with the pretraining data.
+  - dataset: tcga-brca
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 1,118 FFPE + 1,977 frozen slides (arXiv v1 Extended Table 6).
+  - dataset: tcga-brca
+    use: fine-tuning
+    task: breast-receptor-status
+    evidence: phikon2-preprint
+    note: >-
+      Training cohort for ER, PR and HER2: ABMIL heads on frozen features trained on TCGA-BRCA (e.g. ER 1,076 slides; 5-fold cross-validation, 25-model ensemble) and scored only on external cohorts (Section 3.4). The paper notes that TCGA training cohorts overlap the pretraining data.
+  - dataset: bcnb
+    use: evaluation
+    task: breast-receptor-status
+    evidence: phikon2-preprint
+    note: >-
+      External test for the TCGA-BRCA-trained ER, PR and HER2 heads, using all 1,058 BCNB patients (ER 227- / 831+). arXiv v1 Table 2 (caption below the table), median bootstrap AUC: ER 0.856, PR 0.804, HER2 0.669.
 limitations:
   - value: Some TCGA downstream training cohorts overlap the pretraining data; the authors say they report AUC only on external validation sets to limit leakage, although the PANDA and CAMELYON16 test sets come from the same sources as their training data.
     source: phikon2-preprint

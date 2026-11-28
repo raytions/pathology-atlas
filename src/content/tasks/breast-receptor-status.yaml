@@ -1,0 +1,19 @@
+id: breast-receptor-status
+title: Breast receptor status prediction
+scope: specific
+organs: [breast]
+diseases: [invasive-breast-carcinoma]
+broader: [wsi-classification]
+prediction_target: ER, PR or HER2 status (positive / negative) per slide, predicted from H&E; each receptor is a separate binary task.
+summary: >-
+  Predicting the immunohistochemistry result for a hormone receptor or HER2 from the H&E slide alone.
+  Labels come from routine IHC, so papers differ in how they handle equivocal HER2 cases; check which
+  receptor and which label rule a reported number refers to.
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: bcnb-paper
+    title: "Xu et al. Predicting axillary lymph node metastasis in early breast cancer using deep learning on primary tumor biopsy slides. Front Oncol 11, 759007 (2021)"
+    url: https://doi.org/10.3389/fonc.2021.759007
+    kind: paper
+    accessed: 2026-11-28

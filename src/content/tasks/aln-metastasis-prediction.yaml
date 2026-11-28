@@ -1,0 +1,19 @@
+id: aln-metastasis-prediction
+title: Axillary node status from biopsy
+scope: specific
+organs: [breast]
+diseases: [breast-cancer-nodal-metastasis]
+broader: [wsi-classification]
+prediction_target: Axillary lymph-node status (e.g. N0 vs N+) predicted from the primary-tumour core-needle biopsy.
+summary: >-
+  Predicting whether a breast cancer has already spread to the axillary nodes by looking only at the
+  primary tumour. Unlike lymph-node metastasis detection, the nodes themselves are never imaged, so the
+  model infers a clinical outcome rather than finding visible tumour.
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: bcnb-paper
+    title: "Xu et al. Predicting axillary lymph node metastasis in early breast cancer using deep learning on primary tumor biopsy slides. Front Oncol 11, 759007 (2021)"
+    url: https://doi.org/10.3389/fonc.2021.759007
+    kind: paper
+    accessed: 2026-11-28

@@ -1,0 +1,21 @@
+id: invasive-breast-carcinoma
+title: Invasive breast carcinoma
+organs: [breast]
+synonyms: [Invasive breast cancer, IDC, ILC]
+summary: >-
+  Breast cancer that has invaded beyond the duct or lobule. Invasive ductal (no special type) and
+  invasive lobular carcinoma are the main histological types, and oestrogen receptor, progesterone
+  receptor and HER2 status, measured by immunohistochemistry, guide treatment.
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: tcga-brca-2012
+    title: "The Cancer Genome Atlas Network. Comprehensive molecular portraits of human breast tumours. Nature 490, 61-70 (2012)"
+    url: https://doi.org/10.1038/nature11412
+    kind: paper
+    accessed: 2026-11-28
+  - key: ciriello-2015
+    title: "Ciriello et al. Comprehensive molecular portraits of invasive lobular breast cancer. Cell 163, 506-519 (2015)"
+    url: https://doi.org/10.1016/j.cell.2015.09.033
+    kind: paper
+    accessed: 2026-11-28

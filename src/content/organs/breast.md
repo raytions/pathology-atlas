@@ -1,14 +1,15 @@
 ---
 id: breast
 title: Breast
-tagline: Lymph-node metastasis detection and lesion subtyping, from CAMELYON to BRACS.
+tagline: Lymph-node metastasis, lesion and carcinoma subtyping, and receptor status from H&E.
 featured: false
 summary: >-
-  Breast is covered here through two task lines: detecting metastases in sentinel lymph nodes
-  (CAMELYON16 and CAMELYON17) and subtyping breast lesions across benign, atypical and
-  malignant categories (BRACS).
+  Breast is covered through three task lines: detecting metastases in lymph nodes (CAMELYON16,
+  CAMELYON17, PCam) or predicting nodal status from the primary biopsy (BCNB); subtyping lesions and
+  carcinomas (BRACS, BACH, TCGA-BRCA); and predicting ER, PR and HER2 status from H&E (BCNB,
+  TCGA-BRCA).
 review_status: verified
-last_verified: 2026-11-20
+last_verified: 2026-11-28
 sources:
   - key: camelyon-gigascience
     title: "Litjens et al. 1399 H&E-stained sentinel lymph node sections of breast cancer patients: the CAMELYON dataset. GigaScience (2018)"
@@ -31,5 +32,13 @@ the field's first widely used WSI benchmark.
 sit on a spectrum, and the atypical categories are rare and hard to call. BRACS provides slide
 and region-level labels across that spectrum, with patient-level splits.
 
-Note that many "breast" methods were only evaluated on the lymph-node task. The relation labels
-below tell you which is which.
+**Carcinoma subtyping** asks a narrower question: is an invasive carcinoma ductal or lobular? It is
+usually built from TCGA-BRCA, where lobular cases are the minority class.
+
+**Receptor status** prediction tries to read the immunohistochemistry result (ER, PR, HER2) off the
+H&E slide. A common protocol trains on TCGA-BRCA and tests on BCNB, a biopsy cohort from a different
+country; BCNB also carries axillary node status, which lets a model predict nodal spread from the
+primary tumour alone.
+
+Many "breast" methods were evaluated on only one of these lines, and several encoders were pretrained
+on TCGA-BRCA itself. The relation labels below tell you which is which.

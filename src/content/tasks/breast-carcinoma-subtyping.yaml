@@ -1,0 +1,19 @@
+id: breast-carcinoma-subtyping
+title: IDC vs ILC subtyping
+scope: specific
+organs: [breast]
+diseases: [invasive-breast-carcinoma]
+broader: [wsi-classification]
+prediction_target: Invasive ductal vs invasive lobular carcinoma, one label per slide.
+summary: >-
+  Telling the two main histological types of invasive breast carcinoma apart on a diagnostic slide.
+  Built from TCGA-BRCA, it is the breast counterpart of NSCLC and RCC subtyping in slide-classification
+  benchmarks, with lobular cases the minority class.
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: ciriello-2015
+    title: "Ciriello et al. Comprehensive molecular portraits of invasive lobular breast cancer. Cell 163, 506-519 (2015)"
+    url: https://doi.org/10.1016/j.cell.2015.09.033
+    kind: paper
+    accessed: 2026-11-28

@@ -99,6 +99,12 @@ datasets:
       and Table 9 (without). Supervised ABMIL on frozen features, trained on 693 slides from patients
       not in the test set and tested on the same 225 slides: Table 16 (balanced accuracy 0.942).
       All within TCGA; no external test.
+  - dataset: tcga-brca
+    use: evaluation
+    task: breast-carcinoma-subtyping
+    evidence: conch-preprint
+    note: >-
+      "TCGA BRCA" IDC vs ILC (1,048 diagnostic slides: 837 IDC, 211 ILC). Zero-shot on a 150-slide balanced test subset: arXiv v2 Table 1 (prompt ensembling, balanced accuracy 0.840) and Table 8 (without). Supervised ABMIL on frozen features, trained on 881 slides from patients not in the test set and tested on the same 150: Table 15 (balanced accuracy 0.847). No external test.
 limitations:
   - value: The publicly released weights omit the multimodal (captioning) decoder; the README states that the image and text encoders are intact.
     source: conch-repo
@@ -108,7 +114,7 @@ reviewer_notes: >-
   Table numbers refer to arXiv v2 (the latest version on 2026-11-20) and were not mapped to the
   Nature Medicine Extended Data numbering. Not recorded because the schema cannot express them: text
   embeddings and zero-shot outputs, and zero-shot tumour segmentation on 31 SICAP test slides (Table
-  26). Evaluations on WSSS4LUAD, TCGA BRCA and DHMC LUAD, and zero-shot retrieval on TCGA LUAD tiles (Tables 24-25), are not recorded
+  26). Evaluations on WSSS4LUAD and DHMC LUAD, and zero-shot retrieval on TCGA LUAD tiles (Tables 24-25), are not recorded
   because those datasets are not catalogued.
 sources:
   - key: conch-paper

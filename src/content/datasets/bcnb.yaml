@@ -1,0 +1,57 @@
+id: bcnb
+title: BCNB
+aliases: [Early Breast Cancer Core-Needle Biopsy WSI dataset, BALNMP]
+summary: >-
+  Core-needle biopsy slides of early breast cancer, one per patient, released with the patient's
+  axillary lymph-node status and routine pathology labels (ER, PR, HER2, Ki67, grade, molecular
+  subtype). It is the public benchmark for predicting nodal spread and receptor status from the
+  primary-tumour biopsy.
+organs: [breast]
+diseases: [invasive-breast-carcinoma, breast-cancer-nodal-metastasis]
+tasks: [aln-metastasis-prediction, breast-receptor-status]
+specimen: Pre-treatment core-needle biopsies of the primary tumour from early breast cancer patients at one Chinese hospital (enrolled 2010-2020); 957 IDC, 25 ILC and 76 other histological types.
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [patient-label, lesion-contour]
+scale:
+  patients:
+    value: 1058
+    source: bcnb-site
+  slides:
+    value: 1058
+    source: bcnb-site
+    note: One WSI per patient, released as JPEG images rather than pyramidal slide files.
+version:
+  value: Single release described on the project page; no version number.
+  source: bcnb-site
+splits:
+  value: Patient-level 630 training / 210 validation / 218 test (6:2:2), with the patient lists published in the BALNMP repository.
+  source: bcnb-site
+access:
+  method: registration
+  details: Submit name, e-mail, institution and country on the project page; download links (Google Drive, OneDrive, Aliyun Drive, Baidu) are then provided.
+  source: bcnb-site
+terms:
+  license: Custom non-commercial terms (not a Creative Commons licence).
+  redistribution: Not allowed. The terms forbid distributing the dataset or modified versions and any commercial or clinical use.
+  source: bcnb-site
+official_url: https://bupt-ai-cz.github.io/BCNB/
+primary_paper: bcnb-paper
+limitations:
+  - value: Only part of the tumour regions are outlined; the project page says further annotations must be made by users.
+    source: bcnb-site
+  - value: Nodal status has three classes (N0, N+(1-2), N+(>2)); papers often collapse them to N0 vs N+, so check the label set before comparing numbers.
+    source: bcnb-paper
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: bcnb-site
+    title: "BCNB: Early Breast Cancer Core-Needle Biopsy WSI Dataset (project page)"
+    url: https://bupt-ai-cz.github.io/BCNB/
+    kind: official-site
+    accessed: 2026-11-28
+  - key: bcnb-paper
+    title: "Xu et al. Predicting axillary lymph node metastasis in early breast cancer using deep learning on primary tumor biopsy slides. Front Oncol 11, 759007 (2021)"
+    url: https://doi.org/10.3389/fonc.2021.759007
+    kind: paper
+    accessed: 2026-11-28

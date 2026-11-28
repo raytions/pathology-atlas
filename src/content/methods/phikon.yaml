@@ -78,6 +78,17 @@ datasets:
     evidence: phikon-supplement
     note: >-
       "TCGA-RCC[CType]": ABMIL on frozen features, 5 x 5 nested cross-validation within TCGA (882 patients, 934 slides), no external test. Supplement Table F1: AUC 99.5 ± 0.2. The same TCGA projects are in the pretraining set (Table B1); the paper does not discuss this overlap.
+  - dataset: tcga-brca
+    use: pretraining
+    evidence: phikon-supplement
+    note: >-
+      Part of the PanCancer40M pretraining set: 1,060 patients, 1,124 slides (supplement Table B1).
+  - dataset: tcga-brca
+    use: evaluation
+    task: breast-carcinoma-subtyping
+    evidence: phikon-supplement
+    note: >-
+      "TCGA-BRCA[Hist]" (IDC vs ILC; 938 patients, 1,001 slides, 79.8% IDC, supplement Table D1): ABMIL on frozen features, 5 x 5 nested cross-validation within TCGA, no external test. Supplement Table F1: AUC 96.2 ± 1.5. TCGA-BRCA is also in the pretraining set; the paper does not discuss this overlap.
 limitations:
   - value: Trained on TCGA tiles, so evaluations on TCGA cohorts can overlap with pretraining data.
     source: phikon-model-card
