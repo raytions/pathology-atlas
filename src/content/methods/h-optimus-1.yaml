@@ -1,0 +1,121 @@
+id: h-optimus-1
+title: H-optimus-1
+short_name: H-optimus-1
+summary: >-
+  Bioptimus' second-generation tile encoder, a 1.1-billion-parameter ViT-g/14 trained with
+  self-supervised learning on a proprietary set of over one million H&E slides from more than
+  800,000 patients. It keeps H-optimus-0's 1536-dimensional tile embeddings but, unlike that Apache
+  2.0 release, ships under a non-commercial, no-derivatives licence; the company's launch note
+  benchmarks it with ABMIL heads and linear probes.
+category: foundation-model
+tasks: [representation-learning, roi-classification, wsi-classification]
+organs: []
+input_granularity: [patch]
+output_granularity: [patch-embedding]
+year: 2025
+primary_paper: hoptimus1-aacr-abstract
+code:
+  license: CC BY-NC-ND 4.0
+  conditions: >-
+    The model card states that the model and associated code/weights may be reproduced and shared
+    solely for non-commercial research under CC BY-NC-ND 4.0; commercial use requires a separate
+    licence from Bioptimus. No standalone model or training code repository was found.
+  source: hoptimus1-model-card
+weights:
+  availability: gated
+  url: https://huggingface.co/bioptimus/H-optimus-1
+  license: CC BY-NC-ND 4.0
+  conditions: >-
+    Manually approved access request on Hugging Face: the primary account email must match an
+    institutional email (gmail / hotmail / qq domains are denied), each user must register
+    individually, and users agree to non-commercial academic use only, no redistribution, and no
+    sharing of derivatives (including distilled models).
+  source: hoptimus1-model-card
+datasets:
+  - dataset: camelyon16
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: hoptimus1-launch-note
+    note: >-
+      Launch note (2025-04-01) Table 2, row META-BC / "CAMELYON16 Test": AUC 0.996 (SD 0.001). ABMIL
+      heads on frozen tile features trained on the 270 CAMELYON16 training slides (111 tumour / 159
+      normal) and tested on the 129 test slides (49 / 80) per Table 5; mean of 5 seeds x 10 models.
+  - dataset: camelyon17
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: hoptimus1-launch-note
+    note: >-
+      Launch note Table 3, column CAM17-WILDS: top-1 accuracy 0.991 (SD 0.000). Linear probe on the
+      Camelyon17-WILDS patch derivative with its official train / test split (370,900 / 85,054 patches,
+      Table 6), not the original slide / pN-stage benchmark.
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: hoptimus1-launch-note
+    note: >-
+      Launch note Table 3, column CRC-NO-NORM: top-1 accuracy 0.956 (SD 0.002). Linear probe trained on
+      the 100,000 unnormalised CRC images (NCT-CRC-HE-100K-NONORM per the "CRC-NO-NORM" name) and tested
+      on the 7,180 CRC-VAL-HE-7K images, official split (Table 6).
+  - dataset: tcga-brca
+    use: fine-tuning
+    task: breast-receptor-status
+    evidence: hoptimus1-launch-note
+    note: >-
+      Training cohort only for HER2-BC, ER-BC and PR-BC: ABMIL heads trained on TCGA-BRCA (HER2 1,087,
+      ER 1,059, PR 1,056 slides; Table 5) and tested on YALE-HER2, IMPRESS and BCNB. Results on the
+      uncatalogued cohorts are in reviewer_notes; BCNB is recorded separately.
+  - dataset: bcnb
+    use: evaluation
+    task: breast-receptor-status
+    evidence: hoptimus1-launch-note
+    note: >-
+      External test for the TCGA-BRCA-trained heads (Table 5: 1,033 BCNB slides per marker). Launch note
+      Table 2, rows "BCNB", AUC: HER2 0.683 (SD 0.007), ER 0.903 (0.005), PR 0.854 (0.008).
+limitations:
+  - value: No full paper; the technical description is a conference abstract plus a company blog post, and the pretraining data is proprietary.
+    source: hoptimus1-aacr-abstract
+  - value: The benchmark protocol (splits, heads, seeds) is defined and run by the model's developer, not an independent group.
+    source: hoptimus1-launch-note
+review_status: verified
+last_verified: 2026-11-28
+reviewer_notes: >-
+  MHIST (launch note Table 3, linear probe on the official 2,175 / 977 split, accuracy 0.835) is not
+  recorded while the MHIST entry is a draft.
+  Successor in the same family as h-optimus-0 (the Bioptimus docs call H-optimus-0 "the previous
+  generation"); kept as a separate entry because architecture size is the same but training data
+  (1M+ vs 500k+ slides) and licence (CC BY-NC-ND 4.0 vs Apache 2.0) differ. No supersedes field is
+  set. The Hugging Face card has no benchmark tables and bioptimus/releases on GitHub has no
+  H-optimus-1 folder (only models/h-optimus/v0); bioptimus/h1-jumpstart is a tutorial notebook with
+  no licence file. All relations come from the Bioptimus launch note, an undated-in-version blog post
+  (published 2025-04-01); a reviewer should save an archived copy. The "CRC-NO-NORM" training set is
+  cited as Kather et al. 2018 without naming the Zenodo file, so the NONORM variant is inferred from the
+  name. Uncatalogued cohorts in the same tables: SLN-Breast (META-BC test, AUC 0.959), TCGA-STAD
+  (MSI-GC), TCGA-CRC training with PAIP2020 / FR-CRC-Bio (internal) / SURGEN / CPTAC-COAD tests
+  (MSI, KRAS, BRAF), YALE-HER2 (HER2 AUC 0.899), IMPRESS (HER2 0.903, ER 0.836, PR 0.831),
+  TCGA-UNIFORM (32-class tile task, 0.851), and the HEST gene-expression benchmark (Table 1, mean
+  Pearson 0.422). The PathBench rank on the Bioptimus docs is a third-party benchmark and is not
+  recorded as a relation. Commercial access is offered via AWS Marketplace / on-premise deployment
+  (Bioptimus docs), not via Hugging Face.
+sources:
+  - key: hoptimus1-model-card
+    title: bioptimus/H-optimus-1 model card (Hugging Face)
+    url: https://huggingface.co/bioptimus/H-optimus-1
+    kind: model-card
+    accessed: 2026-11-28
+    note: Card text and gating terms are visible without access; repository commit 73eae55 (last modified 2026-11-26).
+  - key: hoptimus1-launch-note
+    title: "Bioptimus launches H-Optimus-1: a state-of-the-art foundation model for pathology (Bioptimus blog, 2025-04-01)"
+    url: https://www.bioptimus.com/news/bioptimus-launches-h-optimus-1
+    kind: official-site
+    accessed: 2026-11-28
+  - key: hoptimus1-aacr-abstract
+    title: "Scalbert M. et al. Abstract LB174: H-optimus-1: A foundation model for computational histopathology. Cancer Res 86(8_Suppl):LB174 (2026)"
+    url: https://doi.org/10.1158/1538-7445.AM2026-LB174
+    kind: paper
+    accessed: 2026-11-28
+    note: AACR Annual Meeting 2026 late-breaking abstract; names no individual datasets.
+  - key: bioptimus-docs
+    title: Bioptimus documentation, H-Optimus model page
+    url: https://docs.bioptimus.com/documentation/models/h-optimus
+    kind: official-site
+    accessed: 2026-11-28

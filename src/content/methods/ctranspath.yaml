@@ -1,0 +1,145 @@
+id: ctranspath
+title: CTransPath
+short_name: CTransPath
+summary: >-
+  A hybrid patch encoder that puts a small convolutional stem in front of a Swin Transformer, trained
+  without labels on about 15 million patches cut from TCGA and PAIP slides. Its training objective
+  (SRCL) extends MoCo v3 contrastive learning by treating the most similar other patches as extra
+  positives. The frozen features are meant to be reused for patch classification and, with an
+  attention-MIL head, for slide classification.
+category: foundation-model
+tasks: [representation-learning, roi-classification, wsi-classification]
+organs: []
+input_granularity: [patch]
+output_granularity: [patch-embedding]
+year: 2022
+venue:
+  value: Medical Image Analysis 81, 102559 (2022)
+  source: ctranspath-paper
+primary_paper: ctranspath-paper
+code:
+  url: https://github.com/Xiyue-Wang/TransPath
+  license: GPL-3.0
+  conditions: >-
+    LICENSE.md is the GNU GPL v3 and GitHub's API reports GPL-3.0; the README adds that it is
+    "available for non-commercial academic purposes". The same repository also hosts the earlier
+    TransPath (MICCAI 2021) and a MoCo v3 ViT-S model; this entry covers CTransPath only
+    (get_features_CTransPath.py, ctran.py).
+  source: ctranspath-repo
+weights:
+  availability: public
+  url: https://drive.google.com/file/d/1DoDx_70_TLj98gTf6YTXnu4tFhsFocDX/view?usp=sharing
+  conditions: >-
+    Single checkpoint (ctranspath.pth) on Google Drive, linked from the README, no access request.
+    Loading it needs a modified timm 0.5.4 package that is also distributed from Google Drive. No
+    weight-specific licence is stated beyond the README's GPLv3 / non-commercial academic line.
+  source: ctranspath-repo
+datasets:
+  - dataset: camelyon16
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: ctranspath-paper
+    note: >-
+      Frozen CTransPath features with a CLAM-SB attention-MIL head, official split (270 training /
+      129 test WSIs; Section 4.1). Section 4.6, Table 7 (in the journal layout the caption sits above
+      the table), row "CLAM-SB + Ours": ACC 0.922, AUC 0.942.
+  - dataset: tcga-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: ctranspath-paper
+    note: >-
+      Paper's "TCGA-NSCLC" (993 FFPE WSIs: 507 LUAD, 486 LUSC; Section 4.1), recorded once per TCGA
+      project. Frozen features + CLAM-SB head, 5-fold cross-validation within TCGA, no external test.
+      Section 4.6, Table 7, row "CLAM-SB + Ours": ACC 0.912, AUC 0.973.
+  - dataset: tcga-lusc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: ctranspath-paper
+    note: >-
+      Paper's "TCGA-NSCLC" (993 FFPE WSIs: 507 LUAD, 486 LUSC; Section 4.1), recorded once per TCGA
+      project. Frozen features + CLAM-SB head, 5-fold cross-validation within TCGA, no external test.
+      Section 4.6, Table 7, row "CLAM-SB + Ours": ACC 0.912, AUC 0.973.
+  - dataset: tcga-kirc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: ctranspath-paper
+    note: >-
+      Paper's "TCGA-RCC" (884 FFPE WSIs: 489 KIRC, 284 KIRP, 111 KICH; Section 4.1), recorded once
+      per TCGA project. Frozen features + CLAM-SB head, 5-fold cross-validation within TCGA, no
+      external test. Section 4.6, Table 7, row "CLAM-SB + Ours": ACC 0.967, AUC 0.991.
+  - dataset: tcga-kirp
+    use: evaluation
+    task: rcc-subtyping
+    evidence: ctranspath-paper
+    note: >-
+      Paper's "TCGA-RCC" (884 FFPE WSIs: 489 KIRC, 284 KIRP, 111 KICH; Section 4.1), recorded once
+      per TCGA project. Frozen features + CLAM-SB head, 5-fold cross-validation within TCGA, no
+      external test. Section 4.6, Table 7, row "CLAM-SB + Ours": ACC 0.967, AUC 0.991.
+  - dataset: tcga-kich
+    use: evaluation
+    task: rcc-subtyping
+    evidence: ctranspath-paper
+    note: >-
+      Paper's "TCGA-RCC" (884 FFPE WSIs: 489 KIRC, 284 KIRP, 111 KICH; Section 4.1), recorded once
+      per TCGA project. Frozen features + CLAM-SB head, 5-fold cross-validation within TCGA, no
+      external test. Section 4.6, Table 7, row "CLAM-SB + Ours": ACC 0.967, AUC 0.991.
+  - dataset: nct-crc-he-100k
+    use: fine-tuning
+    task: colorectal-tissue-classification
+    evidence: ctranspath-paper
+    note: >-
+      Training set for the linear probe (one fully connected layer on the frozen backbone): the
+      paper's "NCT-CRC-HE" training set of 100,000 224 x 224 images, subsampled to 0.5 / 1 / 10 / 50 /
+      100 % (Sections 4.1, 4.5). The paper links Zenodo record 1214456 but does not say whether the
+      normalised or the NONORM version was used. Results are on the 7,180-image test set (see
+      crc-val-he-7k).
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: ctranspath-paper
+    note: >-
+      Linear probe trained on NCT-CRC-HE-100K and tested on "an independent set of 7,180 images"
+      (the official test set; Sections 4.1, 4.5). Section 4.5, Table 5 (caption above the table),
+      row "SRCL (ours)": F1 0.9482, ACC 0.9652 with 100 % of the training data; F1 0.8988, ACC 0.9266
+      with 0.5 %.
+limitations:
+  - value: >-
+      The TCGA pretraining set is described as all TCGA image data (30,072 frozen and FFPE WSIs, 29,763
+      kept after removing slides without magnification metadata), so the TCGA-NSCLC and TCGA-RCC
+      evaluation slides come from the pretraining archive; the paper does not report excluding them or
+      discuss the overlap.
+    source: ctranspath-paper
+  - value: >-
+      Slide-level results use 5-fold cross-validation within TCGA with no external test cohort, and
+      some baseline numbers in Table 7 (TransMIL, DSMIL) are copied from their publications rather than
+      rerun on the same folds.
+    source: ctranspath-paper
+review_status: verified
+last_verified: 2026-11-28
+reviewer_notes: >-
+  Not to be confused with TransPath (Wang et al., MICCAI 2021): same authors and repository, different
+  backbone and training objective; the README links a separate TransPath checkpoint. The paper
+  compares the two only on NCT-CRC-HE (frozen TransPath F1 0.9008, ACC 0.9405; Section 4.5 text).
+  No pretraining relation is recorded: the paper describes TCGA as a whole (14,325,848 patches from
+  29,763 WSIs of 10,953 patients) plus PAIP (2,457 WSIs from six cancer types, 1,254,414 patches)
+  and does not list individual TCGA projects. Not recordable here: patch retrieval on UniToPatho and
+  TissueNet (Table 4), SVM 10-fold CV on the Kather 2016 "CRC" 5,000-patch dataset (Table 6, ACC
+  98.20), mitosis detection on MIDOG 2021 and gland segmentation on CRAG (Table 8) - none of these
+  datasets is catalogued. The publisher page (sciencedirect.com) and the Elsevier API returned 403 /
+  errors; the paper was read from the publisher-typeset PDF (Medical Image Analysis 81 (2022) 102559,
+  13 pages) hosted on a Université Paris Cité course page,
+  https://helios2.mi.parisdescartes.fr/~lomn/Cours/ACP/Complement/cTransPAth.pdf - a reviewer with
+  journal access should confirm the tables against sciencedirect. The abstract was cross-checked via
+  Europe PMC (PMID 35952419).
+sources:
+  - key: ctranspath-paper
+    title: "Wang X. et al. Transformer-based unsupervised contrastive learning for histopathological image classification. Medical Image Analysis 81, 102559 (2022)"
+    url: https://doi.org/10.1016/j.media.2022.102559
+    kind: paper
+    accessed: 2026-11-28
+    note: Version of record (published October 2022). Read from a third-party copy of the publisher PDF; see reviewer notes.
+  - key: ctranspath-repo
+    title: Xiyue-Wang/TransPath (GitHub)
+    url: https://github.com/Xiyue-Wang/TransPath
+    kind: repository
+    accessed: 2026-11-28

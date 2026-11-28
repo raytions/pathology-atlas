@@ -1,0 +1,144 @@
+id: musk
+title: MUSK
+short_name: MUSK
+summary: >-
+  A vision-language model built on a BEiT-3-style multimodal transformer (ViT-L scale, about 675M
+  parameters). It is first pretrained with masked modelling on unpaired data, about 50 million TCGA
+  image patches and 1 billion tokens of pathology text, and then aligned on about 1 million
+  image-caption pairs. Its image embeddings are used for patch classification and, pooled over tiles,
+  for slide-level biomarker and outcome prediction, while the text side supports zero-shot
+  classification, retrieval and visual question answering.
+category: foundation-model
+tasks: [roi-classification, wsi-classification]
+organs: []
+input_granularity: [patch]
+output_granularity: [patch-embedding]
+year: 2025
+venue:
+  value: Nature 638, 769-778 (2025)
+  source: musk-paper
+primary_paper: musk-paper
+code:
+  url: https://github.com/lilab-stanford/MUSK
+  license: CC-BY-NC-ND 4.0
+  conditions: >-
+    The README's licence section states that the model and associated code are released under
+    CC-BY-NC-ND 4.0 for non-commercial academic research with attribution; commercial use, sale or
+    monetisation of MUSK or its derivatives (including models trained on its outputs) is prohibited
+    without prior approval. There is no LICENSE file and GitHub's licence detector reports none.
+  source: musk-repo
+weights:
+  availability: gated
+  url: https://huggingface.co/xiangjx/musk
+  license: cc-by-nc-nd-4.0
+  conditions: >-
+    Manually approved access request on Hugging Face: full name, affiliation, an official work email
+    matching the account's primary email, and the intended research use. Non-commercial academic use
+    only; no redistribution, and each user in an organisation must register individually.
+  source: musk-model-card
+datasets:
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: musk-supplement
+    note: >-
+      Patch-level, balanced accuracy. Zero-shot: Supplementary Table 4 (caption above the table),
+      78.45 (95% CI 78.00-78.89). Linear probe on frozen features: Supplementary Table 6 (caption
+      above), 89.82 (SD 0.04, 10 runs); 10-shot: Supplementary Table 5, 83.54. The supplement's
+      "Benchmark Datasets" section describes the official 262,144 / 32,768 / 32,768 split but does not
+      say which split each protocol scored.
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: musk-supplement
+    note: >-
+      "NCT-CRC-HE-100K" / "NCT-CRC" (nine classes). Supplementary "Benchmark Datasets": supervised
+      models use the official split, 100,000 training and 7,180 test images, and zero-shot uses only
+      the official test set. Linear probe on frozen features: Supplementary Table 6 (caption above the
+      table), balanced accuracy 94.11 (SD 0.20, 10 runs); 10-shot: Supplementary Table 5, 90.60. The
+      zero-shot NCT-CRC result is not in the supplement (Supplementary Table 4 lists four other
+      datasets); it is presumably in main Fig. 3, which was paywalled.
+  - dataset: sicapv2
+    use: evaluation
+    task: gleason-pattern-classification
+    evidence: musk-supplement
+    note: >-
+      Four patch classes (non-cancerous, Gleason 3, 4, 5) on 512 x 512 patches, 9,959 train / 2,122
+      test (supplement "Benchmark Datasets"). Linear probe on frozen features: Supplementary Table 6
+      (caption above the table), balanced accuracy 78.86 (SD 0.30, 10 runs); 10-shot: Supplementary
+      Table 5, 70.08. The data-availability statement links Mendeley version 1.
+  - dataset: bracs
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: musk-supplement
+    note: >-
+      ROI-level, 6-class (N and PB grouped) and 3-class (benign / atypical / malignant) tasks. Linear
+      probe on frozen features: Supplementary Table 6 (caption above the table, rows spelled "BRCAS"),
+      balanced accuracy 64.88 (6-class) and 76.63 (3-class), SD over 10 runs; 10-shot: Supplementary
+      Table 5, 53.72 and 63.56. The split is not given per dataset; Supplementary Methods ("Supervised
+      image classification") say official folds were used if available, otherwise a label-stratified
+      split. Zero-shot image-to-image retrieval on
+      BRACS 6-class (Supplementary Table 3) is not a classification result.
+  - dataset: bcnb
+    use: evaluation
+    task: breast-receptor-status
+    evidence: musk-supplement
+    note: >-
+      Slide-level ER, PR and HER2 prediction with ABMIL over frozen MUSK tile features (Supplementary
+      Methods, "Slide-level image classification"); the supplement says models were trained on the original
+      authors' training split (629 slides), selected on validation (210) and tested on the test set
+      (218), with age, tumour size, grade and surgery added as clinical text for a multimodal model.
+      Supplementary Table 7 (caption above the table): AUC ER 0.886, PR 0.850, HER2 0.826. Nature
+      Extended Data Fig. 3a says "BCNB test set" but also "5-fold cross-validation experiments"; which
+      applies is unclear.
+limitations:
+  - value: >-
+      Several downstream cohorts (lung and gastro-oesophageal immunotherapy, melanoma relapse) are
+      private; the paper states the immunotherapy data are available only on request under a data use
+      agreement.
+    source: musk-paper
+  - value: >-
+      Tile encoder only: slide-level results use a separate ABMIL aggregator trained per task, so MUSK
+      itself does not output slide predictions.
+    source: musk-supplement
+review_status: verified
+last_verified: 2026-11-28
+reviewer_notes: >-
+  The Nature article page was paywalled on 2026-11-28 (abstract, figure titles, Extended Data
+  captions, data and code availability), and PMC12295649 returned a captcha, so all numbers come from
+  the open Supplementary Information; check main Fig. 3 (patch classification, incl. zero-shot on the
+  two datasets not in Supplementary Table 4) before verifying. In the supplement every table caption
+  sits above its table. The supplement says BCNB has 1,057 slides with 629 training slides; the BCNB
+  entry records 1,058 and 630. The docs/inbox/2026-11-20 note links the wrong DOI (s41586-024-08437-2);
+  the correct one is 10.1038/s41586-024-08378-w. No pretraining relations to TCGA projects: the
+  supplement says it used all TCGA WSIs (33 tumour types, 22,135 frozen + 11,763 FFPE slides) but
+  Supplementary Fig. 1 breaks them down by organ only and never names a project. Not recorded because
+  the datasets or tasks are not catalogued: SkinCancer, PanNuke, UniToPatho, WSSS4LUAD, Osteo,
+  RenalCell, LC25000 classification; MUV-IDH; prognosis on 16 TCGA cohorts (incl. BRCA, LUAD, LUSC,
+  RCC: survival is not a catalogued task); melanoma relapse; immunotherapy response. Not recordable
+  with the schema: retrieval, VQA, text outputs and zero-shot outputs (coverage gap 3). The Hugging Face
+  card body returned 401 without a login; weights terms come from the card's gating metadata via the
+  Hub API. No MHIST relation (not used).
+sources:
+  - key: musk-paper
+    title: "Xiang J. et al. A vision-language foundation model for precision oncology. Nature 638, 769-778 (2025)"
+    url: https://www.nature.com/articles/s41586-024-08378-w
+    kind: paper
+    accessed: 2026-11-28
+    note: Paywalled; abstract, figure titles, Extended Data captions, data and code availability were readable.
+  - key: musk-supplement
+    title: "Xiang J. et al. Nature (2025), Supplementary Information (41586_2024_8378_MOESM1_ESM.pdf)"
+    url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41586-024-08378-w/MediaObjects/41586_2024_8378_MOESM1_ESM.pdf
+    kind: paper
+    accessed: 2026-11-28
+  - key: musk-repo
+    title: lilab-stanford/MUSK (GitHub)
+    url: https://github.com/lilab-stanford/MUSK
+    kind: repository
+    accessed: 2026-11-28
+  - key: musk-model-card
+    title: xiangjx/musk model card (Hugging Face)
+    url: https://huggingface.co/xiangjx/musk
+    kind: model-card
+    accessed: 2026-11-28
+    note: Gated card; licence and access terms read from the card metadata (huggingface.co/api/models/xiangjx/musk).

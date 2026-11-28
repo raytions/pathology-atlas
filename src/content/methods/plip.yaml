@@ -1,0 +1,103 @@
+id: plip
+title: PLIP
+short_name: PLIP
+summary: >-
+  A CLIP model (ViT-B/32 image encoder plus text encoder) further trained contrastively on OpenPath,
+  about 208,000 pathology images paired with captions taken from medical Twitter posts, their top
+  replies and a pathology-filtered slice of LAION. Its image embeddings feed linear classifiers, and
+  the shared image-text space allows zero-shot labelling and text- or image-based retrieval.
+category: foundation-model
+tasks: [roi-classification]
+organs: []
+input_granularity: [patch]
+output_granularity: [patch-embedding]
+year: 2023
+venue:
+  value: Nature Medicine 29, 2307-2316 (2023)
+  source: plip-paper
+primary_paper: plip-paper
+code:
+  url: https://github.com/PathologyFoundation/plip
+  license: None stated
+  conditions: >-
+    The repository has no LICENSE file, its README has no licence section, and GitHub's licence
+    detector reports none. The README says the internal API was copied from FashionCLIP.
+  source: plip-repo
+weights:
+  availability: public
+  url: https://huggingface.co/vinid/plip
+  license: None stated
+  conditions: >-
+    Not gated; downloadable through transformers' CLIPModel. The model card gives no licence and
+    carries over the OpenAI CLIP card's use section, which says any deployed use, commercial or not,
+    is out of scope. The card's privacy note says only Tweet IDs of the training data are
+    redistributed.
+  source: plip-model-card
+datasets:
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: plip-supplement
+    note: >-
+      "Kather colon dataset" (nine tissue classes), evaluated on its 7,180-patch validation split for
+      both zero-shot and linear-probe classification (setup in bioRxiv v1 Methods, "Validation
+      datasets" paragraph: 100,000 training and 7,180 validation patches, pre-existing split; zero-shot
+      and linear probing both scored on the validation split). Zero-shot: Nat Med Supplementary
+      Information, "Additional insights of zero-shot analysis", weighted F1 0.565 (95% CI 0.559-0.572),
+      and Supplementary Table 4 (caption above the table), MCC 0.541. Linear probe (logistic regression
+      on frozen embeddings, trained on the 100,000 training patches, five seeds): Supplementary Table 5
+      (caption above), Tweets+Replies+PathLAION row, F1 0.877 (±0.002). The paper does not say whether
+      the normalised or unnormalised 100K training images were used, and wrongly describes the patches
+      as coming from TCGA.
+limitations:
+  - value: >-
+      All reported classification benchmarks are tile-level (224 x 224 inputs); the paper reports no
+      slide-level evaluation.
+    source: plip-preprint
+  - value: >-
+      OpenPath is released only as Tweet IDs and LAION references, so the training set shrinks as
+      posts are deleted and cannot be fully reconstructed.
+    source: plip-model-card
+review_status: verified
+last_verified: 2026-11-28
+reviewer_notes: >-
+  The Nat Med article page was paywalled on 2026-11-28 (abstract, figure titles, data and code
+  availability only), so the evaluation setup comes from bioRxiv v1 (the only version) and the numbers
+  from the Nat Med Supplementary Information, which is open; check the published main text (Figs. 2-3)
+  before verifying. The preprint's Kather numbers match the supplement (linear probe F1 0.877). No
+  fine-tuning relation to nct-crc-he-100k is recorded for the linear-probe training, following the conch
+  and uni entries. Not recorded because the datasets are not catalogued: zero-shot and linear probe on
+  PanNuke (benign vs malignant, own 70:30 split), DigestPath (benign vs malignant, own 70:30 split by
+  sample) and WSSS4LUAD (tumour vs normal, own 70:30 split); image retrieval on KIMIA Path24C and
+  text-to-image retrieval on PathPedia, PubMed and Books (ARCH) collections. Not recordable with the
+  schema: text embeddings, zero-shot outputs and retrieval (coverage gap 3), and image-to-image retrieval
+  on the Kather colon dataset (Supplementary Table 6). No MHIST relation (not used). The paper is not on
+  PMC.
+sources:
+  - key: plip-paper
+    title: "Huang Z. et al. A visual-language foundation model for pathology image analysis using medical Twitter. Nat Med 29, 2307-2316 (2023)"
+    url: https://www.nature.com/articles/s41591-023-02504-3
+    kind: paper
+    accessed: 2026-11-28
+    note: Paywalled; only the abstract, figure titles, data and code availability statements were readable.
+  - key: plip-supplement
+    title: "Huang Z. et al. Nat Med (2023), Supplementary Information (41591_2023_2504_MOESM1_ESM.pdf)"
+    url: https://static-content.springer.com/esm/art%3A10.1038%2Fs41591-023-02504-3/MediaObjects/41591_2023_2504_MOESM1_ESM.pdf
+    kind: paper
+    accessed: 2026-11-28
+  - key: plip-preprint
+    title: "Huang Z. et al. Leveraging medical Twitter to build a visual-language foundation model for pathology AI (bioRxiv 2023.03.29.534834 v1)"
+    url: https://www.biorxiv.org/content/10.1101/2023.03.29.534834v1
+    kind: preprint
+    accessed: 2026-11-28
+    note: Read through the bioRxiv JATS XML; the HTML page returned HTTP 429.
+  - key: plip-repo
+    title: PathologyFoundation/plip (GitHub)
+    url: https://github.com/PathologyFoundation/plip
+    kind: repository
+    accessed: 2026-11-28
+  - key: plip-model-card
+    title: vinid/plip model card (Hugging Face)
+    url: https://huggingface.co/vinid/plip
+    kind: model-card
+    accessed: 2026-11-28

@@ -211,3 +211,23 @@ Open points:
   the authors.
 - THREADS lists 1,124 TCGA breast slides in its pretraining table without naming the project; no
   pretraining relation recorded.
+
+## Model batch 3 (published 2026-11-28)
+
+New method entries: `ctranspath`, `hipt`, `plip`, `musk`, `h-optimus-1`, `path-foundation`.
+
+- CTransPath: CAMELYON16, TCGA-NSCLC and TCGA-RCC (Table 7, CLAM-SB head), CRC-VAL-HE-7K (Table 5). Read
+  from a publisher-typeset PDF copy; the ScienceDirect page was not reachable.
+- HIPT: pretraining on TCGA-BRCA, LUAD+LUSC and KIRC/KIRP/KICH (Appendix Table 3, combined rows);
+  subtyping on the same projects (Table 1, 10-fold CV, pretraining overlap); CRC-100K K-NN (split not
+  stated).
+- PLIP: CRC-VAL-HE-7K zero-shot and linear probe (supplement Tables 4-5).
+- MUSK: PCam, CRC-VAL-HE-7K, SICAPv2, BRACS (supplement Tables 4-6), BCNB receptor status (Table 7).
+  Its supplement writes BRACS as "BRCAS".
+- H-optimus-1: evidence is the Bioptimus launch note (no paper with tables); MHIST result kept in
+  reviewer notes until MHIST is reviewed.
+- Path Foundation: ER status on held-out TCGA-BRCA cases (Table 5). Its "CAMELYON16" patch task mixes
+  in non-challenge slides and its 32 pretraining TCGA studies are not listed, so neither is recorded.
+
+Inbox note: `docs/inbox/2026-11-20.md` links MUSK with a wrong DOI; the correct one is
+10.1038/s41586-024-08378-w.

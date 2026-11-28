@@ -1,0 +1,93 @@
+id: path-foundation
+title: Path Foundation
+short_name: Path Foundation
+summary: >-
+  Google's compact ViT-S patch encoder, trained with Masked Siamese Networks plus pathology-specific
+  augmentations on 60 million patches from FFPE TCGA slides of 32 solid-tumour studies, sampled at
+  5x, 10x and 20x. It turns a 224 x 224 H&E patch into a 384-dimensional embedding and is released
+  as part of Google's Health AI Developer Foundations (HAI-DEF) under its own terms of use.
+category: foundation-model
+tasks: [representation-learning, roi-classification]
+organs: []
+input_granularity: [patch]
+output_granularity: [patch-embedding]
+year: 2023
+primary_paper: lai2023-preprint
+code:
+  url: https://github.com/Google-Health/path-foundation
+  license: Apache 2.0
+  conditions: >-
+    The repository README says its contents (notebooks and the serving container implementation)
+    are Apache 2.0, while the model itself is under the HAI-DEF terms. No training code is
+    described there.
+  source: pathfoundation-repo
+weights:
+  availability: gated
+  url: https://huggingface.co/google/path-foundation
+  license: Health AI Developer Foundations terms of use
+  conditions: >-
+    Hugging Face asks users to log in and acknowledge the HAI-DEF terms; requests are processed
+    immediately. Use is governed by the HAI-DEF terms (see reviewer_notes). Also offered on Google
+    Cloud Vertex AI Model Garden.
+  source: pathfoundation-model-card
+datasets:
+  - dataset: tcga-brca
+    use: evaluation
+    task: breast-receptor-status
+    evidence: lai2023-preprint
+    note: >-
+      Weakly supervised ER status (arXiv v1 Table 5, "ER status (BRCA)"): average-pooled embeddings of
+      1,000 patches per case with a linear model, trained / tuned / tested on TCGA-BRCA cases 489 / 256
+      / 238 using the SSL case-level split, so test cases were held out from pretraining. MSN-best AUC
+      91.3%.
+limitations:
+  - value: Trained and validated only on H&E images from a limited set of scanners and countries, and only at 5x, 10x and 20x.
+    source: pathfoundation-model-card
+  - value: Pretraining used TCGA only; the paper built new splits so most patch-level test sets contain no TCGA data, but the weakly supervised tasks are TCGA-only.
+    source: lai2023-preprint
+review_status: verified
+last_verified: 2026-11-28
+reviewer_notes: >-
+  The card ties the released model to arXiv 2310.13259 (only v1 exists, 2023-10-20) and describes it
+  as ViT-S trained with MSN plus domain-specific tuning; that matches the paper's "MSN-best" ViT-S/16
+  (linear-probe 93.43%, 95% CI 92.88-93.84, vs card "93%, 95% CI 92.9-93.8"), but the card does not
+  name the variant explicitly. Card: model version 1.0.0, created 2023-12-19; Google developer docs
+  model card (updated 2026-11-06) has the same text. The CAMELYON16 task has 528 slides in total
+  (216 + 54 + 258), more than the 399 released challenge slides, so it likely includes other lymph-node
+  slides (Liu et al.); the paper gives no breakdown. TCGA-KIRP and TCGA-KICH are probably among the
+  "32 solid tumor TCGA studies" but are not named, so no pretraining relation is recorded. Uncatalogued
+  evaluation tasks: in-house breast IC / NP / TF, Lung AD subtypes, cervical CIN, CRC tumour detection,
+  Gleason NCB / RP (Nagpal et al., in-house, not PANDA), 16-class tissue type, TCGA study type
+  (10 and 31 studies), mitotic figures (breast, melanoma), TCGA survival, gene-expression sets, EGFR
+  (LUAD) and MSI (COAD). HAI-DEF terms (haidef-terms, Sections 2.2 and 3): use, modification and
+  redistribution are allowed only under the terms; redistributors must carry over the Section 3.2 use
+  restrictions and the Prohibited Use Policy, give recipients a copy of the terms, and seek health
+  regulatory authorisation where applicable. The terms are not a non-commercial licence; a reviewer
+  should confirm how to phrase that.
+sources:
+  - key: lai2023-preprint
+    title: "Lai J. et al. Domain-specific optimization and diverse evaluation of self-supervised models for histopathology (arXiv 2310.13259 v1)"
+    url: https://arxiv.org/abs/2310.13259v1
+    kind: preprint
+    accessed: 2026-11-28
+  - key: pathfoundation-model-card
+    title: google/path-foundation model card (Hugging Face)
+    url: https://huggingface.co/google/path-foundation
+    kind: model-card
+    accessed: 2026-11-28
+    note: Card text is visible without accepting the terms. Same content as the Google developer docs model card.
+  - key: pathfoundation-dev-docs
+    title: Path Foundation model card (Google Health AI Developer Foundations docs)
+    url: https://developers.google.com/health-ai-developer-foundations/path-foundation/model-card
+    kind: official-site
+    accessed: 2026-11-28
+  - key: haidef-terms
+    title: Health AI Developer Foundations Terms of Use (last updated 2024-11-23)
+    url: https://developers.google.com/health-ai-developer-foundations/terms
+    kind: official-site
+    accessed: 2026-11-28
+  - key: pathfoundation-repo
+    title: Google-Health/path-foundation (GitHub)
+    url: https://github.com/Google-Health/path-foundation
+    kind: repository
+    accessed: 2026-11-28
