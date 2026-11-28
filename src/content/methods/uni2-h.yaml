@@ -69,6 +69,12 @@ datasets:
     evidence: h0mini-preprint
     note: >-
       Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Cam16 0.855.
+  - dataset: ebrains
+    use: evaluation
+    task: brain-tumour-subtyping
+    evidence: uni-readme
+    note: >-
+      UNI README, "Slide Benchmarks" table, "EBRAINS (30 classes, Public)": 0.711. The README does not name the metric or the split.
 limitations:
   - value: No peer-reviewed paper describes UNI2-h (the model card links the original UNI paper); training details and benchmark protocol come from the model card and repository README only.
     source: uni2-model-card

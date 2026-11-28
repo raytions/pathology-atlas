@@ -1,0 +1,63 @@
+id: ebrains
+title: EBRAINS Digital Brain Tumour Atlas
+aliases: [EBRAINS, Digital Brain Tumour Atlas]
+summary: >-
+  3,115 H&E slides of 126 brain tumour types from the neuropathology archive of the Medical University
+  of Vienna, each with its WHO 2016 diagnosis and basic clinical data. Its breadth of rare tumour types
+  makes it the usual benchmark for many-class brain tumour subtyping, and a subset with IDH status is
+  used as an external test for IDH prediction.
+organs: [brain]
+diseases: [cns-tumours, diffuse-glioma]
+tasks: [brain-tumour-subtyping, glioma-idh-status]
+specimen: FFPE brain tumour tissue collected for routine diagnostics in Vienna between 1995 and 2019, plus 47 control slides; scanned with a 40x objective (228 nm per pixel) on a Hamamatsu NanoZoomer 2.0 HT.
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [slide-label]
+scale:
+  patients:
+    value: 2880
+    source: dbta-paper
+  slides:
+    value: 3115
+    source: dbta-paper
+    note: Includes 47 control (non-tumour) slides; 126 diagnostic tumour types.
+  storage:
+    value: About 3.6 TiB of NDPI files.
+    source: ebrains-kg
+version:
+  value: v1.0, released 2021-04-19.
+  source: ebrains-kg
+access:
+  method: application
+  details: Controlled access. Users need an EBRAINS account, must request access to the dataset, and must accept the EBRAINS terms of use and the Data Use Agreement for pseudonymised human data.
+  source: ebrains-kg
+terms:
+  license: EBRAINS Data Use Agreement (no named licence); non-commercial use only.
+  redistribution: Not allowed. The Data Use Agreement forbids transferring the data, in whole or part, beyond the user's institution, and any attempt to re-identify participants.
+  source: ebrains-dua
+  note: Users must cite the dataset DOI (10.25493/WQ48-ZGX).
+official_url: https://doi.org/10.25493/WQ48-ZGX
+primary_paper: dbta-paper
+limitations:
+  - value: Labels follow the WHO 2016 classification and many of the 126 types have only a few slides; benchmarks keep only the larger classes and define their own splits.
+    source: dbta-paper
+  - value: 381 of the glioblastoma scans were published earlier in the GBMatch study.
+    source: dbta-paper
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: dbta-paper
+    title: "Roetzer-Pejrimovsky et al. The Digital Brain Tumour Atlas, an open histopathology resource. Sci Data 9, 55 (2022)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8847577/
+    kind: paper
+    accessed: 2026-11-28
+  - key: ebrains-kg
+    title: "EBRAINS Knowledge Graph: The Digital Brain Tumour Atlas, v1.0 (doi 10.25493/WQ48-ZGX)"
+    url: https://search.kg.ebrains.eu/instances/Dataset/8fc108ab-e2b4-406f-8999-60269dc1f994
+    kind: data-portal
+    accessed: 2026-11-28
+  - key: ebrains-dua
+    title: EBRAINS Data Use Agreement (v1.0, 2020-06-11), linked from the dataset record
+    url: https://strapi-prod.sos-ch-dk-2.exo.io/EBRAINS_Data_Use_Agreement_90858e7836_ef3ee29d50.pdf
+    kind: official-site
+    accessed: 2026-11-28

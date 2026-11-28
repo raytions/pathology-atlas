@@ -152,6 +152,30 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): BCNB ER 0.876, PR 0.816, HER2 0.736 (heads trained on TCGA-BRCA).
+  - dataset: tcga-gbm
+    use: evaluation
+    task: glioma-idh-status
+    evidence: uni-preprint
+    note: >-
+      ABMIL on frozen features. arXiv v1 Extended Data Table 21 (caption below the table): trained on TCGA-GBMLGG with a site-stratified 525:243:355 slide split; external test on 873 EBRAINS slides. UNI balanced accuracy 0.808 / AUROC 0.925 on the TCGA test fold, 0.856 / 0.941 on EBRAINS. The paper pools TCGA-GBM and TCGA-LGG as "TCGA-GBMLGG" and gives no per-project counts.
+  - dataset: tcga-lgg
+    use: evaluation
+    task: glioma-idh-status
+    evidence: uni-preprint
+    note: >-
+      ABMIL on frozen features. arXiv v1 Extended Data Table 21 (caption below the table): trained on TCGA-GBMLGG with a site-stratified 525:243:355 slide split; external test on 873 EBRAINS slides. UNI balanced accuracy 0.808 / AUROC 0.925 on the TCGA test fold, 0.856 / 0.941 on EBRAINS. The paper pools TCGA-GBM and TCGA-LGG as "TCGA-GBMLGG" and gives no per-project counts.
+  - dataset: ebrains
+    use: evaluation
+    task: glioma-idh-status
+    evidence: uni-preprint
+    note: >-
+      ABMIL on frozen features. arXiv v1 Extended Data Table 21 (caption below the table): trained on TCGA-GBMLGG with a site-stratified 525:243:355 slide split; external test on 873 EBRAINS slides. UNI balanced accuracy 0.808 / AUROC 0.925 on the TCGA test fold, 0.856 / 0.941 on EBRAINS. EBRAINS is the external test only.
+  - dataset: ebrains
+    use: evaluation
+    task: brain-tumour-subtyping
+    evidence: uni-preprint
+    note: >-
+      ABMIL on frozen features, classes with at least 30 slides (2,319 slides), the authors' label-stratified 50:25:25 split (1,151:595:573). arXiv v1 Extended Data Tables 23-24 (captions below the tables): balanced accuracy 0.883 for 12 coarse classes and 0.675 for 30 fine classes.
 limitations:
   - value: Pretraining data (Mass-100K) comes mostly from private BWH / MGH collections plus public GTEx slides and is not released, so pretraining cannot be reproduced end to end.
     source: uni-model-card

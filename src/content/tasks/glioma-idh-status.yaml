@@ -1,0 +1,23 @@
+id: glioma-idh-status
+title: Glioma IDH status prediction
+scope: specific
+organs: [brain]
+diseases: [diffuse-glioma]
+broader: [wsi-classification]
+prediction_target: IDH mutation status (mutant vs wild type) per glioma slide, predicted from H&E.
+summary: >-
+  Predicting a key molecular marker of diffuse glioma from the H&E slide. The usual protocol trains on
+  TCGA glioblastoma and lower-grade glioma slides and tests on the IDH-annotated part of EBRAINS.
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: uni-preprint
+    title: "Chen et al. A general-purpose self-supervised model for computational pathology. arXiv 2308.15474v1 (2023)"
+    url: https://arxiv.org/abs/2308.15474v1
+    kind: preprint
+    accessed: 2026-11-28
+  - key: tcga-lgg-2015
+    title: "The Cancer Genome Atlas Research Network. Comprehensive, integrative genomic analysis of diffuse lower-grade gliomas. N Engl J Med 372, 2481-2498 (2015)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4530011/
+    kind: paper
+    accessed: 2026-11-28

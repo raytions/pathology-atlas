@@ -91,6 +91,12 @@ datasets:
       Supplementary Table 7 (caption above the table): AUC ER 0.886, PR 0.850, HER2 0.826. Nature
       Extended Data Fig. 3a says "BCNB test set" but also "5-fold cross-validation experiments"; which
       applies is unclear.
+  - dataset: ebrains
+    use: evaluation
+    task: glioma-idh-status
+    evidence: musk-supplement
+    note: >-
+      "MUV-IDH": 872 EBRAINS slides (333 IDH-mutant, 539 wild type). ABMIL over MUSK tile features fused with clinical text (age, sex, grade, location), so not an image-only result. Supplementary Table 7 (caption above the table): AUC 0.978. The split is not stated in the supplement.
 limitations:
   - value: >-
       Several downstream cohorts (lung and gastro-oesophageal immunotherapy, melanoma relapse) are

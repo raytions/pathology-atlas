@@ -1,0 +1,70 @@
+id: tcga-gbm
+title: TCGA-GBM
+aliases: [TCGA glioblastoma project]
+summary: >-
+  The TCGA glioblastoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides,
+  with the diagnosis implied by project membership, are one of the standard sources of whole slides for
+  glioma benchmarks; papers build their own splits from them.
+organs: [brain]
+diseases: [diffuse-glioma]
+tasks: [glioma-idh-status]
+specimen: Primary tumour resections from TCGA cases. GDC tags each slide image as "Diagnostic Slide" or "Tissue Slide"; slide-classification papers use the diagnostic slides.
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [slide-label]
+scale:
+  patients:
+    value: 617
+    source: gdc-api
+    note: Cases in the GDC project (Data Release 46.0); 389 of them have at least one diagnostic slide.
+  slides:
+    value: 860
+    source: gdc-api
+    note: Diagnostic Slide SVS files (Data Release 46.0). A further 1,193 "Tissue Slide" images cover 606 cases.
+  storage:
+    value: About 444 GB of diagnostic slide files (Data Release 46.0).
+    source: gdc-api
+version:
+  value: Counts from GDC Data Release 46.0 (2026-08-10). They change between GDC releases.
+  source: gdc-api
+access:
+  method: open-download
+  details: All slide image files are open access on the GDC (no dbGaP authorisation), downloadable from the portal, the GDC Data Transfer Tool or the API.
+  source: gdc-api
+terms:
+  license: No licence stated by GDC or NCI.
+  redistribution: Not addressed. Users of GDC open data must follow the NIH Genomic Data Sharing Policy, which forbids attempts to identify participants and requires acknowledging the dataset and repository; NCI asks for the TCGA Research Network acknowledgement.
+  source: gdc-policy
+official_url: https://portal.gdc.cancer.gov/projects/TCGA-GBM
+primary_paper: brennan-2013
+limitations:
+  - value: IDH1 status is a GDC clinical field but is filled for few cases (TCGA-LGG 129 of 516, TCGA-GBM none in Data Release 46.0); papers take IDH labels from the TCGA marker papers or cBioPortal.
+    source: gdc-api
+  - value: Many patients have more than one diagnostic slide, so splits must be made by patient.
+    source: cooper-2018
+  - value: TCGA also scanned frozen sections, whose freezing artefacts can confound image analysis; mixing them with the FFPE diagnostic slides changes the task.
+    source: cooper-2018
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: gdc-api
+    title: "NCI Genomic Data Commons API, files and cases endpoints for TCGA-GBM (Data Release 46.0)"
+    url: https://api.gdc.cancer.gov/files
+    kind: data-portal
+    accessed: 2026-11-28
+    note: Slide images filtered by project, data_type "Slide Image" and experimental_strategy "Diagnostic Slide"; file count, distinct cases, summed file_size and access level.
+  - key: gdc-policy
+    title: "NCI Genomic Data Commons: data access policies"
+    url: https://gdc.cancer.gov/access-data/data-access-policies
+    kind: official-site
+    accessed: 2026-11-28
+  - key: cooper-2018
+    title: "Cooper et al. PanCancer insights from The Cancer Genome Atlas: the pathologist's perspective. J Pathol 244, 512-524 (2018)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6240356/
+    kind: paper
+    accessed: 2026-11-28
+  - key: brennan-2013
+    title: "Brennan et al. The somatic genomic landscape of glioblastoma. Cell 155, 462-477 (2013)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3910500/
+    kind: paper
+    accessed: 2026-11-28

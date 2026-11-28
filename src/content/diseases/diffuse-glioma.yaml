@@ -1,0 +1,16 @@
+id: diffuse-glioma
+title: Diffuse glioma
+organs: [brain]
+synonyms: [Glioblastoma, Lower-grade glioma, GBM, LGG]
+summary: >-
+  Infiltrating gliomas of the brain, from lower-grade astrocytomas and oligodendrogliomas to
+  glioblastoma. Molecular markers, above all IDH mutation, separate groups with very different
+  outcomes and now enter the diagnosis alongside histology.
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: tcga-lgg-2015
+    title: "The Cancer Genome Atlas Research Network. Comprehensive, integrative genomic analysis of diffuse lower-grade gliomas. N Engl J Med 372, 2481-2498 (2015)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4530011/
+    kind: paper
+    accessed: 2026-11-28

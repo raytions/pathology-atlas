@@ -111,6 +111,30 @@ datasets:
     evidence: titan-preprint
     note: >-
       Linear probe for ER, PR and HER2 on the authors' own label-stratified 60:20:20 split (676:170:212 slides), not the official BCNB split. arXiv v1 Extended Data Tables 32-34 (captions say "BCNC"): AUROC ER 0.920, PR 0.857, HER2 0.761.
+  - dataset: ebrains
+    use: evaluation
+    task: brain-tumour-subtyping
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings, 30 classes, 2,319 slides on a single 50:25:25 split (1,151:595:573). arXiv v1 Extended Data Table 17 (caption below the table): logistic-regression balanced accuracy 0.735.
+  - dataset: tcga-gbm
+    use: evaluation
+    task: glioma-idh-status
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings. arXiv v1 Extended Data Table 35 (caption below the table): TCGA-GBMLGG, 1,123 slides from 558 patients (five-fold splits per the journal version), with 873 EBRAINS slides as an external test. TITAN AUROC 0.972 / balanced accuracy 0.919 on TCGA, 0.960 / 0.908 on EBRAINS. The paper pools TCGA-GBM and TCGA-LGG as "TCGA-GBMLGG" and gives no per-project counts.
+  - dataset: tcga-lgg
+    use: evaluation
+    task: glioma-idh-status
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings. arXiv v1 Extended Data Table 35 (caption below the table): TCGA-GBMLGG, 1,123 slides from 558 patients (five-fold splits per the journal version), with 873 EBRAINS slides as an external test. TITAN AUROC 0.972 / balanced accuracy 0.919 on TCGA, 0.960 / 0.908 on EBRAINS. The paper pools TCGA-GBM and TCGA-LGG as "TCGA-GBMLGG" and gives no per-project counts.
+  - dataset: ebrains
+    use: evaluation
+    task: glioma-idh-status
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings. arXiv v1 Extended Data Table 35 (caption below the table): TCGA-GBMLGG, 1,123 slides from 558 patients (five-fold splits per the journal version), with 873 EBRAINS slides as an external test. TITAN AUROC 0.972 / balanced accuracy 0.919 on TCGA, 0.960 / 0.908 on EBRAINS. EBRAINS is the external test only.
 limitations:
   - value: Pretraining slides (Mass-340K, mostly Mass General Brigham collections) and reports are not public.
     source: titan-paper

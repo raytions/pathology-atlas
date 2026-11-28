@@ -140,6 +140,16 @@ datasets:
       whether CRC-VAL-HE-7K was used are not stated. arXiv v1 Appendix C.2, Table 5 (caption below the
       table), row "ViT-16PF, PANC, S1": multiclass AUC 0.941 unnormalised (CRC-100K-R), 0.983
       normalised (CRC-100K-N).
+  - dataset: tcga-gbm
+    use: pretraining
+    evidence: hipt-preprint
+    note: >-
+      Appendix A, Table 3 (caption below the table): one combined "GBMLGG" row, 1,541 slides and 54,158 regions; not split by project.
+  - dataset: tcga-lgg
+    use: pretraining
+    evidence: hipt-preprint
+    note: >-
+      Appendix A, Table 3 (caption below the table): one combined "GBMLGG" row, 1,541 slides and 54,158 regions; not split by project.
 limitations:
   - value: >-
       The authors note that ViT-256-16 was pretrained on almost all of TCGA while evaluation lacks

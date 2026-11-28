@@ -70,6 +70,30 @@ datasets:
     evidence: threads-preprint
     note: >-
       Two protocols. (1) External test for TCGA-BRCA-trained ER and PR probes on all 1,058 BCNB patients: AUC 0.885 (ER) and 0.794 (PR) (main text; Extended Data Table 39). (2) Linear probe with 5-fold cross-validation within BCNB for ER, PR and HER2, not on the official split (Extended Data Table 11).
+  - dataset: ebrains
+    use: evaluation
+    task: brain-tumour-subtyping
+    evidence: threads-preprint
+    note: >-
+      Linear probe reusing the UNI splits (train 1,746, test 573). Extended Data Table 24 (caption above the table): balanced accuracy 0.742 (30 fine classes) and 0.916 (12 coarse classes).
+  - dataset: tcga-gbm
+    use: fine-tuning
+    task: glioma-idh-status
+    evidence: threads-preprint
+    note: >-
+      Training cohort only: a linear probe on frozen THREADS slide embeddings is trained on all 1,123 TCGA-GBMLGG slides and tested on EBRAINS (Extended Data Table 39). The paper pools TCGA-GBM and TCGA-LGG as "TCGA-GBMLGG" and gives no per-project counts.
+  - dataset: tcga-lgg
+    use: fine-tuning
+    task: glioma-idh-status
+    evidence: threads-preprint
+    note: >-
+      Training cohort only: a linear probe on frozen THREADS slide embeddings is trained on all 1,123 TCGA-GBMLGG slides and tested on EBRAINS (Extended Data Table 39). The paper pools TCGA-GBM and TCGA-LGG as "TCGA-GBMLGG" and gives no per-project counts.
+  - dataset: ebrains
+    use: evaluation
+    task: glioma-idh-status
+    evidence: threads-preprint
+    note: >-
+      External test for the TCGA-GBMLGG-trained IDH probe: AUC 0.961 (0.947-0.975) (Extended Data Table 39; main text).
 limitations:
   - value: Described in a preprint only (arXiv v1, January 2025), and the weights have not been released, so its reported results cannot yet be reproduced with a released model.
     source: threads-preprint

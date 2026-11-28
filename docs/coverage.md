@@ -231,3 +231,22 @@ New method entries: `ctranspath`, `hipt`, `plip`, `musk`, `h-optimus-1`, `path-f
 
 Inbox note: `docs/inbox/2026-11-20.md` links MUSK with a wrong DOI; the correct one is
 10.1038/s41586-024-08378-w.
+
+## Review, third-party evidence and brain (published 2026-11-28)
+
+- MHIST, colorectal polyps, polyp classification and Kather 2019 VGG19 re-checked and verified. MHIST
+  gains evaluations from H-optimus-0, H-optimus-1, Virchow, Virchow2 and H0-mini.
+- Third-party rule (CONTRIBUTING.md): a benchmark table from another paper may evidence a relation
+  only when the method's own sources report nothing on that dataset; the note starts "Third-party
+  result". 47 relations added from H0-mini Table 1, Virchow2 Table 2 and Phikon-v2 Table 2.
+- Brain: organ `brain`, diseases `cns-tumours`, `diffuse-glioma`; tasks `brain-tumour-subtyping`,
+  `glioma-idh-status`; datasets `ebrains` (controlled access, DUA), `tcga-gbm`, `tcga-lgg`. Relations
+  for UNI, UNI2-h, CONCH, TITAN, THREADS, MUSK (evaluation), THREADS (TCGA training cohort), HIPT and
+  Phikon-v2 (pretraining).
+
+Open points:
+- Phikon-v2 Table 2 labels its EBRAINS column "IDH1" but describes a 5-class histomolecular subtyping
+  task; neither its own nor the third-party EBRAINS rows are recorded.
+- Further third-party EBRAINS results exist in the UNI and CONCH READMEs and MUSK Supplementary Table 7
+  for models whose YAML does not cite those sources; not added.
+- MUSK's EBRAINS IDH result fuses clinical text with the image features.

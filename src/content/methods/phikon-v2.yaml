@@ -129,6 +129,16 @@ datasets:
     evidence: h0mini-preprint
     note: >-
       Third-party result, reported by the H0-mini authors (Bioptimus / Owkin), not by this model's authors. arXiv v3 Table 1 (eva benchmark, [CLS] embeddings, balanced accuracy; eva version, split and head not stated): Pcam 0.893.
+  - dataset: tcga-gbm
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 859 FFPE + 1,192 frozen slides (arXiv v1 Extended Table 6).
+  - dataset: tcga-lgg
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 844 FFPE + 728 frozen slides (arXiv v1 Extended Table 6).
 limitations:
   - value: Some TCGA downstream training cohorts overlap the pretraining data; the authors say they report AUC only on external validation sets to limit leakage, although the PANDA and CAMELYON16 test sets come from the same sources as their training data.
     source: phikon2-preprint
