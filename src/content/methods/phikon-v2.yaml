@@ -35,6 +35,59 @@ datasets:
       Six-class ISUP grading (ISUP task), Table 2 of arXiv v1. Uses the authors' own stratified split
       (9,553 train / 1,062 test slides), not a challenge split, so numbers are not comparable with
       PANDA leaderboard results.
+  - dataset: tcga-luad
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 531 FFPE + 1,067 frozen slides (arXiv v1 Extended Table 6). CPTAC-LUAD is not listed.
+  - dataset: tcga-lusc
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 512 FFPE + 1,100 frozen slides (arXiv v1 Extended Table 6). CPTAC-LUAD is not listed.
+  - dataset: tcga-kirc
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 519 FFPE + 1,654 frozen slides (arXiv v1 Extended Table 6). CPTAC-LUAD is not listed.
+  - dataset: tcga-kirp
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 284 FFPE + 473 frozen slides (arXiv v1 Extended Table 6). CPTAC-LUAD is not listed.
+  - dataset: tcga-kich
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 121 FFPE + 205 frozen slides (arXiv v1 Extended Table 6). CPTAC-LUAD is not listed.
+  - dataset: cptac-ccrcc
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 783 slides (arXiv v1 Extended Table 6). CPTAC-LUAD is not listed.
+  - dataset: cptac-lscc
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 1,081 slides (arXiv v1 Extended Table 6). CPTAC-LUAD is not listed.
+  - dataset: tcga-kirc
+    use: fine-tuning
+    task: rcc-subtyping
+    evidence: phikon2-preprint
+    note: >-
+      Training cohort only: ABMIL heads on frozen features are trained on TCGA-KIRC + KIRP + KICH combined (949 FFPE slides, 897 patients; 5x magnification, 5-fold cross-validation, 25-model ensemble) and tested on the external DHMC cohort, which is not catalogued (arXiv v1 Section 3.4; Table 2, DHMC AUC 0.989). The paper notes that TCGA downstream training cohorts overlap with the pretraining data.
+  - dataset: tcga-kirp
+    use: fine-tuning
+    task: rcc-subtyping
+    evidence: phikon2-preprint
+    note: >-
+      Training cohort only: ABMIL heads on frozen features are trained on TCGA-KIRC + KIRP + KICH combined (949 FFPE slides, 897 patients; 5x magnification, 5-fold cross-validation, 25-model ensemble) and tested on the external DHMC cohort, which is not catalogued (arXiv v1 Section 3.4; Table 2, DHMC AUC 0.989). The paper notes that TCGA downstream training cohorts overlap with the pretraining data.
+  - dataset: tcga-kich
+    use: fine-tuning
+    task: rcc-subtyping
+    evidence: phikon2-preprint
+    note: >-
+      Training cohort only: ABMIL heads on frozen features are trained on TCGA-KIRC + KIRP + KICH combined (949 FFPE slides, 897 patients; 5x magnification, 5-fold cross-validation, 25-model ensemble) and tested on the external DHMC cohort, which is not catalogued (arXiv v1 Section 3.4; Table 2, DHMC AUC 0.989). The paper notes that TCGA downstream training cohorts overlap with the pretraining data.
 limitations:
   - value: Some TCGA downstream training cohorts overlap the pretraining data; the authors say they report AUC only on external validation sets to limit leakage, although the PANDA and CAMELYON16 test sets come from the same sources as their training data.
     source: phikon2-preprint

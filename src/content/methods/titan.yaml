@@ -45,6 +45,54 @@ datasets:
       Linear probing for six-class ISUP grading, quadratic Cohen's kappa (Supplementary Table 36;
       Extended Data Table 28 in arXiv v1). Slides were quality-filtered to 9,555 and split 80:10:10 by
       the authors, not by the challenge, so numbers are not comparable with the leaderboard.
+  - dataset: tcga-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings. TCGA-NSCLC: 1,043 diagnostic slides from 946 patients (LUAD 531, LUSC 512), 5-fold cross-validation, label-stratified 60:20:20; "CPTAC-NSCLC" (1,091 slides, 422 patients) is an external test. arXiv v1 Extended Data Table 19: logistic-regression AUROC 0.982 on TCGA, 0.985 on CPTAC.
+  - dataset: tcga-lusc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings. TCGA-NSCLC: 1,043 diagnostic slides from 946 patients (LUAD 531, LUSC 512), 5-fold cross-validation, label-stratified 60:20:20; "CPTAC-NSCLC" (1,091 slides, 422 patients) is an external test. arXiv v1 Extended Data Table 19: logistic-regression AUROC 0.982 on TCGA, 0.985 on CPTAC.
+  - dataset: cptac-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings. TCGA-NSCLC: 1,043 diagnostic slides from 946 patients (LUAD 531, LUSC 512), 5-fold cross-validation, label-stratified 60:20:20; "CPTAC-NSCLC" (1,091 slides, 422 patients) is an external test. arXiv v1 Extended Data Table 19: logistic-regression AUROC 0.982 on TCGA, 0.985 on CPTAC. The CPTAC collections are not named; inferred from the LUAD / LUSC labels.
+  - dataset: cptac-lscc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings. TCGA-NSCLC: 1,043 diagnostic slides from 946 patients (LUAD 531, LUSC 512), 5-fold cross-validation, label-stratified 60:20:20; "CPTAC-NSCLC" (1,091 slides, 422 patients) is an external test. arXiv v1 Extended Data Table 19: logistic-regression AUROC 0.982 on TCGA, 0.985 on CPTAC. The CPTAC collections are not named; inferred from the LUAD / LUSC labels.
+  - dataset: tcga-kirc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings, OncoTree code (3 classes) on TCGA-RCC; arXiv v1 Extended Data Table 20: logistic-regression balanced accuracy 0.942 on TCGA, 0.918 on the pooled CPTAC-DHMC external cohort (872 slides). The TCGA projects are not named; inferred from the CCRCC / PRCC / CHRCC classes.
+  - dataset: tcga-kirp
+    use: evaluation
+    task: rcc-subtyping
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings, OncoTree code (3 classes) on TCGA-RCC; arXiv v1 Extended Data Table 20: logistic-regression balanced accuracy 0.942 on TCGA, 0.918 on the pooled CPTAC-DHMC external cohort (872 slides). The TCGA projects are not named; inferred from the CCRCC / PRCC / CHRCC classes.
+  - dataset: tcga-kich
+    use: evaluation
+    task: rcc-subtyping
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings, OncoTree code (3 classes) on TCGA-RCC; arXiv v1 Extended Data Table 20: logistic-regression balanced accuracy 0.942 on TCGA, 0.918 on the pooled CPTAC-DHMC external cohort (872 slides). The TCGA projects are not named; inferred from the CCRCC / PRCC / CHRCC classes.
+  - dataset: cptac-ccrcc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: titan-preprint
+    note: >-
+      Linear probe on frozen slide embeddings, OncoTree code (3 classes) on TCGA-RCC; arXiv v1 Extended Data Table 20: logistic-regression balanced accuracy 0.942 on TCGA, 0.918 on the pooled CPTAC-DHMC external cohort (872 slides). External test only. CPTAC-CCRCC contains clear cell cases only and is scored together with DHMC-RCC, so there is no CPTAC-only result.
 limitations:
   - value: Pretraining slides (Mass-340K, mostly Mass General Brigham collections) and reports are not public.
     source: titan-paper

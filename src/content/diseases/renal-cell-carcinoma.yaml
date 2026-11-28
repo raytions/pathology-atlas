@@ -1,0 +1,26 @@
+id: renal-cell-carcinoma
+title: Renal cell carcinoma
+organs: [kidney]
+synonyms: [RCC]
+summary: >-
+  Carcinoma of the kidney arising from the renal tubules. Clear cell, papillary and chromophobe
+  carcinoma are its most common histological subtypes; they differ in morphology and genetics, and
+  TCGA profiled each in a separate project.
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: tcga-kirc-2013
+    title: "The Cancer Genome Atlas Research Network. Comprehensive molecular characterization of clear cell renal cell carcinoma. Nature 499, 43-49 (2013)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3771322/
+    kind: paper
+    accessed: 2026-11-28
+  - key: tcga-kirp-2016
+    title: "The Cancer Genome Atlas Research Network. Comprehensive molecular characterization of papillary renal-cell carcinoma. N Engl J Med 374, 135-145 (2016)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4775252/
+    kind: paper
+    accessed: 2026-11-28
+  - key: tcga-kich-2014
+    title: "Davis et al. The somatic genomic landscape of chromophobe renal cell carcinoma. Cancer Cell 26, 319-330 (2014)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4160352/
+    kind: paper
+    accessed: 2026-11-28

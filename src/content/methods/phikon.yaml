@@ -22,7 +22,62 @@ weights:
   license: Owkin non-commercial licence
   conditions: Downloadable from Hugging Face without an access request at the time of checking.
   source: phikon-model-card
-datasets: []
+datasets:
+  - dataset: tcga-luad
+    use: pretraining
+    evidence: phikon-supplement
+    note: >-
+      Part of the PanCancer40M pretraining set (6,093 FFPE diagnostic slides from TCGA): 468 patients, 530 slides (supplement Table B1).
+  - dataset: tcga-lusc
+    use: pretraining
+    evidence: phikon-supplement
+    note: >-
+      Part of the PanCancer40M pretraining set (6,093 FFPE diagnostic slides from TCGA): 478 patients, 512 slides (supplement Table B1).
+  - dataset: tcga-kirc
+    use: pretraining
+    evidence: phikon-supplement
+    note: >-
+      Part of the PanCancer40M pretraining set (6,093 FFPE diagnostic slides from TCGA): 514 patients, 519 slides (supplement Table B1).
+  - dataset: tcga-kirp
+    use: pretraining
+    evidence: phikon-supplement
+    note: >-
+      Part of the PanCancer40M pretraining set (6,093 FFPE diagnostic slides from TCGA): 107 patients, 110 slides (supplement Table B1).
+  - dataset: tcga-kich
+    use: pretraining
+    evidence: phikon-supplement
+    note: >-
+      Part of the PanCancer40M pretraining set (6,093 FFPE diagnostic slides from TCGA): 121 patients, 121 slides (supplement Table B1).
+  - dataset: tcga-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: phikon-supplement
+    note: >-
+      "TCGA-NSCLC[CType]": ABMIL on frozen features, 5 x 5 nested cross-validation within TCGA (947 patients), no external test. Supplement Table F1: AUC 97.7 ± 1.3. The same TCGA projects are in the pretraining set (Table B1); the paper does not discuss this overlap.
+  - dataset: tcga-lusc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: phikon-supplement
+    note: >-
+      "TCGA-NSCLC[CType]": ABMIL on frozen features, 5 x 5 nested cross-validation within TCGA (947 patients), no external test. Supplement Table F1: AUC 97.7 ± 1.3. The same TCGA projects are in the pretraining set (Table B1); the paper does not discuss this overlap.
+  - dataset: tcga-kirc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: phikon-supplement
+    note: >-
+      "TCGA-RCC[CType]": ABMIL on frozen features, 5 x 5 nested cross-validation within TCGA (882 patients, 934 slides), no external test. Supplement Table F1: AUC 99.5 ± 0.2. The same TCGA projects are in the pretraining set (Table B1); the paper does not discuss this overlap.
+  - dataset: tcga-kirp
+    use: evaluation
+    task: rcc-subtyping
+    evidence: phikon-supplement
+    note: >-
+      "TCGA-RCC[CType]": ABMIL on frozen features, 5 x 5 nested cross-validation within TCGA (882 patients, 934 slides), no external test. Supplement Table F1: AUC 99.5 ± 0.2. The same TCGA projects are in the pretraining set (Table B1); the paper does not discuss this overlap.
+  - dataset: tcga-kich
+    use: evaluation
+    task: rcc-subtyping
+    evidence: phikon-supplement
+    note: >-
+      "TCGA-RCC[CType]": ABMIL on frozen features, 5 x 5 nested cross-validation within TCGA (882 patients, 934 slides), no external test. Supplement Table F1: AUC 99.5 ± 0.2. The same TCGA projects are in the pretraining set (Table B1); the paper does not discuss this overlap.
 limitations:
   - value: Trained on TCGA tiles, so evaluations on TCGA cohorts can overlap with pretraining data.
     source: phikon-model-card
@@ -53,3 +108,8 @@ sources:
     url: https://github.com/owkin/HistoSSLscaling
     kind: repository
     accessed: 2026-11-20
+  - key: phikon-supplement
+    title: "Filiot et al. Scaling self-supervised learning for histopathology with masked image modeling. medRxiv supplementary material (media-1.pdf, v3 path)"
+    url: https://www.medrxiv.org/content/medrxiv/early/2024/12/18/2023.07.21.23292757/DC1/embed/media-1.pdf
+    kind: preprint
+    accessed: 2026-11-28

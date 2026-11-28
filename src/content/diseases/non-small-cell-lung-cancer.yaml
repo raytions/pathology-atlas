@@ -1,0 +1,21 @@
+id: non-small-cell-lung-cancer
+title: Non-small cell lung cancer
+organs: [lung]
+synonyms: [NSCLC]
+summary: >-
+  The group of lung carcinomas that includes adenocarcinoma and squamous cell carcinoma, its two most
+  common histological subtypes. The subtypes differ in morphology and in their molecular alterations,
+  and the subtype is reported from the H&E slide.
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: tcga-luad-2014
+    title: "The Cancer Genome Atlas Research Network. Comprehensive molecular profiling of lung adenocarcinoma. Nature 511, 543-550 (2014)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4231481/
+    kind: paper
+    accessed: 2026-11-28
+  - key: tcga-lusc-2012
+    title: "The Cancer Genome Atlas Research Network. Comprehensive genomic characterization of squamous cell lung cancers. Nature 489, 519-525 (2012)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC3466113/
+    kind: paper
+    accessed: 2026-11-28

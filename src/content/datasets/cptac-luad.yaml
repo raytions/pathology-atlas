@@ -1,0 +1,55 @@
+id: cptac-luad
+title: CPTAC-LUAD
+aliases: [Clinical Proteomic Tumor Analysis Consortium lung adenocarcinoma cohort]
+summary: >-
+  H&E whole-slide images from the CPTAC lung adenocarcinoma proteogenomic cohort, released on The Cancer Imaging
+  Archive. Slides include tumour and normal tissue from the same patients. Slide-classification papers
+  commonly use it as an external test set for models trained on TCGA.
+organs: [lung]
+diseases: [non-small-cell-lung-cancer]
+tasks: [nsclc-subtyping]
+specimen: Tumour and normal tissue from CPTAC lung adenocarcinoma cases; mostly FFPE, a minority OCT-embedded (1090 FFPE / 47 OCT; 730 tumour / 407 normal slides in the TCIA pathology metadata).
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [slide-label]
+scale:
+  patients:
+    value: 243
+    source: tcia
+    note: Subjects with pathology images, Version 13 (2025-08-01). Radiology subjects are counted separately.
+  slides:
+    value: 1137
+    source: tcia
+    note: SVS whole-slide images, Version 13 (2025-08-01).
+  storage:
+    value: About 431.5 GB of SVS files (Version 13).
+    source: tcia
+version:
+  value: TCIA Version 13, released 2025-08-01. Counts change between versions.
+  source: tcia
+access:
+  method: open-download
+  details: Public download of SVS files from TCIA through an IBM Aspera link, also browsable in PathDB; no registration mentioned. DICOM-converted copies are distributed by the NCI Imaging Data Commons.
+  source: tcia
+terms:
+  license: CC BY 4.0
+  redistribution: Allowed under CC BY 4.0. Users must follow the TCIA Data Usage Policy, cite the collection DOI (10.7937/K9/TCIA.2018.PAT12TBS) and include the CPTAC acknowledgement.
+  source: tcia
+official_url: https://www.cancerimagingarchive.net/collection/cptac-luad/
+primary_paper: gillette-2020
+limitations:
+  - value: Each case contributes several slides, including normal tissue; a subtyping test set has to select tumour slides and group them by patient.
+    source: tcia
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: tcia
+    title: "The Cancer Imaging Archive: CPTAC-LUAD collection (Version 13), DOI 10.7937/K9/TCIA.2018.PAT12TBS"
+    url: https://www.cancerimagingarchive.net/collection/cptac-luad/
+    kind: data-portal
+    accessed: 2026-11-28
+  - key: gillette-2020
+    title: "Gillette et al. Proteogenomic characterization reveals therapeutic vulnerabilities in lung adenocarcinoma. Cell 182, 200-225 (2020)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7373300/
+    kind: paper
+    accessed: 2026-11-28

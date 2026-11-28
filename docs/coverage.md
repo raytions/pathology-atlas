@@ -167,3 +167,25 @@ Still missing or open:
 - H0-mini relations rely on the eva task mapping. The paper names no eva version; its "MonaiDiceScore"
   metric name narrows it to eva 0.1.7, 0.1.8 or main between 2024-12-09 and 2025-01-27.
 - `OUTPUT_GRANULARITY` now has `patch-label` (patch-level prediction); `kather2019-vgg19` uses it.
+
+## Lung and kidney (published 2026-11-28)
+
+One entry per GDC / TCIA project: `tcga-luad`, `tcga-lusc`, `tcga-kirc`, `tcga-kirp`, `tcga-kich`
+(counts from GDC Data Release 46.0), `cptac-luad`, `cptac-lscc`, `cptac-ccrcc` (TCIA versions 13, 15, 14).
+New organs `lung`, `kidney`; diseases `non-small-cell-lung-cancer`, `renal-cell-carcinoma`; tasks
+`nsclc-subtyping`, `rcc-subtyping`. Relations added to UNI, CONCH, CLAM, TransMIL, TITAN (evaluation),
+THREADS, Phikon-v2, H-optimus-0 (training cohort only, recorded as fine-tuning), Phikon and Phikon-v2
+(pretraining). No relation found for ABMIL, UNI2-h, Virchow, Virchow2, Prov-GigaPath, H0-mini.
+
+Open points:
+- CLAM and TITAN do not name the CPTAC collections or TCGA projects; the mapping is inferred from class
+  labels and noted on each relation.
+- CPTAC-CCRCC is clear cell only. UNI and TITAN score it pooled with the in-house DHMC cohort; the
+  relation is recorded with that note.
+- H0-mini was trained on "the same dataset" as Phikon (TCGA), but its paper gives no project list, so no
+  pretraining relation is recorded.
+- The UNI Nature Medicine main text attributes RCC numbers to NSCLC subtyping (Supplementary Table 23);
+  relations cite arXiv v1 Extended Data Tables 15-16 instead.
+- Not recorded (other tasks): mutation, survival and retrieval tasks on these projects in TITAN,
+  THREADS, Prov-GigaPath and CONCH.
+

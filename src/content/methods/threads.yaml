@@ -40,6 +40,18 @@ datasets:
       single fold (Extended Data Table 14 of arXiv v1). Slides with equivocal labels were excluded
       (9,555 remain) and the train / test split is the one used by Prov-GigaPath (7,647 / 954 WSIs),
       not a PANDA challenge split, so numbers are not comparable with the leaderboard.
+  - dataset: tcga-luad
+    use: fine-tuning
+    task: nsclc-subtyping
+    evidence: threads-preprint
+    note: >-
+      Training cohort only: a linear probe on frozen THREADS slide embeddings is trained on "TCGA-Lung" (1,043 slides, 946 patients; LUAD 531, LUSC 512) and tested on the in-house MGB-Lung cohort (Online Methods, "TCGA (generalizability)"; Extended Data Table 39). No result on TCGA itself is reported.
+  - dataset: tcga-lusc
+    use: fine-tuning
+    task: nsclc-subtyping
+    evidence: threads-preprint
+    note: >-
+      Training cohort only: a linear probe on frozen THREADS slide embeddings is trained on "TCGA-Lung" (1,043 slides, 946 patients; LUAD 531, LUSC 512) and tested on the in-house MGB-Lung cohort (Online Methods, "TCGA (generalizability)"; Extended Data Table 39). No result on TCGA itself is reported.
 limitations:
   - value: Described in a preprint only (arXiv v1, January 2025), and the weights have not been released, so its reported results cannot yet be reproduced with a released model.
     source: threads-preprint

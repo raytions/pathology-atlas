@@ -1,0 +1,62 @@
+id: cptac-ccrcc
+title: CPTAC-CCRCC
+aliases: [Clinical Proteomic Tumor Analysis Consortium clear cell renal cell carcinoma cohort]
+summary: >-
+  H&E whole-slide images from the CPTAC clear cell renal cell carcinoma proteogenomic cohort, released
+  on The Cancer Imaging Archive. All tumour slides are clear cell, so in subtyping papers it serves only
+  as part of an external test set, pooled with other cohorts that contain the rarer subtypes.
+organs: [kidney]
+diseases: [renal-cell-carcinoma]
+tasks: [rcc-subtyping]
+specimen: Tumour and normal kidney tissue from CPTAC clear cell RCC cases; mostly FFPE, a minority OCT-embedded (706 FFPE / 77 OCT; 524 tumour / 259 normal slides in the clear cell set of the TCIA pathology metadata).
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [slide-label]
+scale:
+  patients:
+    value: 222
+    source: tcia
+    note: Subjects in the clear cell pathology set, Version 14 (2025-07-07). The collection also holds a separate "non-CCRCC / Rare Kidney Tumor" set of 39 subjects and 128 slides.
+  slides:
+    value: 783
+    source: tcia
+    note: SVS whole-slide images in the clear cell set, Version 14; excludes the 128 rare-tumour slides.
+  storage:
+    value: About 190 GB for the clear cell slides (Version 14); the rare-tumour slides add about 27 GB.
+    source: tcia
+version:
+  value: TCIA Version 14, released 2025-07-07. Counts change between versions.
+  source: tcia
+access:
+  method: open-download
+  details: Public download of SVS files from TCIA through an IBM Aspera link, also browsable in PathDB; no registration mentioned. DICOM-converted copies are distributed by the NCI Imaging Data Commons.
+  source: tcia
+terms:
+  license: CC BY 4.0
+  redistribution: Allowed under CC BY 4.0. Users must follow the TCIA Data Usage Policy, cite the collection DOI (10.7937/K9/TCIA.2018.OBLAMN27) and include the CPTAC acknowledgement.
+  source: tcia
+official_url: https://www.cancerimagingarchive.net/collection/cptac-ccrcc/
+primary_paper: li-2023
+limitations:
+  - value: The main pathology set contains one subtype only (clear cell), so on its own it cannot test three-way subtyping.
+    source: tcia
+  - value: Downloads now include the rare kidney tumour slides as a separate set; filter by disease type before using the collection as a clear cell cohort.
+    source: tcia
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: tcia
+    title: "The Cancer Imaging Archive: CPTAC-CCRCC collection (Version 14), DOI 10.7937/K9/TCIA.2018.OBLAMN27"
+    url: https://www.cancerimagingarchive.net/collection/cptac-ccrcc/
+    kind: data-portal
+    accessed: 2026-11-28
+  - key: li-2023
+    title: "Li et al. Histopathologic and proteogenomic heterogeneity reveals features of clear cell renal cell carcinoma aggressiveness. Cancer Cell 41, 139-163 (2023)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC9839644/
+    kind: paper
+    accessed: 2026-11-28
+  - key: clark-2019
+    title: "Clark et al. Integrated proteogenomic characterization of clear cell renal cell carcinoma. Cell 179, 964-983 (2019)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7331093/
+    kind: paper
+    accessed: 2026-11-28

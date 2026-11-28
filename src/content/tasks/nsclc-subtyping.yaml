@@ -1,0 +1,19 @@
+id: nsclc-subtyping
+title: NSCLC subtyping
+scope: specific
+organs: [lung]
+diseases: [non-small-cell-lung-cancer]
+broader: [wsi-classification]
+prediction_target: Lung adenocarcinoma vs lung squamous cell carcinoma, one label per slide.
+summary: >-
+  Telling the two main non-small cell lung cancer subtypes apart on a diagnostic slide. With
+  TCGA-LUAD and TCGA-LUSC as the usual source of slides, it became the standard binary benchmark for
+  weakly supervised slide classifiers and slide-level probes of pathology encoders.
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: clam-paper
+    title: "Lu et al. Data-efficient and weakly supervised computational pathology on whole-slide images. Nat Biomed Eng 5, 555-570 (2021)"
+    url: https://www.nature.com/articles/s41551-020-00682-w
+    kind: paper
+    accessed: 2026-11-28

@@ -22,7 +22,7 @@ evaluated on them, and the papers that say so.
 
 ## What's covered
 
-Early release: 3 organs (breast, colorectum, prostate), 9 tasks, 7 datasets and 15 methods,
+Early release: 5 organs (breast, colorectum, kidney, lung, prostate), 11 tasks, 15 datasets and 15 methods,
 including slide-level and patch-level foundation models (UNI, CONCH, Virchow, Prov-GigaPath,
 TITAN, THREADS and others). More organs, benchmark datasets and models are being added; see
 [docs/coverage.md](docs/coverage.md) for what is planned.

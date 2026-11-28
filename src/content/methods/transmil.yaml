@@ -30,6 +30,36 @@ datasets:
     task: lymph-node-metastasis-detection
     evidence: transmil-preprint
     note: The abstract reports slide-level tumour classification AUC on CAMELYON16.
+  - dataset: tcga-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: transmil-preprint
+    note: >-
+      "TCGA-NSCLC" (993 diagnostic slides from TCGA-LUAD and TCGA-LUSC). Patient-level split 60:15:25, 4-fold cross-validation; no external test. Accuracy 0.8835, AUC 0.9603 (arXiv v2 Table 1).
+  - dataset: tcga-lusc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: transmil-preprint
+    note: >-
+      "TCGA-NSCLC" (993 diagnostic slides from TCGA-LUAD and TCGA-LUSC). Patient-level split 60:15:25, 4-fold cross-validation; no external test. Accuracy 0.8835, AUC 0.9603 (arXiv v2 Table 1).
+  - dataset: tcga-kirc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: transmil-preprint
+    note: >-
+      "TCGA-RCC" (884 diagnostic slides: KICH 111, KIRC 489, KIRP 284). Patient-level split 60:15:25, 4-fold cross-validation; no external test. Accuracy 0.9466, macro AUC 0.9882 (arXiv v2 Table 1).
+  - dataset: tcga-kirp
+    use: evaluation
+    task: rcc-subtyping
+    evidence: transmil-preprint
+    note: >-
+      "TCGA-RCC" (884 diagnostic slides: KICH 111, KIRC 489, KIRP 284). Patient-level split 60:15:25, 4-fold cross-validation; no external test. Accuracy 0.9466, macro AUC 0.9882 (arXiv v2 Table 1).
+  - dataset: tcga-kich
+    use: evaluation
+    task: rcc-subtyping
+    evidence: transmil-preprint
+    note: >-
+      "TCGA-RCC" (884 diagnostic slides: KICH 111, KIRC 489, KIRP 284). Patient-level split 60:15:25, 4-fold cross-validation; no external test. Accuracy 0.9466, macro AUC 0.9882 (arXiv v2 Table 1).
 limitations:
   - value: The README's abstract block describes a different paper (a mixed-supervision Gleason grading model on SICAPv2). Use the NeurIPS / arXiv paper as the reference for what TransMIL is.
     source: transmil-repo

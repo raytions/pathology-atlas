@@ -51,13 +51,13 @@ const entries = [
       <h2 class="eyebrow">Browse by organ</h2>
       <a href={withBase('/organs/')} class="text-sm">All organs →</a>
     </div>
-    <ul class="mt-4 grid grid-cols-3 gap-3 md:gap-6" aria-label="Organ topics">
+    <ul class="mt-4 grid grid-cols-3 gap-3 md:grid-cols-5 md:gap-5" aria-label="Organ topics">
       {
         catalog.organs.map((o) => (
           <li>
             <a href={url.organ(o.id)} class="group block no-underline">
               <TissueMark organ={o.id} class="w-full transition-opacity group-hover:opacity-80" />
-              <span class="mt-2 block font-serif text-lg text-ink group-hover:text-hema md:text-2xl">{o.data.title}</span>
+              <span class="mt-2 block font-serif text-lg text-ink group-hover:text-hema md:text-xl">{o.data.title}</span>
             </a>
           </li>
         ))

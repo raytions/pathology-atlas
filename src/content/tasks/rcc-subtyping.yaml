@@ -1,0 +1,19 @@
+id: rcc-subtyping
+title: RCC subtyping
+scope: specific
+organs: [kidney]
+diseases: [renal-cell-carcinoma]
+broader: [wsi-classification]
+prediction_target: Clear cell vs papillary vs chromophobe renal cell carcinoma, one label per slide.
+summary: >-
+  Classifying a renal cell carcinoma slide into its three most common subtypes. Built from the TCGA
+  kidney projects (KIRC, KIRP, KICH), it is the usual multi-class counterpart to NSCLC subtyping in
+  slide-classification papers, with a strongly imbalanced class distribution.
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: clam-paper
+    title: "Lu et al. Data-efficient and weakly supervised computational pathology on whole-slide images. Nat Biomed Eng 5, 555-570 (2021)"
+    url: https://www.nature.com/articles/s41551-020-00682-w
+    kind: paper
+    accessed: 2026-11-28

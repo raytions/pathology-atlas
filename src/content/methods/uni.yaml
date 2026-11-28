@@ -56,6 +56,78 @@ datasets:
       NCT-CRC-HE-100K-NONORM images and tested on the 7,180 CRC-VAL-HE-7K tiles (official folds).
       Task definition in Online Methods ("Tasks and datasets"); linear-probe results in Extended Data Table 27 of
       arXiv v1.
+  - dataset: tcga-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: uni-preprint
+    note: >-
+      Frozen UNI patch features with an ABMIL head. Trained and tested on TCGA LUAD vs LUSC. arXiv v1 Extended Data Table 15 (caption below
+      the table): TCGA-NSCLC split 80:10:10 (848:97:98 slides); external test on 1,091 CPTAC slides
+      (578 LUAD, 513 "CPTAC-LUSC", i.e. the CPTAC-LSCC collection). UNI balanced accuracy 0.969 on the
+      TCGA test fold and 0.889 on CPTAC.
+  - dataset: tcga-lusc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: uni-preprint
+    note: >-
+      Frozen UNI patch features with an ABMIL head. Trained and tested on TCGA LUAD vs LUSC. arXiv v1 Extended Data Table 15 (caption below
+      the table): TCGA-NSCLC split 80:10:10 (848:97:98 slides); external test on 1,091 CPTAC slides
+      (578 LUAD, 513 "CPTAC-LUSC", i.e. the CPTAC-LSCC collection). UNI balanced accuracy 0.969 on the
+      TCGA test fold and 0.889 on CPTAC.
+  - dataset: cptac-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: uni-preprint
+    note: >-
+      Frozen UNI patch features with an ABMIL head. External test only. arXiv v1 Extended Data Table 15 (caption below
+      the table): TCGA-NSCLC split 80:10:10 (848:97:98 slides); external test on 1,091 CPTAC slides
+      (578 LUAD, 513 "CPTAC-LUSC", i.e. the CPTAC-LSCC collection). UNI balanced accuracy 0.969 on the
+      TCGA test fold and 0.889 on CPTAC.
+  - dataset: cptac-lscc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: uni-preprint
+    note: >-
+      Frozen UNI patch features with an ABMIL head. External test only. arXiv v1 Extended Data Table 15 (caption below
+      the table): TCGA-NSCLC split 80:10:10 (848:97:98 slides); external test on 1,091 CPTAC slides
+      (578 LUAD, 513 "CPTAC-LUSC", i.e. the CPTAC-LSCC collection). UNI balanced accuracy 0.969 on the
+      TCGA test fold and 0.889 on CPTAC.
+  - dataset: tcga-kirc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: uni-preprint
+    note: >-
+      Frozen UNI patch features with an ABMIL head. Trained and tested on TCGA KIRC / KIRP / KICH. arXiv v1 Extended Data Table 16 (caption below
+      the table): TCGA-RCC split 80:10:10 (736:89:97 slides); external test on 872 slides from
+      CPTAC-CCRCC (404) and DHMC-Kidney (468) pooled. UNI balanced accuracy 0.947 on the TCGA test fold
+      and 0.963 on the pooled external set.
+  - dataset: tcga-kirp
+    use: evaluation
+    task: rcc-subtyping
+    evidence: uni-preprint
+    note: >-
+      Frozen UNI patch features with an ABMIL head. Trained and tested on TCGA KIRC / KIRP / KICH. arXiv v1 Extended Data Table 16 (caption below
+      the table): TCGA-RCC split 80:10:10 (736:89:97 slides); external test on 872 slides from
+      CPTAC-CCRCC (404) and DHMC-Kidney (468) pooled. UNI balanced accuracy 0.947 on the TCGA test fold
+      and 0.963 on the pooled external set.
+  - dataset: tcga-kich
+    use: evaluation
+    task: rcc-subtyping
+    evidence: uni-preprint
+    note: >-
+      Frozen UNI patch features with an ABMIL head. Trained and tested on TCGA KIRC / KIRP / KICH. arXiv v1 Extended Data Table 16 (caption below
+      the table): TCGA-RCC split 80:10:10 (736:89:97 slides); external test on 872 slides from
+      CPTAC-CCRCC (404) and DHMC-Kidney (468) pooled. UNI balanced accuracy 0.947 on the TCGA test fold
+      and 0.963 on the pooled external set.
+  - dataset: cptac-ccrcc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: uni-preprint
+    note: >-
+      Frozen UNI patch features with an ABMIL head. External test only; CPTAC-CCRCC contains clear cell cases only and is scored together with an in-house cohort, so there is no CPTAC-only result. arXiv v1 Extended Data Table 16 (caption below
+      the table): TCGA-RCC split 80:10:10 (736:89:97 slides); external test on 872 slides from
+      CPTAC-CCRCC (404) and DHMC-Kidney (468) pooled. UNI balanced accuracy 0.947 on the TCGA test fold
+      and 0.963 on the pooled external set.
 limitations:
   - value: Pretraining data (Mass-100K) comes mostly from private BWH / MGH collections plus public GTEx slides and is not released, so pretraining cannot be reproduced end to end.
     source: uni-model-card

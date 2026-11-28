@@ -36,8 +36,50 @@ datasets:
     task: lymph-node-metastasis-detection
     evidence: clam-paper
     note: Only the 500 training slides of CAMELYON17 were used, pooled with CAMELYON16 for cross-validation, because the official test labels were not public. Not an official-test-set or pN-staging result.
+  - dataset: tcga-kirc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: clam-paper
+    note: >-
+      TCGA-RCC: 884 diagnostic slides (KICH 111 / 99 cases, KIRC 489 / 483, KIRP 284 / 264). 10-fold Monte Carlo cross-validation with a case-level 80/10/10 split; mean test macro one-vs-rest AUC 0.991 (Fig. 2a). Further external tests on in-house BWH resections and biopsies are not catalogued.
+  - dataset: tcga-kirp
+    use: evaluation
+    task: rcc-subtyping
+    evidence: clam-paper
+    note: >-
+      TCGA-RCC: 884 diagnostic slides (KICH 111 / 99 cases, KIRC 489 / 483, KIRP 284 / 264). 10-fold Monte Carlo cross-validation with a case-level 80/10/10 split; mean test macro one-vs-rest AUC 0.991 (Fig. 2a). Further external tests on in-house BWH resections and biopsies are not catalogued.
+  - dataset: tcga-kich
+    use: evaluation
+    task: rcc-subtyping
+    evidence: clam-paper
+    note: >-
+      TCGA-RCC: 884 diagnostic slides (KICH 111 / 99 cases, KIRC 489 / 483, KIRP 284 / 264). 10-fold Monte Carlo cross-validation with a case-level 80/10/10 split; mean test macro one-vs-rest AUC 0.991 (Fig. 2a). Further external tests on in-house BWH resections and biopsies are not catalogued.
+  - dataset: tcga-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: clam-paper
+    note: >-
+      NSCLC subtyping on TCGA (993 diagnostic slides: LUAD 507 / 444 cases, LUSC 486 / 452) pooled with 974 CPTAC lung tumour slides (668 LUAD, 306 LUSC; 552 normal slides excluded) in one 10-fold cross-validation; mean test AUC 0.956 (Fig. 2b). CPTAC is part of the cross-validation, not an external test. 
+  - dataset: tcga-lusc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: clam-paper
+    note: >-
+      NSCLC subtyping on TCGA (993 diagnostic slides: LUAD 507 / 444 cases, LUSC 486 / 452) pooled with 974 CPTAC lung tumour slides (668 LUAD, 306 LUSC; 552 normal slides excluded) in one 10-fold cross-validation; mean test AUC 0.956 (Fig. 2b). CPTAC is part of the cross-validation, not an external test. 
+  - dataset: cptac-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: clam-paper
+    note: >-
+      NSCLC subtyping on TCGA (993 diagnostic slides: LUAD 507 / 444 cases, LUSC 486 / 452) pooled with 974 CPTAC lung tumour slides (668 LUAD, 306 LUSC; 552 normal slides excluded) in one 10-fold cross-validation; mean test AUC 0.956 (Fig. 2b). CPTAC is part of the cross-validation, not an external test. The paper says only "the TCIA CPTAC Pathology Portal" with lung as the site; the CPTAC-LUAD and CPTAC-LSCC collections are inferred from the LUAD / LUSC labels.
+  - dataset: cptac-lscc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: clam-paper
+    note: >-
+      NSCLC subtyping on TCGA (993 diagnostic slides: LUAD 507 / 444 cases, LUSC 486 / 452) pooled with 974 CPTAC lung tumour slides (668 LUAD, 306 LUSC; 552 normal slides excluded) in one 10-fold cross-validation; mean test AUC 0.956 (Fig. 2b). CPTAC is part of the cross-validation, not an external test. The paper says only "the TCIA CPTAC Pathology Portal" with lung as the site; the CPTAC-LUAD and CPTAC-LSCC collections are inferred from the LUAD / LUSC labels.
 limitations:
-  - value: The other two applications in the paper (renal cell carcinoma and lung cancer subtyping) use TCGA and CPTAC data, which are not catalogued here yet.
+  - value: The independent test cohorts for RCC and NSCLC subtyping are in-house BWH resections, biopsies and smartphone-microscopy images, which are not public.
     source: clam-paper
   - value: Recent versions resize patches to 224 x 224 before feature extraction by default; results can differ from the original paper's setup.
     source: clam-repo

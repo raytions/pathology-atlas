@@ -2,27 +2,35 @@
 /**
  * Original abstract illustration (no patient tissue). "glands" suggests glandular
  * lumens ringed by nuclei; "crypts" suggests colonic crypts cut lengthwise; "node"
- * suggests a lymph node with scattered deposits. Pass `organ` to pick the organ's variant.
+ * suggests a lymph node with scattered deposits; "alveoli" suggests thin-walled air spaces; "tubules"
+ * suggests renal tubules around a glomerulus. Pass `organ` to pick the organ's variant.
  * Deterministic pseudo-random layout so builds are reproducible.
  */
-type Variant = 'glands' | 'crypts' | 'node' | 'field';
+type Variant = 'glands' | 'crypts' | 'node' | 'alveoli' | 'tubules' | 'field';
 interface Props {
   variant?: Variant;
   organ?: string;
   class?: string;
 }
 // Breast maps to a lymph node because its catalogued tasks are nodal metastasis detection.
-const ORGAN_VARIANT: Record<string, Variant> = { prostate: 'glands', colorectum: 'crypts', breast: 'node' };
+const ORGAN_VARIANT: Record<string, Variant> = {
+  prostate: 'glands',
+  colorectum: 'crypts',
+  breast: 'node',
+  lung: 'alveoli',
+  kidney: 'tubules',
+};
 const { organ, class: cls } = Astro.props;
 const variant: Variant = (organ ? ORGAN_VARIANT[organ] : undefined) ?? Astro.props.variant ?? 'field';
 
-let seed = variant === 'glands' ? 7 : variant === 'node' ? 19 : variant === 'crypts' ? 11 : 3;
+const SEED: Record<Variant, number> = { glands: 7, crypts: 11, node: 19, alveoli: 23, tubules: 29, field: 3 };
+let seed = SEED[variant];
 const rand = () => {
   seed = (seed * 16807) % 2147483647;
   return (seed - 1) / 2147483646;
 };
 
-type Gland = { cx: number; cy: number; r: number; ry?: number };
+type Gland = { cx: number; cy: number; r: number; ry?: number; glom?: boolean };
 const glands: Gland[] =
   variant === 'glands'
     ? [
@@ -36,6 +44,19 @@ const glands: Gland[] =
       ? [40, 82, 124, 166, 206].map((cx, i) => ({ cx, cy: 104 + (i % 2) * 8, r: 12, ry: 58 }))
       : variant === 'node'
         ? [{ cx: 120, cy: 104, r: 86 }]
+      : variant === 'alveoli'
+        ? [
+            { cx: 46, cy: 50, r: 28 }, { cx: 116, cy: 40, r: 24 }, { cx: 190, cy: 52, r: 30 },
+            { cx: 64, cy: 124, r: 26 }, { cx: 140, cy: 110, r: 32 }, { cx: 208, cy: 132, r: 20 },
+            { cx: 36, cy: 186, r: 20 }, { cx: 104, cy: 182, r: 24 }, { cx: 180, cy: 186, r: 26 },
+          ]
+      : variant === 'tubules'
+        ? [
+            { cx: 120, cy: 104, r: 30, glom: true },
+            { cx: 44, cy: 44, r: 13 }, { cx: 104, cy: 30, r: 11 }, { cx: 186, cy: 38, r: 14 },
+            { cx: 34, cy: 112, r: 12 }, { cx: 206, cy: 108, r: 13 }, { cx: 52, cy: 178, r: 14 },
+            { cx: 120, cy: 186, r: 12 }, { cx: 192, cy: 176, r: 13 },
+          ]
       : [
           { cx: 80, cy: 90, r: 26 },
           { cx: 160, cy: 130, r: 30 },
@@ -43,11 +64,19 @@ const glands: Gland[] =
 
 const nuclei: { x: number; y: number; r: number; tone: 'h' | 'e' }[] = [];
 for (const g of glands) {
-  const n = Math.round((g.r + (g.ry ?? g.r)) / 2 * (variant === 'node' ? 0.5 : variant === 'crypts' ? 1.3 : 0.9));
+  const density = variant === 'node' ? 0.5 : variant === 'crypts' ? 1.3 : variant === 'alveoli' ? 0.35 : variant === 'tubules' ? 1.4 : 0.9;
+  const n = Math.round(((g.r + (g.ry ?? g.r)) / 2) * density);
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + rand() * 0.2;
-    const rr = 5 + rand() * 3;
+    const rr = (variant === 'alveoli' ? 2 : 5) + rand() * 3;
     nuclei.push({ x: g.cx + Math.cos(a) * (g.r + rr), y: g.cy + Math.sin(a) * ((g.ry ?? g.r) + rr), r: 2 + rand() * 1.4, tone: 'h' });
+  }
+}
+for (const g of glands.filter((x) => x.glom)) {
+  for (let i = 0; i < 34; i++) {
+    const a = rand() * Math.PI * 2;
+    const d = Math.sqrt(rand()) * (g.r - 7);
+    nuclei.push({ x: g.cx + Math.cos(a) * d, y: g.cy + Math.sin(a) * d, r: 1.6 + rand() * 1.2, tone: 'h' });
   }
 }
 // stromal scatter
@@ -66,7 +95,7 @@ const deposits = variant === 'node' ? [{ x: 150, y: 78, r: 16 }, { x: 92, y: 132
   {variant !== 'node' && <rect x="0.5" y="0.5" width="239" height="219" fill="var(--color-eosin-soft)" opacity="0.35" />}
   {
     glands.map((g) => (
-      <ellipse cx={g.cx} cy={g.cy} rx={g.r} ry={g.ry ?? g.r} fill={variant === 'node' ? 'var(--color-hema-soft)' : 'var(--color-card)'} stroke="var(--color-eosin)" stroke-width="0.8" opacity="0.9" />
+      <ellipse cx={g.cx} cy={g.cy} rx={g.r} ry={g.ry ?? g.r} fill={variant === 'node' || g.glom ? 'var(--color-hema-soft)' : 'var(--color-card)'} stroke="var(--color-eosin)" stroke-width={variant === 'alveoli' ? 1.4 : 0.8} opacity="0.9" />
     ))
   }
   {deposits.map((p) => <circle cx={p.x} cy={p.y} r={p.r} fill="var(--color-eosin-soft)" stroke="var(--color-eosin)" stroke-width="0.8" stroke-dasharray="2 2" />)}

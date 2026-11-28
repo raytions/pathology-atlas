@@ -1,0 +1,55 @@
+id: cptac-lscc
+title: CPTAC-LSCC
+aliases: [Clinical Proteomic Tumor Analysis Consortium lung squamous cell carcinoma cohort]
+summary: >-
+  H&E whole-slide images from the CPTAC lung squamous cell carcinoma proteogenomic cohort, released on The Cancer Imaging
+  Archive. Slides include tumour and normal tissue from the same patients. Slide-classification papers
+  commonly use it as an external test set for models trained on TCGA.
+organs: [lung]
+diseases: [non-small-cell-lung-cancer]
+tasks: [nsclc-subtyping]
+specimen: Tumour and normal tissue from CPTAC lung squamous cell carcinoma cases; mostly FFPE, a minority OCT-embedded (1066 FFPE / 15 OCT; 694 tumour / 387 normal slides in the TCIA pathology metadata).
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [slide-label]
+scale:
+  patients:
+    value: 212
+    source: tcia
+    note: Subjects with pathology images, Version 15 (2024-04-05). Radiology subjects are counted separately.
+  slides:
+    value: 1081
+    source: tcia
+    note: SVS whole-slide images, Version 15 (2024-04-05).
+  storage:
+    value: About 414 GB of SVS files (Version 15).
+    source: tcia
+version:
+  value: TCIA Version 15, released 2024-04-05. Counts change between versions.
+  source: tcia
+access:
+  method: open-download
+  details: Public download of SVS files from TCIA through an IBM Aspera link, also browsable in PathDB; no registration mentioned. DICOM-converted copies are distributed by the NCI Imaging Data Commons.
+  source: tcia
+terms:
+  license: CC BY 4.0
+  redistribution: Allowed under CC BY 4.0. Users must follow the TCIA Data Usage Policy, cite the collection DOI (10.7937/K9/TCIA.2018.6EMUB5L2) and include the CPTAC acknowledgement.
+  source: tcia
+official_url: https://www.cancerimagingarchive.net/collection/cptac-lscc/
+primary_paper: satpathy-2021
+limitations:
+  - value: Each case contributes several slides, including normal tissue; a subtyping test set has to select tumour slides and group them by patient.
+    source: tcia
+review_status: verified
+last_verified: 2026-11-28
+sources:
+  - key: tcia
+    title: "The Cancer Imaging Archive: CPTAC-LSCC collection (Version 15), DOI 10.7937/K9/TCIA.2018.6EMUB5L2"
+    url: https://www.cancerimagingarchive.net/collection/cptac-lscc/
+    kind: data-portal
+    accessed: 2026-11-28
+  - key: satpathy-2021
+    title: "Satpathy et al. A proteogenomic portrait of lung squamous cell carcinoma. Cell 184, 4348-4371 (2021)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC8475722/
+    kind: paper
+    accessed: 2026-11-28

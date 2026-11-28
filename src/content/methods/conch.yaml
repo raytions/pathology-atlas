@@ -49,6 +49,56 @@ datasets:
       training split and tested on the 7,180 tiles: Table 19. The paper does not say whether the
       normalised or unnormalised training images were used, and describes the tiles as coming from
       50 patients.
+  - dataset: tcga-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: conch-preprint
+    note: >-
+      "TCGA NSCLC" in the paper (1,041 diagnostic slides after filtering). Zero-shot on a 150-slide
+      test subset with balanced classes: arXiv v2 Table 3 (prompt ensembling, balanced accuracy 0.900)
+      and Table 10 (without). Supervised ABMIL on frozen features, trained on 846 slides from patients
+      not in the test set and tested on the same 150 slides: Table 17 (balanced accuracy 0.927).
+      All within TCGA; no external test.
+  - dataset: tcga-lusc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: conch-preprint
+    note: >-
+      "TCGA NSCLC" in the paper (1,041 diagnostic slides after filtering). Zero-shot on a 150-slide
+      test subset with balanced classes: arXiv v2 Table 3 (prompt ensembling, balanced accuracy 0.900)
+      and Table 10 (without). Supervised ABMIL on frozen features, trained on 846 slides from patients
+      not in the test set and tested on the same 150 slides: Table 17 (balanced accuracy 0.927).
+      All within TCGA; no external test.
+  - dataset: tcga-kirc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: conch-preprint
+    note: >-
+      "TCGA RCC" in the paper (922 diagnostic slides after filtering). Zero-shot on a 225-slide
+      test subset with balanced classes: arXiv v2 Table 2 (prompt ensembling, balanced accuracy 0.893)
+      and Table 9 (without). Supervised ABMIL on frozen features, trained on 693 slides from patients
+      not in the test set and tested on the same 225 slides: Table 16 (balanced accuracy 0.942).
+      All within TCGA; no external test.
+  - dataset: tcga-kirp
+    use: evaluation
+    task: rcc-subtyping
+    evidence: conch-preprint
+    note: >-
+      "TCGA RCC" in the paper (922 diagnostic slides after filtering). Zero-shot on a 225-slide
+      test subset with balanced classes: arXiv v2 Table 2 (prompt ensembling, balanced accuracy 0.893)
+      and Table 9 (without). Supervised ABMIL on frozen features, trained on 693 slides from patients
+      not in the test set and tested on the same 225 slides: Table 16 (balanced accuracy 0.942).
+      All within TCGA; no external test.
+  - dataset: tcga-kich
+    use: evaluation
+    task: rcc-subtyping
+    evidence: conch-preprint
+    note: >-
+      "TCGA RCC" in the paper (922 diagnostic slides after filtering). Zero-shot on a 225-slide
+      test subset with balanced classes: arXiv v2 Table 2 (prompt ensembling, balanced accuracy 0.893)
+      and Table 9 (without). Supervised ABMIL on frozen features, trained on 693 slides from patients
+      not in the test set and tested on the same 225 slides: Table 16 (balanced accuracy 0.942).
+      All within TCGA; no external test.
 limitations:
   - value: The publicly released weights omit the multimodal (captioning) decoder; the README states that the image and text encoders are intact.
     source: conch-repo
@@ -58,7 +108,7 @@ reviewer_notes: >-
   Table numbers refer to arXiv v2 (the latest version on 2026-11-20) and were not mapped to the
   Nature Medicine Extended Data numbering. Not recorded because the schema cannot express them: text
   embeddings and zero-shot outputs, and zero-shot tumour segmentation on 31 SICAP test slides (Table
-  26). Evaluations on WSSS4LUAD, TCGA BRCA / NSCLC / RCC and DHMC LUAD are not recorded
+  26). Evaluations on WSSS4LUAD, TCGA BRCA and DHMC LUAD, and zero-shot retrieval on TCGA LUAD tiles (Tables 24-25), are not recorded
   because those datasets are not catalogued.
 sources:
   - key: conch-paper
