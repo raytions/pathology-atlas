@@ -23,6 +23,8 @@ export interface GraphEdge {
   target: string;
   kind: EdgeKind;
   uses?: Use[];
+  /** Relation edges only: every recorded relation for this pair is a third-party result. */
+  thirdParty?: boolean;
 }
 
 type Entry<D> = { id: string; data: D & { title: string; summary: string } };
@@ -31,7 +33,7 @@ export interface GraphInput {
   diseases: Entry<{ organs: string[] }>[];
   tasks: Entry<{ scope: string; organs: string[]; diseases: string[]; broader: string[] }>[];
   datasets: Entry<{ tasks: string[] }>[];
-  methods: Entry<{ short_name?: string; tasks: string[]; datasets: { dataset: string; use: Use }[] }>[];
+  methods: Entry<{ short_name?: string; tasks: string[]; datasets: { dataset: string; use: Use; note?: string }[] }>[];
   href: Record<'organ' | 'disease' | 'task' | 'dataset' | 'method', (id: string) => string>;
 }
 
@@ -48,11 +50,12 @@ export function buildGraph(c: GraphInput) {
 
   const known = new Set(nodes.map((n) => n.id));
   const edges = new Map<string, GraphEdge>();
-  const edge = (source: string, target: string, kind: EdgeKind, use?: Use) => {
+  const edge = (source: string, target: string, kind: EdgeKind, use?: Use, thirdParty?: boolean) => {
     if (!known.has(source) || !known.has(target)) return;
     const id = `${kind}:${source}:${target}`;
     const e = edges.get(id) ?? { id, source, target, kind };
     if (use && !e.uses?.includes(use)) e.uses = [...(e.uses ?? []), use];
+    if (thirdParty !== undefined) e.thirdParty = (e.thirdParty ?? true) && thirdParty;
     edges.set(id, e);
   };
 
@@ -67,7 +70,7 @@ export function buildGraph(c: GraphInput) {
   for (const d of c.datasets) d.data.tasks.forEach((t) => edge(d.id, t, 'covers'));
   for (const m of c.methods) {
     m.data.tasks.forEach((t) => edge(m.id, t, 'built-for'));
-    m.data.datasets.forEach((r) => edge(m.id, r.dataset, 'relation', r.use));
+    m.data.datasets.forEach((r) => edge(m.id, r.dataset, 'relation', r.use, /^Third-party result/.test(r.note ?? '')));
   }
   return { nodes, edges: [...edges.values()] };
 }

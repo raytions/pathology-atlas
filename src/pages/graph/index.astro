@@ -27,17 +27,25 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     <p class="eyebrow">Explore</p>
     <h1 class="mt-2 text-4xl md:text-5xl">Graph</h1>
     <p class="mt-4 max-w-2xl text-ink-2">
-      Every verified entry and the links between them. Select a node to see its neighbours; method–dataset lines are coloured
-      by how the dataset was used. On a phone, pick an entry from the list below or pinch to zoom. The same information is listed on the <a href={withBase('/organs/')}>Organs</a>, <a href={withBase('/tasks/')}>Tasks</a>, <a href={withBase('/datasets/')}>Datasets</a> and <a href={withBase('/methods/')}>Methods</a> pages.
+      Every verified entry and the links between them, laid out from organ to method. Pick an organ to narrow the view, or
+      select a node to see its neighbours; method–dataset lines are coloured by how the dataset was used, and dashed when the
+      result comes from another paper's benchmark. The same information is listed on the <a href={withBase('/organs/')}>Organs</a>, <a href={withBase('/tasks/')}>Tasks</a>, <a href={withBase('/datasets/')}>Datasets</a> and <a href={withBase('/methods/')}>Methods</a> pages.
     </p>
 
-    <form class="mt-8 grid gap-4 border-y border-rule py-4 text-sm md:grid-cols-[1fr_1fr_16rem]" data-graph-controls>
+    <form class="mt-8 grid gap-4 border-y border-rule py-4 text-sm md:grid-cols-[12rem_1fr_1fr_14rem]" data-graph-controls>
+      <label class="block">
+        <span class="field-label">Organ</span>
+        <select name="organ" class="mt-2 w-full border border-rule-strong bg-card px-2 py-1.5">
+          <option value="">All organs</option>
+          {byKind('organ').map((n) => <option value={n.id}>{n.label}</option>)}
+        </select>
+      </label>
       <fieldset>
         <legend class="field-label">Show entries</legend>
         <div class="mt-2 flex flex-wrap gap-x-4 gap-y-2">
           {KINDS.map((k) => (
             <label class="inline-flex items-center gap-2">
-              <input type="checkbox" name="kind" value={k.kind} checked />
+              <input type="checkbox" name="kind" value={k.kind} checked={k.kind !== 'family'} />
               <span class={`inline-block h-3 w-3 ${k.swatch}`} aria-hidden="true"></span>
               {k.label}
             </label>
@@ -54,6 +62,11 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
               {RELATION_KIND[u].short}
             </label>
           ))}
+          <label class="inline-flex items-center gap-2">
+            <input type="checkbox" name="third" value="1" checked />
+            <span class="inline-block w-5 shrink-0 border-t-2 border-dashed border-ink-3 opacity-60" aria-hidden="true"></span>
+            Third-party results
+          </label>
         </div>
       </fieldset>
       <label class="block">
@@ -68,6 +81,7 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
         </select>
       </label>
     </form>
+    <p class="mt-3 text-xs text-ink-3" aria-hidden="true">Columns, left to right: organ · disease · clinical task · dataset · method.</p>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_20rem]">
       <div
@@ -95,7 +109,7 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
 </Base>
 
 <script>
-  import cytoscape from 'cytoscape';
+  import cytoscape, { type NodeSingular } from 'cytoscape';
   import type { GraphEdge, GraphNode } from '../../lib/graph';
   import { RELATION_KIND } from '../../lib/vocab';
   import { USE_ORDER } from '../../lib/relations';
@@ -137,10 +151,15 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
           'font-family': css.getPropertyValue('font-family'),
           'font-size': 14,
           color: c('ink'),
-          'text-valign': 'bottom',
-          'text-margin-y': 4,
-          'text-wrap': 'wrap',
-          'text-max-width': '110px',
+          'text-valign': 'center',
+          'text-halign': 'right',
+          'text-margin-x': 6,
+          'text-wrap': 'ellipsis',
+          'text-max-width': '150px',
+          // A card-coloured label background keeps names readable where many lines cross.
+          'text-background-color': c('card'),
+          'text-background-opacity': 0.9,
+          'text-background-padding': '2px',
           // Hide labels that would render below 7px; they reappear as the user zooms in.
           'min-zoomed-font-size': 7,
           width: 16,
@@ -149,40 +168,68 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
           'border-color': c('card'),
         },
       },
-      { selector: 'node[kind="organ"]', style: { 'background-color': c('ink'), width: 30, height: 30, 'font-size': 17, 'font-weight': 600 } },
+      { selector: 'node[kind="organ"]', style: { 'background-color': c('ink'), width: 26, height: 26, 'font-size': 17, 'font-weight': 600 } },
       { selector: 'node[kind="disease"]', style: { 'background-color': c('eosin'), width: 20, height: 20 } },
       { selector: 'node[kind="task"]', style: { shape: 'round-rectangle', 'background-color': c('eosin-soft'), 'border-color': c('eosin') } },
       { selector: 'node[kind="family"]', style: { shape: 'diamond', 'background-color': c('paper-2'), 'border-color': c('ink-3'), width: 22, height: 22 } },
       { selector: 'node[kind="dataset"]', style: { shape: 'rectangle', 'background-color': c('hema') } },
       { selector: 'node[kind="method"]', style: { 'background-color': c('moss'), width: 13, height: 13 } },
-      { selector: 'edge', style: { width: 1, 'line-color': c('rule-strong'), 'curve-style': 'bezier' } },
+      { selector: 'edge', style: { width: 1, 'line-color': c('rule-strong'), 'curve-style': 'unbundled-bezier', 'control-point-distances': [0], opacity: 0.7 } },
       { selector: 'edge[kind="built-for"]', style: { 'line-style': 'dashed', 'line-color': c('rule') } },
       ...USE_ORDER.map((u) => ({
         selector: `edge[top="${u}"]`,
         style: { width: u === 'evaluation' ? 2 : 1.5, 'line-color': USE_COLOR[u], 'line-style': USE_LINE[u] } as const,
       })),
-      { selector: '.faded', style: { opacity: 0.12 } },
+      { selector: 'edge[?thirdParty]', style: { 'line-style': 'dashed', opacity: 0.45 } },
+      { selector: '.faded', style: { opacity: 0.1 } },
       { selector: 'node:selected', style: { 'border-width': 3, 'border-color': c('hema-2') } },
       { selector: '.hidden', style: { display: 'none' } },
     ],
   });
 
-  // Rings by kind give a stable start; cose then pulls linked entries together.
-  const LOOSE = new Set(['built-for', 'broader']);
-  const RING = { organ: 0, disease: 1, task: 2, family: 2, dataset: 3, method: 4 };
-  cy.layout({ name: 'concentric', concentric: (n) => 5 - RING[n.data('kind') as keyof typeof RING], levelWidth: () => 1, animate: false }).run();
-  cy.layout({ name: 'cose', randomize: false, animate: false, nodeRepulsion: () => 60000,
-    nodeOverlap: 20,
-    // Family edges link almost every method; keep them long and weak so they don't collapse everything into one knot.
-    idealEdgeLength: (e) => (LOOSE.has(e.data('kind')) ? 180 : 80),
-    edgeElasticity: (e) => (LOOSE.has(e.data('kind')) ? 600 : 100) }).run();
+  // Columns by kind; within a column, order by the mean position of linked entries in earlier columns
+  // (a one-pass barycentre sort), so related entries sit side by side and lines cross less.
+  const COLUMN = { organ: 0, disease: 1, task: 2, family: 2, dataset: 3, method: 4 } as const;
+  const COLUMN_GAP = 240;
+  const ROW_GAP = 30;
+  function layout() {
+    const visible = cy.nodes().filter((n) => !n.hasClass('hidden')).toArray() as NodeSingular[];
+    const pos = new Map<string, number>();
+    const col = (n: NodeSingular) => COLUMN[n.data('kind') as keyof typeof COLUMN];
+    const rows = Math.max(...[0, 1, 2, 3, 4].map((i) => visible.filter((n) => col(n) === i).length), 1);
+    const height = rows * ROW_GAP;
+    for (const i of [0, 1, 2, 3, 4]) {
+      const key = (n: NodeSingular) => {
+        const ys = n.neighborhood('node').toArray().filter((m) => pos.has(m.id())).map((m) => pos.get(m.id())!);
+        return {
+          family: n.data('kind') === 'family' ? 1 : 0, // families after clinical tasks
+          y: ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 1e9,
+          label: n.data('label') as string,
+        };
+      };
+      const sorted = visible
+        .filter((n) => col(n) === i)
+        .map((n) => ({ n, k: key(n) }))
+        .sort((a, b) => a.k.family - b.k.family || a.k.y - b.k.y || a.k.label.localeCompare(b.k.label));
+      // Spread each column over the full height so short columns do not bunch at the top.
+      sorted.forEach(({ n }, j) => pos.set(n.id(), ((j + 0.5) * height) / sorted.length));
+    }
+    cy.nodes().filter((n) => !n.hasClass('hidden')).layout({
+      name: 'preset',
+      // Extra room before the method column, where most lines run.
+      positions: Object.fromEntries(visible.map((n) => [n.id(), { x: col(n) * COLUMN_GAP + (col(n) === 4 ? 140 : 0), y: pos.get(n.id()) ?? 0 }])),
+      fit: true,
+      padding: 24,
+      animate: false,
+    }).run();
+  }
 
   const detail = panel.querySelector<HTMLElement>('[data-detail]')!;
   const empty = panel.querySelector<HTMLElement>('[data-empty]')!;
   const focusSelect = form.elements.namedItem('focus') as HTMLSelectElement;
 
   function edgeText(e: GraphEdge, otherIsTarget: boolean) {
-    if (e.kind === 'relation') return (e.uses ?? []).map((u) => RELATION_KIND[u].short).join(', ');
+    if (e.kind === 'relation') return (e.uses ?? []).map((u) => RELATION_KIND[u].short).join(', ') + (e.thirdParty ? ', third-party' : '');
     if (e.kind === 'built-for') return otherIsTarget ? 'built for' : 'method built for this';
     if (e.kind === 'broader') return otherIsTarget ? 'task family' : 'clinical task in family';
     return '';
@@ -237,17 +284,36 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     history.replaceState(null, '', u);
   }
 
+  function organScope(organId: string) {
+    const organ = cy.getElementById(organId);
+    const diseases = organ.incomers('edge[kind="part-of"]').sources('[kind="disease"]');
+    const tasks = diseases.union(organ).incomers('edge[kind="part-of"]').sources('[kind="task"]');
+    const families = tasks.outgoers('edge[kind="broader"]').targets();
+    const datasets = tasks.incomers('edge[kind="covers"]').sources();
+    const methods = datasets.incomers('edge[kind="relation"]').sources();
+    return organ.union(diseases).union(tasks).union(families).union(datasets).union(methods);
+  }
+
   function applyFilters() {
-    const kinds = new Set(new FormData(form).getAll('kind'));
-    const uses = new Set(new FormData(form).getAll('use'));
+    const fd = new FormData(form);
+    const kinds = new Set(fd.getAll('kind'));
+    const uses = new Set(fd.getAll('use'));
+    const third = fd.has('third');
+    const organ = String(fd.get('organ') ?? '');
+    const scope = organ ? organScope(organ) : cy.nodes();
     cy.batch(() => {
       cy.nodes().forEach((n) => {
-        n.toggleClass('hidden', !kinds.has(n.data('kind')));
+        n.toggleClass('hidden', !kinds.has(n.data('kind')) || !scope.has(n));
       });
       cy.edges('[kind="relation"]').forEach((e) => {
-        e.toggleClass('hidden', !(e.data('uses') as string[]).some((u) => uses.has(u)));
+        e.toggleClass('hidden', !(e.data('uses') as string[]).some((u) => uses.has(u)) || (!third && e.data('thirdParty')));
+      });
+      // A method left without any visible relation would float alone in its column.
+      cy.nodes('[kind="method"]').forEach((m) => {
+        if (organ && m.connectedEdges('[kind="relation"]').filter((e) => !e.hasClass('hidden') && !e.source().hasClass('hidden') && !e.target().hasClass('hidden')).empty()) m.addClass('hidden');
       });
     });
+    layout();
   }
 
   cy.on('tap', 'node', (ev) => select(ev.target.id()));
@@ -256,8 +322,10 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
   });
   form.addEventListener('change', (ev) => {
     if (ev.target === focusSelect) return focusSelect.value ? select(focusSelect.value) : clear();
+    clear();
     applyFilters();
   });
+  applyFilters();
   form.addEventListener('submit', (ev) => ev.preventDefault());
 
   const start = new URLSearchParams(location.search).get('node');

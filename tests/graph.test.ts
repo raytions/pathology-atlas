@@ -25,6 +25,10 @@ const input: GraphInput = {
         { dataset: 'pending-ds', use: 'pretraining' as const },
       ],
     }),
+    e('virchow', {
+      tasks: ['slide-cls'],
+      datasets: [{ dataset: 'camelyon', use: 'evaluation' as const, note: 'Third-party result, reported by X.' }],
+    }),
   ],
   href,
 };
@@ -35,7 +39,10 @@ test('graph drops edges to non-public entries and merges relation uses', () => {
   for (const x of edges) assert.ok(ids.has(x.source) && ids.has(x.target), x.id);
 
   const rel = edges.filter((x) => x.kind === 'relation');
-  assert.deepEqual(rel.map((x) => [x.target, x.uses]), [['camelyon', ['evaluation', 'fine-tuning']]]);
+  assert.deepEqual(rel.map((x) => [x.source, x.target, x.uses, x.thirdParty]), [
+    ['uni', 'camelyon', ['evaluation', 'fine-tuning'], false],
+    ['virchow', 'camelyon', ['evaluation'], true],
+  ]);
 
   assert.equal(nodes.find((n) => n.id === 'slide-cls')?.kind, 'family');
   assert.equal(nodes.find((n) => n.id === 'uni')?.label, 'UNI');
