@@ -28,7 +28,7 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     <h1 class="mt-2 text-4xl md:text-5xl">Graph</h1>
     <p class="mt-4 max-w-2xl text-ink-2">
       Every verified entry and the links between them. Select a node to see its neighbours; method–dataset lines are coloured
-      by how the dataset was used. The same information is listed on the <a href={withBase('/organs/')}>Organs</a>, <a href={withBase('/tasks/')}>Tasks</a>, <a href={withBase('/datasets/')}>Datasets</a> and <a href={withBase('/methods/')}>Methods</a> pages.
+      by how the dataset was used. On a phone, pick an entry from the list below or pinch to zoom. The same information is listed on the <a href={withBase('/organs/')}>Organs</a>, <a href={withBase('/tasks/')}>Tasks</a>, <a href={withBase('/datasets/')}>Datasets</a> and <a href={withBase('/methods/')}>Methods</a> pages.
     </p>
 
     <form class="mt-8 grid gap-4 border-y border-rule py-4 text-sm md:grid-cols-[1fr_1fr_16rem]" data-graph-controls>
@@ -72,7 +72,7 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_20rem]">
       <div
         data-graph
-        class="h-[70vh] min-h-[26rem] border border-rule bg-card"
+        class="h-[70vh] min-h-[26rem] touch-none border border-rule bg-card"
         aria-label="Graph of atlas entries. Use the Go to entry list to select a node with the keyboard."
         role="img"
       >
@@ -141,6 +141,8 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
           'text-margin-y': 4,
           'text-wrap': 'wrap',
           'text-max-width': '110px',
+          // Hide labels that would render below 7px; they reappear as the user zooms in.
+          'min-zoomed-font-size': 7,
           width: 16,
           height: 16,
           'border-width': 1,
@@ -193,7 +195,8 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     cy.elements().addClass('faded').unselect();
     hood.removeClass('faded');
     n.select();
-    cy.animate({ center: { eles: n }, duration: 250 });
+    // Zoom to the neighbourhood so labels become readable, also on small screens.
+    cy.animate({ fit: { eles: hood, padding: 40 }, duration: 300 });
     const d = n.data() as GraphNode;
     detail.hidden = false;
     empty.hidden = true;
