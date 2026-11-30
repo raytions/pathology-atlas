@@ -150,6 +150,21 @@ datasets:
     evidence: hipt-preprint
     note: >-
       Appendix A, Table 3 (caption below the table): one combined "GBMLGG" row, 1,541 slides and 54,158 regions; not split by project.
+  - dataset: tcga-coad
+    use: pretraining
+    evidence: hipt-preprint
+    note: >-
+      Appendix A, Table 3 (caption below the table): "COADREAD" row, 588 slides and 14,705 regions. Combined with READ; not split by project.
+  - dataset: tcga-read
+    use: pretraining
+    evidence: hipt-preprint
+    note: >-
+      Appendix A, Table 3 (caption below the table): "COADREAD" row, 588 slides and 14,705 regions. Combined with COAD; not split by project.
+  - dataset: tcga-stad
+    use: pretraining
+    evidence: hipt-preprint
+    note: >-
+      Appendix A, Table 3 (caption below the table): "STAD" row, 371 slides and 14,664 regions.
 limitations:
   - value: >-
       The authors note that ViT-256-16 was pretrained on almost all of TCGA while evaluation lacks

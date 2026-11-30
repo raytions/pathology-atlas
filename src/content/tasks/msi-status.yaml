@@ -1,0 +1,20 @@
+id: msi-status
+title: MSI status prediction
+scope: specific
+organs: [colorectum, stomach]
+diseases: [colorectal-cancer, gastric-cancer]
+broader: [wsi-classification]
+prediction_target: Microsatellite instability (MSI-high vs microsatellite stable) per slide or patient, predicted from H&E.
+summary: >-
+  Predicting from the H&E slide whether a colorectal or gastric tumour is microsatellite unstable, a
+  status otherwise measured by PCR or immunohistochemistry and used to select patients for
+  immunotherapy. Labels for TCGA come from molecular calls rather than routine tests, so check which
+  label source a result uses.
+review_status: verified
+last_verified: 2026-11-30
+sources:
+  - key: kather-msi-2019
+    title: "Kather et al. Deep learning can predict microsatellite instability directly from histology in gastrointestinal cancer. Nat Med 25, 1054-1056 (2019)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7423299/
+    kind: paper
+    accessed: 2026-11-30

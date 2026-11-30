@@ -131,6 +131,45 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): BCNB ER 0.803, PR 0.780, HER2 0.699 (heads trained on TCGA-BRCA).
+  - dataset: tcga-coad
+    use: pretraining
+    evidence: phikon-supplement
+    note: >-
+      Part of the PanCancer40M pretraining set: 434 patients, 441 slides (supplement Table B1).
+  - dataset: tcga-read
+    use: pretraining
+    evidence: phikon-supplement
+    note: >-
+      Part of the PanCancer40M pretraining set: 157 patients, 158 slides (supplement Table B1).
+  - dataset: tcga-stad
+    use: pretraining
+    evidence: phikon-supplement
+    note: >-
+      Part of the PanCancer40M pretraining set: 375 patients, 400 slides (supplement Table B1).
+  - dataset: tcga-coad
+    use: evaluation
+    task: msi-status
+    evidence: phikon-supplement
+    note: >-
+      "TCGA-CRC[MSI]" (555 patients, 576 slides, 14.4% MSI-H; Table D1): ABMIL on frozen features, 5 x 5 nested cross-validation. Supplement Table F1: AUC 91.0 ± 2.2. The same TCGA projects are in the pretraining set (Table B1); the paper does not discuss this overlap. The source pools TCGA-COAD and TCGA-READ as one colorectal cohort and gives no per-project counts.
+  - dataset: tcga-read
+    use: evaluation
+    task: msi-status
+    evidence: phikon-supplement
+    note: >-
+      "TCGA-CRC[MSI]" (555 patients, 576 slides, 14.4% MSI-H; Table D1): ABMIL on frozen features, 5 x 5 nested cross-validation. Supplement Table F1: AUC 91.0 ± 2.2. The same TCGA projects are in the pretraining set (Table B1); the paper does not discuss this overlap. The source pools TCGA-COAD and TCGA-READ as one colorectal cohort and gives no per-project counts.
+  - dataset: paip2020
+    use: evaluation
+    task: msi-status
+    evidence: phikon-supplement
+    note: >-
+      "PAIP-CRC[MSI]": external test of the TCGA-CRC-trained ABMIL heads. Supplement Table F2: AUC 94.7 (95% CI 89.4-100.0, bootstrap).
+  - dataset: tcga-stad
+    use: evaluation
+    task: msi-status
+    evidence: phikon-supplement
+    note: >-
+      "TCGA-STAD[MSI]" (375 patients, 401 slides, 16.2% MSI-H; Table D1): ABMIL, 5 x 5 nested cross-validation. Supplement Table F1: AUC 89.9 ± 3.9. The same TCGA projects are in the pretraining set (Table B1); the paper does not discuss this overlap.
 limitations:
   - value: Trained on TCGA tiles, so evaluations on TCGA cohorts can overlap with pretraining data.
     source: phikon-model-card

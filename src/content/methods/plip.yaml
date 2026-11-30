@@ -67,6 +67,12 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): CAMELYON16 0.924 (official split).
+  - dataset: paip2020
+    use: evaluation
+    task: msi-status
+    evidence: phikon2-preprint
+    note: >-
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL heads trained on TCGA-COAD / READ, median bootstrap AUC), "Paip" column: 0.91.
 limitations:
   - value: >-
       All reported classification benchmarks are tile-level (224 x 224 inputs); the paper reports no

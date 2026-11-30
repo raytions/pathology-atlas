@@ -1,0 +1,62 @@
+id: cptac-coad
+title: CPTAC-COAD
+aliases: [Clinical Proteomic Tumor Analysis Consortium colon adenocarcinoma cohort]
+summary: >-
+  H&E whole-slide images from the CPTAC colon adenocarcinoma proteogenomic cohort, released on The
+  Cancer Imaging Archive. MSI status for the same patients is published with the proteogenomic study,
+  which makes it a small independent cohort for MSI prediction outside TCGA.
+organs: [colorectum]
+diseases: [colorectal-cancer]
+tasks: [msi-status]
+specimen: Colon tissue from CPTAC colon adenocarcinoma cases; the split between tumour and normal and between FFPE and frozen slides was not checked.
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [slide-label]
+scale:
+  patients:
+    value: 106
+    source: tcia
+    note: Subjects with pathology images, Version 1. The collection has no radiology images.
+  slides:
+    value: 373
+    source: tcia
+    note: SVS whole-slide images, Version 1.
+  storage:
+    value: About 66.7 GB of SVS files (Version 1).
+    source: tcia
+version:
+  value: TCIA Version 1 (updated 2021-02-02). Counts change between versions.
+  source: tcia
+access:
+  method: open-download
+  details: Public download of SVS files from TCIA through an IBM Aspera link, also browsable in PathDB; no registration mentioned.
+  source: tcia
+terms:
+  license: CC BY 4.0
+  redistribution: Allowed under CC BY 4.0. Users must follow the TCIA Data Usage Policy, cite the collection DOI (10.7937/TCIA.YZWQ-ZZ63) and include the CPTAC acknowledgement.
+  source: tcia
+official_url: https://www.cancerimagingarchive.net/collection/cptac-coad/
+primary_paper: vasaikar-2019
+limitations:
+  - value: MSI status is not on the TCIA page; it comes with the proteogenomic study's data (the study's cBioPortal release lists 24 MSI-H and 81 MSS of 105 samples).
+    source: cbioportal-coad
+  - value: Each case can contribute several slides, including normal tissue; an MSI test set has to select tumour slides and group them by patient.
+    source: tcia
+review_status: verified
+last_verified: 2026-11-30
+sources:
+  - key: tcia
+    title: "The Cancer Imaging Archive: CPTAC-COAD collection (Version 1), DOI 10.7937/TCIA.YZWQ-ZZ63"
+    url: https://www.cancerimagingarchive.net/collection/cptac-coad/
+    kind: data-portal
+    accessed: 2026-11-30
+  - key: vasaikar-2019
+    title: "Vasaikar et al. Proteogenomic analysis of human colon cancer reveals new therapeutic opportunities. Cell 177, 1035-1049 (2019)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC6768830/
+    kind: paper
+    accessed: 2026-11-30
+  - key: cbioportal-coad
+    title: "cBioPortal: Colon Cancer (CPTAC-2 Prospective, Cell 2019), study coad_cptac_2019"
+    url: https://www.cbioportal.org/study/summary?id=coad_cptac_2019
+    kind: data-portal
+    accessed: 2026-11-30

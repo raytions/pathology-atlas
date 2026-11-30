@@ -1,15 +1,21 @@
 ---
 id: colorectum
 title: Colorectum
-tagline: Patch-level tissue classification of cancer resections, and polyp typing on a small, noisily labelled benchmark.
+tagline: Tissue typing and polyp classification on patches, and MSI prediction on whole slides.
 featured: false
 summary: >-
   Colorectal pathology enters the atlas through two patch-level tasks. Tissue-type classification uses
   NCT-CRC-HE-100K and CRC-VAL-HE-7K, released together as a training set and a test set from different
-  patients; polyp classification uses MHIST, hyperplastic polyp vs sessile serrated adenoma.
+  patients; polyp classification uses MHIST; and slide-level MSI prediction trains on TCGA-COAD and
+  TCGA-READ and tests on PAIP 2020 or CPTAC-COAD.
 review_status: verified
-last_verified: 2026-11-28
+last_verified: 2026-11-30
 sources:
+  - key: kather-msi-2019
+    title: "Kather et al. Deep learning can predict microsatellite instability directly from histology in gastrointestinal cancer. Nat Med 25, 1054-1056 (2019)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC7423299/
+    kind: paper
+    accessed: 2026-11-30
   - key: mhist-paper
     title: "Wei J. et al. A Petri Dish for Histopathology Image Analysis. AIME 2021 (arXiv 2101.12355 v2)"
     url: https://arxiv.org/abs/2101.12355v2
@@ -46,3 +52,8 @@ serrated adenoma, which needs earlier follow-up? MHIST packs it into 3,152 small
 train / test split. Its labels are majority votes of seven pathologists who often disagree, so the
 ceiling on any score is lower than it looks, and the images cannot be traced back to slides or
 patients.
+
+**MSI prediction** works on whole slides: is the tumour microsatellite unstable? The common protocol
+trains on the TCGA colon and rectum projects, usually pooled, and tests on a cohort from elsewhere:
+PAIP 2020 from Korea or CPTAC-COAD. Small external cohorts (47 labelled PAIP cases) give wide
+confidence intervals, so differences of a point or two between models rarely mean much.

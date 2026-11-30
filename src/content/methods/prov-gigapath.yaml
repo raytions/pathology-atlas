@@ -70,6 +70,12 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): BCNB ER 0.878, PR 0.836, HER2 0.736 (heads trained on TCGA-BRCA).
+  - dataset: paip2020
+    use: evaluation
+    task: msi-status
+    evidence: phikon2-preprint
+    note: >-
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL heads trained on TCGA-COAD / READ, median bootstrap AUC), "Paip" column: 0.98.
 limitations:
   - value: Pretraining data (Prov-Path) is from a single US health network and is not public.
     source: gigapath-paper

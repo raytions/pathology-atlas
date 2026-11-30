@@ -77,6 +77,36 @@ datasets:
     evidence: hoptimus1-launch-note
     note: >-
       Launch note Table 3, MHIST column: linear probe on the official 2,175 / 977 split, accuracy 0.835 (SD 0.001).
+  - dataset: tcga-coad
+    use: fine-tuning
+    task: msi-status
+    evidence: hoptimus1-launch-note
+    note: >-
+      Training cohort only for colorectal MSI ("TCGA-CRC", 62 MSI-H / 371 non-MSI-H slides), tested on PAIP 2020 and CPTAC-COAD. Launch note Table 5 lists the cohorts; Table 2 gives mean AUC over 50 ABMIL models. The source pools TCGA-COAD and TCGA-READ as one colorectal cohort and gives no per-project counts.
+  - dataset: tcga-read
+    use: fine-tuning
+    task: msi-status
+    evidence: hoptimus1-launch-note
+    note: >-
+      Training cohort only for colorectal MSI ("TCGA-CRC", 62 MSI-H / 371 non-MSI-H slides), tested on PAIP 2020 and CPTAC-COAD. Launch note Table 5 lists the cohorts; Table 2 gives mean AUC over 50 ABMIL models. The source pools TCGA-COAD and TCGA-READ as one colorectal cohort and gives no per-project counts.
+  - dataset: paip2020
+    use: evaluation
+    task: msi-status
+    evidence: hoptimus1-launch-note
+    note: >-
+      External test on PAIP 2020 (12 MSI-H / 35 non-MSI-H): AUC 0.984 (SD 0.003). Launch note Table 5 lists the cohorts; Table 2 gives mean AUC over 50 ABMIL models.
+  - dataset: cptac-coad
+    use: evaluation
+    task: msi-status
+    evidence: hoptimus1-launch-note
+    note: >-
+      External test on CPTAC-COAD (221 slides from 105 patients; 24 MSI-H patients): AUC 0.957 (SD 0.003). Launch note Table 5 lists the cohorts; Table 2 gives mean AUC over 50 ABMIL models.
+  - dataset: tcga-stad
+    use: evaluation
+    task: msi-status
+    evidence: hoptimus1-launch-note
+    note: >-
+      Gastric MSI trained on a TCGA-STAD training split (290 slides) and tested on a held-out TCGA-STAD test split (61 slides): AUC 0.915 (SD 0.003). Launch note Table 5 lists the cohorts; Table 2 gives mean AUC over 50 ABMIL models.
 limitations:
   - value: No full paper; the technical description is a conference abstract plus a company blog post, and the pretraining data is proprietary.
     source: hoptimus1-aacr-abstract

@@ -250,3 +250,19 @@ Open points:
 - Further third-party EBRAINS results exist in the UNI and CONCH READMEs and MUSK Supplementary Table 7
   for models whose YAML does not cite those sources; not added.
 - MUSK's EBRAINS IDH result fuses clinical text with the image features.
+
+## MSI prediction and stomach (published 2026-11-30)
+
+Organ `stomach`, disease `gastric-cancer`, task `msi-status` (colorectum and stomach); datasets
+`tcga-coad`, `tcga-read`, `tcga-stad` (GDC Data Release 46.0), `paip2020` (CC BY-NC per the challenge
+rules, but access now runs through a stricter data use agreement), `cptac-coad` (TCIA Version 1).
+Relations: H-optimus-0, H-optimus-1, Phikon, Phikon-v2, TITAN, Path Foundation (evaluation or training
+cohort), Phikon, Phikon-v2, HIPT (pretraining), and Phikon-v2 Table 2 PAIP results for seven other
+encoders as third-party.
+
+Open points:
+- UNI evaluates on Kather's TCGA-CRC-DX MSI tile set (Zenodo 3832231) and UNI2-h reports a "Kather MSI"
+  column; derived tile sets are not catalogued, so neither is recorded against the TCGA projects.
+- H-optimus-1's launch note has MSI results for many other encoders (PAIP 2020, CPTAC-COAD, TCGA-STAD);
+  not used as third-party evidence because the note is an unversioned company blog post.
+- TCGA MSI labels differ by source (GDC MSIsensor calls vs published molecular labels).

@@ -129,6 +129,12 @@ datasets:
     evidence: conch-repo
     note: >-
       CONCH README, "Slide Benchmarks" (results reported using ABMIL): balanced accuracy 0.868 for EBRAINS-C (12 classes) and 0.689 for EBRAINS-F (30 classes). The split is not stated.
+  - dataset: paip2020
+    use: evaluation
+    task: msi-status
+    evidence: phikon2-preprint
+    note: >-
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL heads trained on TCGA-COAD / READ, median bootstrap AUC), "Paip" column: 0.941.
 limitations:
   - value: The publicly released weights omit the multimodal (captioning) decoder; the README states that the image and text encoders are intact.
     source: conch-repo

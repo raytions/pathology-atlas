@@ -3,10 +3,11 @@
  * Original abstract illustration (no patient tissue). "glands" suggests glandular
  * lumens ringed by nuclei; "crypts" suggests colonic crypts cut lengthwise; "node"
  * suggests a lymph node with scattered deposits; "alveoli" suggests thin-walled air spaces; "tubules"
- * suggests renal tubules around a glomerulus; "glia" suggests densely cellular glial tissue around small vessels. Pass `organ` to pick the organ's variant.
+ * suggests renal tubules around a glomerulus; "glia" suggests densely cellular glial tissue around small vessels; "pits" suggests
+ * gastric pits and glands in two rows. Pass `organ` to pick the organ's variant.
  * Deterministic pseudo-random layout so builds are reproducible.
  */
-type Variant = 'glands' | 'crypts' | 'node' | 'alveoli' | 'tubules' | 'glia' | 'field';
+type Variant = 'glands' | 'crypts' | 'node' | 'alveoli' | 'tubules' | 'glia' | 'pits' | 'field';
 interface Props {
   variant?: Variant;
   organ?: string;
@@ -20,11 +21,12 @@ const ORGAN_VARIANT: Record<string, Variant> = {
   lung: 'alveoli',
   kidney: 'tubules',
   brain: 'glia',
+  stomach: 'pits',
 };
 const { organ, class: cls } = Astro.props;
 const variant: Variant = (organ ? ORGAN_VARIANT[organ] : undefined) ?? Astro.props.variant ?? 'field';
 
-const SEED: Record<Variant, number> = { glands: 7, crypts: 11, node: 19, alveoli: 23, tubules: 29, glia: 31, field: 3 };
+const SEED: Record<Variant, number> = { glands: 7, crypts: 11, node: 19, alveoli: 23, tubules: 29, glia: 31, pits: 37, field: 3 };
 let seed = SEED[variant];
 const rand = () => {
   seed = (seed * 16807) % 2147483647;
@@ -51,6 +53,11 @@ const glands: Gland[] =
             { cx: 64, cy: 124, r: 26 }, { cx: 140, cy: 110, r: 32 }, { cx: 208, cy: 132, r: 20 },
             { cx: 36, cy: 186, r: 20 }, { cx: 104, cy: 182, r: 24 }, { cx: 180, cy: 186, r: 26 },
           ]
+      : variant === 'pits'
+        ? [34, 78, 122, 166, 208].flatMap((cx, i) => [
+            { cx, cy: 58 + (i % 2) * 6, r: 9, ry: 30 },
+            { cx: cx + 4, cy: 152 - (i % 2) * 6, r: 13, ry: 22 },
+          ])
       : variant === 'glia'
         ? [
             { cx: 62, cy: 70, r: 9 }, { cx: 168, cy: 58, r: 7 }, { cx: 128, cy: 132, r: 11 },
@@ -70,7 +77,7 @@ const glands: Gland[] =
 
 const nuclei: { x: number; y: number; r: number; tone: 'h' | 'e' }[] = [];
 for (const g of glands) {
-  const density = variant === 'node' ? 0.5 : variant === 'crypts' ? 1.3 : variant === 'alveoli' ? 0.35 : variant === 'tubules' ? 1.4 : variant === 'glia' ? 1.6 : 0.9;
+  const density = variant === 'node' ? 0.5 : variant === 'crypts' ? 1.3 : variant === 'alveoli' ? 0.35 : variant === 'tubules' ? 1.4 : variant === 'glia' ? 1.6 : variant === 'pits' ? 1.2 : 0.9;
   const n = Math.round(((g.r + (g.ry ?? g.r)) / 2) * density);
   for (let i = 0; i < n; i++) {
     const a = (i / n) * Math.PI * 2 + rand() * 0.2;

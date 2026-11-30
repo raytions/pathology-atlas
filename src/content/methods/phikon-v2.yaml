@@ -139,6 +139,44 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Part of the PANCAN-XL pretraining set: 844 FFPE + 728 frozen slides (arXiv v1 Extended Table 6).
+  - dataset: tcga-coad
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 371 FFPE + 840 frozen slides (arXiv v1 Extended Table 6).
+  - dataset: tcga-read
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 128 FFPE + 302 frozen slides (arXiv v1 Extended Table 6).
+  - dataset: tcga-stad
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 400 FFPE + 755 frozen slides (arXiv v1 Extended Table 6).
+  - dataset: cptac-coad
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 372 slides (arXiv v1 Extended Table 6).
+  - dataset: tcga-coad
+    use: fine-tuning
+    task: msi-status
+    evidence: phikon2-preprint
+    note: >-
+      Training cohort for colorectal MSI: 611 FFPE slides from 595 patients (84 MSI-H), 5-fold cross-validation with 25-model ABMIL ensembles, scored only on external cohorts (Section 3.4). TCGA training cohorts overlap the pretraining data. The source pools TCGA-COAD and TCGA-READ as one colorectal cohort and gives no per-project counts.
+  - dataset: tcga-read
+    use: fine-tuning
+    task: msi-status
+    evidence: phikon2-preprint
+    note: >-
+      Training cohort for colorectal MSI: 611 FFPE slides from 595 patients (84 MSI-H), 5-fold cross-validation with 25-model ABMIL ensembles, scored only on external cohorts (Section 3.4). TCGA training cohorts overlap the pretraining data. The source pools TCGA-COAD and TCGA-READ as one colorectal cohort and gives no per-project counts.
+  - dataset: paip2020
+    use: evaluation
+    task: msi-status
+    evidence: phikon2-preprint
+    note: >-
+      External test on the 47 labelled PAIP cases (35 MSS / MSI-L, 12 MSI-H). arXiv v1 Table 2 (caption below the table), "Paip" column: median bootstrap AUC 0.991.
 limitations:
   - value: Some TCGA downstream training cohorts overlap the pretraining data; the authors say they report AUC only on external validation sets to limit leakage, although the PANDA and CAMELYON16 test sets come from the same sources as their training data.
     source: phikon2-preprint

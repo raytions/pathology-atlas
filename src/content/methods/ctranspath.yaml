@@ -114,6 +114,12 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): PANDA ISUP 0.923 (authors' own case-stratified split).
+  - dataset: paip2020
+    use: evaluation
+    task: msi-status
+    evidence: phikon2-preprint
+    note: >-
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL heads trained on TCGA-COAD / READ, median bootstrap AUC), "Paip" column: 0.977. CTransPath was pretrained on PAIP slides, which the Phikon-v2 authors note may inflate this result.
 limitations:
   - value: >-
       The TCGA pretraining set is described as all TCGA image data (30,072 frozen and FFPE WSIs, 29,763

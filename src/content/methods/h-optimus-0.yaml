@@ -99,6 +99,30 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL on frozen features, median bootstrap AUC): BCNB ER 0.872, PR 0.836, HER2 0.697 (heads trained on TCGA-BRCA).
+  - dataset: tcga-coad
+    use: fine-tuning
+    task: msi-status
+    evidence: hoptimus0-readme
+    note: >-
+      Training cohort only for colorectal MSI: ABMIL on frozen features trained on 433 TCGA-COAD and TCGA-READ slides (labels from Liu et al. 2018), tested on PAIP 2020 (README appendix, "Microsatellite instability prediction in colorectal cancer"). The source pools TCGA-COAD and TCGA-READ as one colorectal cohort and gives no per-project counts.
+  - dataset: tcga-read
+    use: fine-tuning
+    task: msi-status
+    evidence: hoptimus0-readme
+    note: >-
+      Training cohort only for colorectal MSI: ABMIL on frozen features trained on 433 TCGA-COAD and TCGA-READ slides (labels from Liu et al. 2018), tested on PAIP 2020 (README appendix, "Microsatellite instability prediction in colorectal cancer"). The source pools TCGA-COAD and TCGA-READ as one colorectal cohort and gives no per-project counts.
+  - dataset: paip2020
+    use: evaluation
+    task: msi-status
+    evidence: hoptimus0-readme
+    note: >-
+      External test for the TCGA-trained colorectal MSI heads on the 47 labelled PAIP 2020 cases. README slide-level table, row "MSI prediction in CRC: PAIP 2020": AUC 0.967 (SD 0.007, 50 trainings).
+  - dataset: tcga-stad
+    use: evaluation
+    task: msi-status
+    evidence: hoptimus0-readme
+    note: >-
+      Gastric MSI on the TCGA-STAD train / test split of Kather et al. 2019, excluding MSI-low patients (199 / 103 slides). README row "MSI prediction in GC: TCGA-STAD-Kather": AUC 0.846 (SD 0.004).
 limitations:
   - value: No peer-reviewed paper; the GitHub release README is the main technical description, and the training data is proprietary.
     source: hoptimus0-readme

@@ -1,0 +1,16 @@
+id: gastric-cancer
+title: Gastric cancer
+organs: [stomach]
+synonyms: [Stomach adenocarcinoma, Gastric adenocarcinoma, STAD]
+summary: >-
+  Adenocarcinoma of the stomach. TCGA divided it into four molecular subtypes, one of them defined by
+  microsatellite instability, which is why gastric cancer appears next to colorectal cancer in MSI
+  prediction benchmarks.
+review_status: verified
+last_verified: 2026-11-30
+sources:
+  - key: tcga-stad-2014
+    title: "The Cancer Genome Atlas Research Network. Comprehensive molecular characterization of gastric adenocarcinoma. Nature 513, 202-209 (2014)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4170219/
+    kind: paper
+    accessed: 2026-11-30

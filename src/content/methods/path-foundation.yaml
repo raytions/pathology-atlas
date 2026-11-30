@@ -40,6 +40,12 @@ datasets:
       1,000 patches per case with a linear model, trained / tuned / tested on TCGA-BRCA cases 489 / 256
       / 238 using the SSL case-level split, so test cases were held out from pretraining. MSN-best AUC
       91.3%.
+  - dataset: tcga-coad
+    use: evaluation
+    task: msi-status
+    evidence: lai2023-preprint
+    note: >-
+      Weakly supervised "MSI Status (COAD)" (arXiv v1 Table 5): average-pooled embeddings of 1,000 patches per case with a linear model, trained / tuned / tested on 198 / 101 / 104 cases from the SSL case-level split, so test cases were held out from pretraining. MSN-best AUC 94.3%. The paper does not say whether READ cases are included.
 limitations:
   - value: Trained and validated only on H&E images from a limited set of scanners and countries, and only at 5x, 10x and 20x.
     source: pathfoundation-model-card
@@ -58,8 +64,7 @@ reviewer_notes: >-
   "32 solid tumor TCGA studies" but are not named, so no pretraining relation is recorded. Uncatalogued
   evaluation tasks: in-house breast IC / NP / TF, Lung AD subtypes, cervical CIN, CRC tumour detection,
   Gleason NCB / RP (Nagpal et al., in-house, not PANDA), 16-class tissue type, TCGA study type
-  (10 and 31 studies), mitotic figures (breast, melanoma), TCGA survival, gene-expression sets, EGFR
-  (LUAD) and MSI (COAD). HAI-DEF terms (haidef-terms, Sections 2.2 and 3): use, modification and
+  (10 and 31 studies), mitotic figures (breast, melanoma), TCGA survival, gene-expression sets, EGFR (LUAD). HAI-DEF terms (haidef-terms, Sections 2.2 and 3): use, modification and
   redistribution are allowed only under the terms; redistributors must carry over the Section 3.2 use
   restrictions and the Prohibited Use Policy, give recipients a copy of the terms, and seek health
   regulatory authorisation where applicable. The terms are not a non-commercial licence; a reviewer

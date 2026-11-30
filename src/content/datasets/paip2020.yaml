@@ -1,0 +1,64 @@
+id: paip2020
+title: PAIP 2020
+aliases: [PAIP2020, Pathology AI Platform 2020 challenge]
+summary: >-
+  The second Pathology AI Platform challenge: colorectal cancer slides from three Seoul National
+  University hospitals, labelled MSI-high or microsatellite stable by PCR, with tumour outlines for the
+  training slides. Small, but one of the few public cohorts with MSI labels outside TCGA.
+organs: [colorectum]
+diseases: [colorectal-cancer]
+tasks: [msi-status]
+specimen: Colon tumour tissue diagnosed at SNUH, SNUBH and SMG-SNU BMC (2005-2018); resections, plus biopsies in the test set. H&E, scanned on an Aperio AT2 at 40x.
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [slide-label, region-mask]
+scale:
+  slides:
+    value: 118
+    source: paip-site
+    note: 47 training, 31 validation and 40 test WSIs, one per case.
+splits:
+  value: Fixed challenge split of 47 training / 31 validation / 40 test slides. Only the training slides come with MSI labels and tumour annotations.
+  source: paip-site
+evaluation_protocol:
+  value: MSI-H vs MSS per slide (MSI-H = instability at two or more of five markers), with tumour-area segmentation as a secondary measure.
+  source: paip-site
+access:
+  method: application
+  details: Submit the PAIP data use agreement by e-mail; after approval by the PAIP committee, temporary access is granted. The challenge download page is limited to registered participants.
+  source: wisepaip
+terms:
+  license: CC BY-NC 4.0 (challenge rules), together with the PAIP data use agreement
+  redistribution: Not allowed. The data use agreement forbids sharing the data without the committee's written consent and requires deleting it when the agreement ends.
+  source: paip-dua
+  note: The challenge rules name CC BY-NC 4.0, while the agreement that now governs access is stricter; the agreement is the operative document.
+official_url: https://paip2020.grand-challenge.org/
+primary_paper: paip-paper
+limitations:
+  - value: Validation and test labels are reserved to the challenge committee, so papers use the 47 labelled training slides or their own splits of them.
+    source: paip-site
+  - value: The class balance between MSI-H and MSS is not published on the challenge pages.
+    source: paip-site
+review_status: verified
+last_verified: 2026-11-30
+sources:
+  - key: paip-site
+    title: "PAIP 2020 challenge (grand-challenge.org): overview, dataset and rules pages"
+    url: https://paip2020.grand-challenge.org/
+    kind: challenge-page
+    accessed: 2026-11-30
+  - key: wisepaip
+    title: "PAIP data portal (wisepaip.org): dataset access"
+    url: https://wisepaip.org/
+    kind: data-portal
+    accessed: 2026-11-30
+  - key: paip-dua
+    title: PAIP Data Use Agreement (DOCX linked from wisepaip.org)
+    url: https://wisepaip.org/assets/files/PAIP_DUA.docx
+    kind: official-site
+    accessed: 2026-11-30
+  - key: paip-paper
+    title: "Kim et al. PAIP 2020: Microsatellite instability prediction in colorectal cancer. Med Image Anal 89, 102886 (2023)"
+    url: https://doi.org/10.1016/j.media.2023.102886
+    kind: paper
+    accessed: 2026-11-30
