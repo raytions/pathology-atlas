@@ -12,7 +12,8 @@
     "test": "node --test \"tests/**/*.test.ts\"",
     "build": "npm run validate && astro build",
     "preview": "astro preview",
-    "discover": "node scripts/discover-models.ts"
+    "discover": "node scripts/discover-models.ts",
+    "check-links": "node scripts/check-links.ts"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.3.5",
