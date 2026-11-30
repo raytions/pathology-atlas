@@ -98,7 +98,7 @@ const deposits = variant === 'node' ? [{ x: 150, y: 78, r: 16 }, { x: 92, y: 132
 
 <svg viewBox="0 0 240 220" class={cls} role="img" aria-label="Abstract illustration, not a tissue image">
   <rect x="0.5" y="0.5" width="239" height="219" fill="var(--color-card)" stroke="var(--color-rule)" />
-  {variant !== 'node' && <rect x="0.5" y="0.5" width="239" height="219" fill="var(--color-eosin-soft)" opacity="0.35" />}
+  <rect x="0.5" y="0.5" width="239" height="219" fill="var(--color-eosin-soft)" opacity="0.35" />
   {
     glands.map((g) => (
       <ellipse cx={g.cx} cy={g.cy} rx={g.r} ry={g.ry ?? g.r} fill={variant === 'node' || g.glom ? 'var(--color-hema-soft)' : 'var(--color-card)'} stroke="var(--color-eosin)" stroke-width={variant === 'alveoli' ? 1.4 : 0.8} opacity="0.9" />
