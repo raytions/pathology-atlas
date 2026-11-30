@@ -81,7 +81,7 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
         </select>
       </label>
     </form>
-    <p class="mt-3 text-xs text-ink-3" aria-hidden="true">Columns, left to right: organ · disease · clinical task · dataset · method.</p>
+    <p class="mt-3 text-xs text-ink-3" aria-hidden="true"><span class="sm:hidden">Rows, top to bottom</span><span class="hidden sm:inline">Columns, left to right</span>: organ · disease · clinical task · dataset · method.</p>
 
     <div class="mt-6 grid gap-6 lg:grid-cols-[1fr_20rem]">
       <div
@@ -192,7 +192,28 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
   const COLUMN = { organ: 0, disease: 1, task: 2, family: 2, dataset: 3, method: 4 } as const;
   const COLUMN_GAP = 240;
   const ROW_GAP = 30;
+  // On phone-width windows (below the sm breakpoint) the five groups become rows stacked top to bottom, with labels angled below
+  // each node, so the graph uses the phone's height instead of shrinking to fit its width.
+  const VERTICAL_BELOW = 640;
+  const LAYER_GAP = 170;
+  const SLOT = 34;
+  let vertical: boolean | undefined;
+  function setOrientation() {
+    const v = window.innerWidth < VERTICAL_BELOW;
+    if (v === vertical) return false;
+    vertical = v;
+    cy.style()
+      .selector('node')
+      .style(
+        v
+          ? { 'text-halign': 'center', 'text-valign': 'bottom', 'text-margin-x': 0, 'text-margin-y': 4, 'text-rotation': 0.6, 'text-max-width': '120px' }
+          : { 'text-halign': 'right', 'text-valign': 'center', 'text-margin-x': 6, 'text-margin-y': 0, 'text-rotation': 0, 'text-max-width': '150px' },
+      )
+      .update();
+    return true;
+  }
   function layout() {
+    setOrientation();
     const visible = cy.nodes().filter((n) => !n.hasClass('hidden')).toArray() as NodeSingular[];
     const pos = new Map<string, number>();
     const col = (n: NodeSingular) => COLUMN[n.data('kind') as keyof typeof COLUMN];
@@ -217,7 +238,14 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     cy.nodes().filter((n) => !n.hasClass('hidden')).layout({
       name: 'preset',
       // Extra room before the method column, where most lines run.
-      positions: Object.fromEntries(visible.map((n) => [n.id(), { x: col(n) * COLUMN_GAP + (col(n) === 4 ? 140 : 0), y: pos.get(n.id()) ?? 0 }])),
+      positions: Object.fromEntries(
+        visible.map((n) => {
+          const along = pos.get(n.id()) ?? 0;
+          // Extra room before the method column / row, where most lines run.
+          const across = col(n) * (vertical ? LAYER_GAP : COLUMN_GAP) + (col(n) === 4 ? (vertical ? 80 : 140) : 0);
+          return [n.id(), vertical ? { x: (along / ROW_GAP) * SLOT, y: across } : { x: across, y: along }];
+        }),
+      ),
       fit: true,
       padding: 24,
       animate: false,
@@ -325,7 +353,21 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     clear();
     applyFilters();
   });
+  // Phones start with one organ: the full graph has more nodes per row than a phone can show.
+  const organSelect = form.elements.namedItem('organ') as HTMLSelectElement;
+  if (window.innerWidth < VERTICAL_BELOW && !organSelect.value && !new URLSearchParams(location.search).get('node')) {
+    organSelect.selectedIndex = 1;
+  }
   applyFilters();
+  let resizeTimer: number | undefined;
+  window.addEventListener('resize', () => {
+    clearTimeout(resizeTimer);
+    resizeTimer = window.setTimeout(() => {
+      const before = vertical;
+      setOrientation();
+      if (before !== vertical) layout();
+    }, 200);
+  });
   form.addEventListener('submit', (ev) => ev.preventDefault());
 
   const start = new URLSearchParams(location.search).get('node');
