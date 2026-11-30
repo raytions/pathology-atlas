@@ -6,7 +6,7 @@ import Cite from '../../components/Cite.astro';
 import Sources from '../../components/Sources.astro';
 import RelationBadge from '../../components/RelationBadge.astro';
 import { relAnchor, USE_ORDER } from '../../lib/relations';
-import { loadCatalog, url, type Method } from '../../lib/catalog';
+import { loadCatalog, longName, url, type Method } from '../../lib/catalog';
 import { INPUT_GRANULARITY, METHOD_CATEGORY, OUTPUT_GRANULARITY, REVIEW_STATUS, WEIGHTS_AVAILABILITY } from '../../lib/vocab';
 
 export async function getStaticPaths() {
@@ -20,6 +20,14 @@ const d = m.data;
 const paper = d.sources.find((s) => s.key === d.primary_paper);
 const relations = [...catalog.relations(m)].sort((a, b) => USE_ORDER.indexOf(a.use) - USE_ORDER.indexOf(b.use));
 const evidenceOf = (key: string) => d.sources.find((s) => s.key === key);
+// One row per identical statement: papers that pool cohorts (e.g. TCGA-LUAD + TCGA-LUSC) give the same
+// use, task, source and note for each project. Every relation keeps its own anchor for deep links.
+const rows: { rels: typeof relations }[] = [];
+for (const r of relations) {
+  const same = rows.find(({ rels: [x] }) => x.use === r.use && x.task === r.task && x.evidence === r.evidence && x.note === r.note);
+  if (same) same.rels.push(r);
+  else rows.push({ rels: [r] });
+}
 
 // Specific clinical tasks it is applicable to without a recorded result.
 const applicable = catalog.tasks.filter(
@@ -41,7 +49,7 @@ const applicable = catalog.tasks.filter(
       <div>
         <p class="eyebrow">{METHOD_CATEGORY[d.category]}{d.year && ` · ${d.year}`}</p>
         <h1 class="mt-2 text-5xl md:text-6xl">{d.short_name ?? d.title}</h1>
-        {d.short_name && d.short_name !== d.title && <p class="mt-2 text-ink-3">{d.title}</p>}
+        {longName(d) && <p class="mt-2 text-ink-3">{longName(d)}</p>}
         <p class="mt-5 max-w-2xl font-serif text-xl leading-relaxed text-ink-2">{d.summary}</p>
       </div>
       <aside class="self-start border border-rule bg-card p-5 text-sm" aria-label="Official links and status">
@@ -101,24 +109,30 @@ const applicable = catalog.tasks.filter(
                 </tr>
               </thead>
               <tbody>
-                {relations.map((r) => (
-                  <tr id={relAnchor(r)} class="scroll-mt-6 border-b border-rule align-top target:bg-eosin-soft/40" data-use={r.use}>
-                    <th scope="row" class="py-3 pr-4 font-normal">
-                      <a href={url.dataset(r.dataset)} class="font-serif text-lg">{catalog.title(r.dataset)}</a>
-                    </th>
-                    <td class="py-3 pr-4"><RelationBadge kind={r.use} /></td>
-                    <td class="py-3 pr-4">{r.task ? <a href={url.task(r.task)}>{catalog.title(r.task)}</a> : <span class="not-verified">Not stated</span>}</td>
-                    <td class="py-3">
-                      {r.note ?? <span class="not-verified">No note</span>}
-                      <Cite source={r.evidence} />
-                      {evidenceOf(r.evidence) && (
-                        <span class="mt-1 block text-xs text-ink-3">
-                          Evidence: <a href={`#src-${r.evidence}`}>{evidenceOf(r.evidence)!.title}</a>
-                        </span>
-                      )}
-                    </td>
-                  </tr>
-                ))}
+                {rows.map(({ rels }) => {
+                  const r = rels[0];
+                  return (
+                    <tr id={relAnchor(r)} class="scroll-mt-6 border-b border-rule align-top target:bg-eosin-soft/40 has-[:target]:bg-eosin-soft/40" data-use={r.use}>
+                      <th scope="row" class="py-3 pr-4 font-normal">
+                        {rels.map((x, i) => (
+                          <span id={i > 0 ? relAnchor(x) : undefined} class="block scroll-mt-6">
+                            <a href={url.dataset(x.dataset)} class="font-serif text-lg">{catalog.title(x.dataset)}</a>
+                          </span>
+                        ))}
+                      </th>
+                      <td class="py-3 pr-4"><RelationBadge kind={r.use} /></td>
+                      <td class="py-3 pr-4">{r.task ? <a href={url.task(r.task)}>{catalog.title(r.task)}</a> : <span class="not-verified">Not stated</span>}</td>
+                      <td class="py-3">
+                        {r.note ?? <span class="not-verified">No note</span>}
+                        {evidenceOf(r.evidence) && (
+                          <span class="mt-1 block text-xs text-ink-3">
+                            Evidence: <a href={`#src-${r.evidence}`}>{evidenceOf(r.evidence)!.title}</a>
+                          </span>
+                        )}
+                      </td>
+                    </tr>
+                  );
+                })}
               </tbody>
             </table>
           </div>

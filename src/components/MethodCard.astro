@@ -1,6 +1,6 @@
 ---
 import type { Catalog, Method } from '../lib/catalog';
-import { url } from '../lib/catalog';
+import { longName, url } from '../lib/catalog';
 import { INPUT_GRANULARITY, METHOD_CATEGORY, OUTPUT_GRANULARITY, RELATION_KIND, WEIGHTS_AVAILABILITY } from '../lib/vocab';
 import { USE_ORDER } from '../lib/relations';
 
@@ -13,6 +13,9 @@ interface Props {
 const { method: m, catalog, headingLevel = 'h3', attrs = {} } = Astro.props;
 const d = m.data;
 const H = headingLevel;
+const subtitle = longName(d);
+// Cards list at most this many datasets per use; the method page has the full table.
+const SHOWN = 3;
 // One line per recorded use; pretraining is never folded into "evaluated".
 const byUse = USE_ORDER.map((u) => ({
   use: u,
@@ -29,7 +32,7 @@ const byUse = USE_ORDER.map((u) => ({
     </H>
     <span class="eyebrow mt-1 text-right">{METHOD_CATEGORY[d.category]}</span>
   </div>
-  {d.short_name && d.short_name !== d.title && <p class="text-sm text-ink-3">{d.title}</p>}
+  {subtitle && <p class="text-sm text-ink-3">{subtitle}</p>}
   <p class="mt-2 line-clamp-3 text-[0.93rem] text-ink-2">{d.summary}</p>
   <p class="rel-note mt-3 hidden text-sm" data-rel-note></p>
 
@@ -62,7 +65,10 @@ const byUse = USE_ORDER.map((u) => ({
         byUse.map((x) => (
           <div data-use={x.use}>
             <dt class="field-label mr-1 inline">{RELATION_KIND[x.use].label}</dt>
-            <dd class="inline">{x.datasets.map((id) => catalog.title(id)).join(', ')}</dd>
+            <dd class="inline">
+              {x.datasets.slice(0, SHOWN).map((id) => catalog.title(id)).join(', ')}
+              {x.datasets.length > SHOWN && <span class="text-ink-3"> +{x.datasets.length - SHOWN} more</span>}
+            </dd>
           </div>
         ))
       ) : (
