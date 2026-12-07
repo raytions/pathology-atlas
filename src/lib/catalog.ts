@@ -152,22 +152,6 @@ export const url = {
   method: (id: string) => withBase(`/methods/${id}/`),
 };
 
-/**
- * The long name to show under a method's short name, without repeating the abbreviation:
- * "HIPT (Hierarchical Image Pyramid Transformer)" -> "Hierarchical Image Pyramid Transformer",
- * "Attention-based deep MIL (ABMIL)" -> "Attention-based deep MIL". Undefined when nothing is left.
- */
-export function longName(d: { title: string; short_name?: string }): string | undefined {
-  const s = d.short_name;
-  if (!s || s === d.title) return undefined;
-  const esc = s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-  const rest = d.title
-    .replace(new RegExp(`^${esc}\\s*\\((.*)\\)$`), '$1')
-    .replace(new RegExp(`\\s*\\(${esc}\\)$`), '')
-    .trim();
-  return rest && rest !== s ? rest : undefined;
-}
-
 /** "1 dataset", "2 datasets": a count with its noun, pluralised with a plain "s". */
 export const countOf = (n: number, noun: string) => `${n} ${n === 1 ? noun : `${noun}s`}`;
 

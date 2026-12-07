@@ -6,8 +6,9 @@ import Cite from '../../components/Cite.astro';
 import Sources from '../../components/Sources.astro';
 import RelationBadge from '../../components/RelationBadge.astro';
 import { relAnchor, USE_ORDER } from '../../lib/relations';
-import { loadCatalog, longName, url, type Method } from '../../lib/catalog';
-import { INPUT_GRANULARITY, METHOD_CATEGORY, OUTPUT_GRANULARITY, REVIEW_STATUS, WEIGHTS_AVAILABILITY } from '../../lib/vocab';
+import { loadCatalog, url, type Method } from '../../lib/catalog';
+import { longName, shortCite, splitLead } from '../../lib/text';
+import { INPUT_GRANULARITY, METHOD_CATEGORY, OUTPUT_GRANULARITY, RELATION_KIND, REVIEW_STATUS, WEIGHTS_AVAILABILITY } from '../../lib/vocab';
 
 export async function getStaticPaths() {
   const catalog = await loadCatalog();
@@ -28,6 +29,8 @@ for (const r of relations) {
   if (same) same.rels.push(r);
   else rows.push({ rels: [r] });
 }
+// One table per use, so the use is a heading rather than a badge repeated on every row.
+const groups = USE_ORDER.map((use) => ({ use, rows: rows.filter(({ rels }) => rels[0].use === use) })).filter((g) => g.rows.length);
 
 // Specific clinical tasks it is applicable to without a recorded result.
 const applicable = catalog.tasks.filter(
@@ -97,45 +100,62 @@ const applicable = catalog.tasks.filter(
       </p>
       {
         relations.length ? (
-          <div class="mt-5 overflow-x-auto">
-            <table class="w-full min-w-[40rem] border-collapse text-left text-sm">
-              <caption class="sr-only">Datasets used by {d.title}, with use and evidence</caption>
-              <thead>
-                <tr class="border-b border-rule-strong">
-                  <th scope="col" class="field-label py-2 pr-4 font-normal">Dataset</th>
-                  <th scope="col" class="field-label py-2 pr-4 font-normal">Use</th>
-                  <th scope="col" class="field-label py-2 pr-4 font-normal">Task</th>
-                  <th scope="col" class="field-label py-2 font-normal">What the source says</th>
-                </tr>
-              </thead>
-              <tbody>
-                {rows.map(({ rels }) => {
-                  const r = rels[0];
-                  return (
-                    <tr id={relAnchor(r)} class="scroll-mt-6 border-b border-rule align-top target:bg-eosin-soft/40 has-[:target]:bg-eosin-soft/40" data-use={r.use}>
-                      <th scope="row" class="py-3 pr-4 font-normal">
-                        {rels.map((x, i) => (
-                          <span id={i > 0 ? relAnchor(x) : undefined} class="block scroll-mt-6">
-                            <a href={url.dataset(x.dataset)} class="font-serif text-lg">{catalog.title(x.dataset)}</a>
-                          </span>
-                        ))}
-                      </th>
-                      <td class="py-3 pr-4"><RelationBadge kind={r.use} /></td>
-                      <td class="py-3 pr-4">{r.task ? <a href={url.task(r.task)}>{catalog.title(r.task)}</a> : <span class="not-verified">Not stated</span>}</td>
-                      <td class="py-3">
-                        {r.note ?? <span class="not-verified">No note</span>}
-                        {evidenceOf(r.evidence) && (
-                          <span class="mt-1 block text-xs text-ink-3">
-                            Evidence: <a href={`#src-${r.evidence}`}>{evidenceOf(r.evidence)!.title}</a>
-                          </span>
-                        )}
-                      </td>
+          groups.map(({ use, rows }) => (
+            <div class="mt-6">
+              <h3 class="flex items-center gap-2 text-lg">
+                <RelationBadge kind={use} size="md" />
+                <span class="text-sm text-ink-3">{rows.reduce((n, g) => n + g.rels.length, 0)}</span>
+              </h3>
+              <div class="mt-2 overflow-x-auto">
+                <table class="w-full min-w-[34rem] border-collapse text-left text-sm">
+                  <caption class="sr-only">{RELATION_KIND[use].short} relations of {d.title}</caption>
+                  <thead>
+                    <tr class="border-b border-rule-strong">
+                      <th scope="col" class="field-label w-[28%] py-2 pr-4 font-normal">Dataset</th>
+                      <th scope="col" class="field-label w-[22%] py-2 pr-4 font-normal">Task</th>
+                      <th scope="col" class="field-label py-2 font-normal">What the source says</th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                  </thead>
+                  <tbody>
+                    {rows.map(({ rels }) => {
+                      const r = rels[0];
+                      const { lead, rest } = splitLead(r.note ?? '');
+                      const ev = evidenceOf(r.evidence);
+                      return (
+                        <tr id={relAnchor(r)} class="scroll-mt-6 border-b border-rule align-top target:bg-eosin-soft/40 has-[:target]:bg-eosin-soft/40" data-use={r.use}>
+                          <th scope="row" class="py-2.5 pr-4 font-normal">
+                            {rels.map((x, i) => (
+                              <span id={i > 0 ? relAnchor(x) : undefined} class="block scroll-mt-6">
+                                <a href={url.dataset(x.dataset)} class="font-serif text-base">{catalog.title(x.dataset)}</a>
+                              </span>
+                            ))}
+                          </th>
+                          <td class="py-2.5 pr-4">{r.task ? <a href={url.task(r.task)}>{catalog.title(r.task)}</a> : <span class="not-verified">Not stated</span>}</td>
+                          <td class="py-2.5">
+                            {r.note ? (
+                              rest ? (
+                                <details class="group">
+                                  <summary class="cursor-pointer list-none">
+                                    {lead} <span class="whitespace-nowrap text-xs text-hema group-open:hidden">More</span>
+                                  </summary>
+                                  <p class="mt-1">{rest}</p>
+                                </details>
+                              ) : lead
+                            ) : <span class="not-verified">No note</span>}
+                            {ev && (
+                              <span class="mt-1 block text-xs text-ink-3">
+                                Evidence: <a href={`#src-${r.evidence}`} title={ev.title}>{shortCite(ev.title)}</a>
+                              </span>
+                            )}
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ))
         ) : (
           <p class="mt-4 text-ink-2">No relation to a catalogued dataset is recorded for this method.</p>
         )
