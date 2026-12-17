@@ -3,11 +3,11 @@
 Status: **inventory and rollout log, not primary verification.** This document began as a bounded
 2026-11-20 candidate scan (`main` at `e8c816c`, 30 deduplicated candidates) and tracks subsequent
 content batches at the bottom. Entries marked **published** below now live as `review_status: verified`
-files under `src/content/` (currently **7 organs, 11 diseases, 18 tasks, 28 datasets and 22 methods**);
+files under `src/content/` (currently **7 organs, 11 diseases, 18 tasks, 28 datasets and 23 methods**);
 unverified rows remain discovery notes only.
 
 - Initial snapshot date: 2026-11-20 (`main` at `e8c816c`, 30 deduplicated candidates)
-- Latest audit update: 2026-12-17 (7 organs · 11 diseases · 18 tasks · 28 datasets · 22 methods public)
+- Latest audit update: 2026-12-17 (7 organs · 11 diseases · 18 tasks · 28 datasets · 23 methods public)
 
 ## How to read this file
 
@@ -32,7 +32,7 @@ Discovery-source codes:
 ## 1. Baseline coverage at initial scan (`main` at `e8c816c`, 2026-11-20)
 
 Historical snapshot before batches #3–#15 (see the dated batch sections below for the 7 organs,
-28 datasets and 22 methods now published). Public entries are `review_status: verified`; pending
+28 datasets and 23 methods now published). Public entries are `review_status: verified`; pending
 entries stay in the repository and are filtered out of every page.
 
 | Organ | Disease | Task (scope) | Datasets | Methods with recorded relations |
