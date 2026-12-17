@@ -29,10 +29,12 @@ weights:
   url: https://huggingface.co/MahmoodLab/threads
   license: CC-BY-NC-ND 4.0
   conditions: >-
-    Request access on Hugging Face and agree to the terms of use; each user registers individually and
-    may not redistribute the model. Non-commercial academic use only; commercial entities must contact
-    the authors. THREADS reads CONCH v1.5 patch features, which are gated separately.
-  source: threads-repo
+    Request access on Hugging Face and agree to the terms of use; the account's primary email must
+    match an institutional address (@gmail, @hotmail and @qq domains are denied), each user registers
+    individually, and redistribution is not allowed. Non-commercial academic use only; commercial use
+    or monetisation of THREADS or derivatives trained on its outputs requires prior approval. THREADS
+    reads CONCH v1.5 patch features, which are gated separately.
+  source: threads-model-card
 datasets:
   - dataset: bracs
     use: evaluation
@@ -108,23 +110,23 @@ datasets:
       External test for the TCGA-GBMLGG-trained IDH probe: AUC 0.961 (0.947-0.975) (Extended Data Table 39; main text).
 limitations:
   - value: Weights are gated and licensed for non-commercial academic use only (CC-BY-NC-ND 4.0), and the slide encoder depends on CONCH v1.5 features, which are gated separately.
-    source: threads-repo
+    source: threads-model-card
   - value: Evaluated only on slide- and patient-level tasks; it reports no results on the patch-level datasets catalogued here (NCT-CRC-HE-100K, CRC-VAL-HE-7K, MHIST, SICAPv2) or on CAMELYON16 / 17.
     source: threads-preprint
   - value: Pretraining includes TCGA and GTEx slides, so downstream evaluations on those cohorts can overlap with pretraining data.
     source: threads-preprint
 review_status: verified
-last_verified: 2026-11-24
+last_verified: 2026-12-17
 reviewer_notes: >-
   related-to conch (THREADS uses CONCH v1.5 patch features; CONCH v1.5 is not catalogued as its own
   entry). Slide encoder details from Online Methods: gated-attention ABMIL with several heads, 768-dim
   CONCH v1.5 features projected to 1024 dims, about 11.3M parameters for the two-head model. RNA is
   encoded with a fine-tuned scGPT and DNA with an MLP on a multi-hot vector. Paper evaluations run
   through Patho-Bench. Not tagged representation-learning because training is supervised by
-  molecular profiles, not self-supervised on images alone. 2026-12-16: the journal version (Nature
-  Cancer, published 2026-11-20) and the weights (Hugging Face, gated) were found; venue, code and
-  weights now cite them. Dataset relations and their table locations still cite arXiv v1 and have
-  not been rechecked against the journal version; do that before switching primary_paper.
+  molecular profiles, not self-supervised on images alone. 2026-12-17: the journal version (Nature
+  Cancer, published 2026-11-20), inference repository and gated Hugging Face weights were verified;
+  venue, code and weights now cite them. Dataset relations and their table locations still cite arXiv
+  v1 and have not been rechecked against the journal version; do that before switching primary_paper.
 sources:
   - key: threads-preprint
     title: "Vaidya A., Zhang A., Jaume G. et al. Molecular-driven Foundation Model for Oncologic Pathology (arXiv 2501.16652 v1)"
@@ -151,3 +153,9 @@ sources:
     kind: repository
     accessed: 2026-12-16
     note: Release note dated 2026-11-24 links the journal paper and the Hugging Face weights; licence and terms of use section.
+  - key: threads-model-card
+    title: MahmoodLab/threads model card (Hugging Face)
+    url: https://huggingface.co/MahmoodLab/threads
+    kind: model-card
+    accessed: 2026-12-17
+    note: Gating terms (institutional primary email, individual registration, derivative restrictions) and CC-BY-NC-ND 4.0 metadata read via the Hugging Face Hub API.
