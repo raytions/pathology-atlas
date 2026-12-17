@@ -8,8 +8,10 @@ import { fileURLToPath } from 'node:url';
 
 const dist = join(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const page = (p: string) => readFileSync(join(dist, p, 'index.html'), 'utf8');
-// Links may carry a base path (e.g. /pathology-atlas) on GitHub Pages builds.
-const linksTo = (html: string, path: string) => new RegExp(`href="(?:/[^"/]+)?${path.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(html);
+// Match the exact configured base path (e.g. /pathology-atlas on GitHub Pages, empty locally).
+const base = (process.env.BASE_PATH ?? '').replace(/\/$/, '');
+const linksTo = (html: string, path: string) =>
+  new RegExp(`href="${`${base}${path}`.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}"`).test(html);
 
 const anchor = 'rel-sicapv2-evaluation-gleason-pattern-classification';
 

@@ -108,6 +108,15 @@ test('evaluation relations without a task never match a task', () => {
   assert.equal(relMatchesTask({ dataset: 'ds-a', use: 'evaluation', evidence: 'p' }, 'grading', lookup), false);
 });
 
+test('general task family aggregates evaluations from its narrower clinical tasks', () => {
+  const unrecorded: MethodLike = { id: 'abmil-like', data: { tasks: ['slide-cls'], datasets: [] } };
+  const g = groupMethods([evaluatedOnBOnly, unrecorded], { taskId: 'slide-cls' }, lookup);
+  assert.deepEqual(g.direct.map((x) => x.method.id), ['evaluated-on-b']);
+  assert.deepEqual(g.direct[0].link.uses, ['evaluation']);
+  assert.equal(g.direct[0].link.sameTaskFamily, false);
+  assert.deepEqual(g.familyOnly.map((x) => x.method.id), ['abmil-like']);
+});
+
 test('featured path must be published and linked', () => {
   const pub = { organs: ['organ-x'], task: lookup.task, dataset: lookup.dataset };
   assert.deepEqual(featuredPathProblems(pathA, pub), []);

@@ -23,7 +23,7 @@ sources:
     accessed: 2026-11-20
 ---
 
-Two very different problems share this page. **Sentinel lymph node assessment** asks whether a
+Four distinct problems share this page. **Sentinel lymph node assessment** asks whether a
 breast cancer has spread to the node, and how large the largest metastasis is. It is a search
 problem: small tumour deposits hidden in a gigapixel slide. The CAMELYON challenges turned it into
 the field's first widely used WSI benchmark.

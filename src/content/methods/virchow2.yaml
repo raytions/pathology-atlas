@@ -20,7 +20,7 @@ weights:
   availability: gated
   url: https://huggingface.co/paige-ai/Virchow2
   license: CC-BY-NC-ND 4.0
-  conditions: Request access on Hugging Face and accept the terms, which forbid clinical, diagnostic, RUO / IUO and commercial use.
+  conditions: Request access on Hugging Face and accept the terms; the account's primary email must match an institutional email, each user registers individually, redistribution is forbidden, and clinical, diagnostic, RUO / IUO and commercial uses are excluded.
   source: virchow2-model-card
 datasets:
   - dataset: camelyon17

@@ -28,13 +28,14 @@ import {
   TASK_SCOPE,
   WEIGHTS_AVAILABILITY,
 } from './vocab.ts';
-import { featuredPathProblems } from './relations.ts';
+import { featuredPathProblems, relAnchor } from './relations.ts';
 import { FEATURED_PATH } from '../data/featured.ts';
 
 type Entry = {
   collection: string;
   file: string;
   data: Record<string, any>;
+  body?: string;
 };
 
 export type ValidationResult = {
@@ -45,6 +46,13 @@ export type ValidationResult = {
 
 const COLLECTIONS = ['organs', 'diseases', 'tasks', 'datasets', 'methods'] as const;
 const ID_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+const ISO_DATE_RE = /^\d{4}-\d{2}-\d{2}$/;
+
+function toIsoDateString(v: unknown): string | null {
+  if (v instanceof Date && !Number.isNaN(v.getTime())) return v.toISOString().slice(0, 10);
+  if (typeof v === 'string' && ISO_DATE_RE.test(v)) return v;
+  return null;
+}
 
 function walk(dir: string): string[] {
   let out: string[] = [];
@@ -62,14 +70,30 @@ function walk(dir: string): string[] {
   return out;
 }
 
-function parseFile(path: string): Record<string, any> {
+function parseFile(path: string): { data: Record<string, any>; body?: string } {
   const raw = readFileSync(path, 'utf8');
   if (extname(path) === '.md') {
-    const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---/);
+    const m = raw.match(/^---\r?\n([\s\S]*?)\r?\n---(?:\r?\n([\s\S]*))?$/);
     if (!m) throw new Error('missing frontmatter');
-    return parseYaml(m[1]) ?? {};
+    return { data: parseYaml(m[1]) ?? {}, body: m[2] ?? '' };
   }
-  return parseYaml(raw) ?? {};
+  return { data: parseYaml(raw) ?? {} };
+}
+
+/** Check public-facing string fields (everything except reviewer_notes) for internal-note leaks. */
+function checkPublicStrings(node: unknown, path: string, tag: string, errors: string[]) {
+  if (typeof node === 'string') {
+    if (/\breviewer[_ ]notes\b/i.test(node)) {
+      errors.push(`${tag}: ${path || 'body'} references internal reviewer_notes in public text`);
+    }
+  } else if (Array.isArray(node)) {
+    node.forEach((v, i) => checkPublicStrings(v, `${path}[${i}]`, tag, errors));
+  } else if (node && typeof node === 'object') {
+    for (const [k, v] of Object.entries(node)) {
+      if (path === '' && k === 'reviewer_notes') continue;
+      checkPublicStrings(v, path ? `${path}.${k}` : k, tag, errors);
+    }
+  }
 }
 
 /** Collect every value stored under a `source` / `evidence` / `primary_paper` key. */
@@ -98,7 +122,8 @@ export function validateContent(root: string, today = new Date()): ValidationRes
     for (const file of walk(join(contentDir, collection))) {
       const rel = relative(root, file);
       try {
-        entries.push({ collection, file: rel, data: parseFile(file) });
+        const parsed = parseFile(file);
+        entries.push({ collection, file: rel, data: parsed.data, body: parsed.body });
       } catch (e) {
         errors.push(`${rel}: cannot parse (${(e as Error).message})`);
       }
@@ -166,6 +191,10 @@ export function validateContent(root: string, today = new Date()): ValidationRes
       checkEnum(e, `sources.${s?.key}.kind`, s?.kind, SOURCE_KIND);
       if (d.review_status === 'verified' && !s?.accessed) {
         errors.push(`${tag}: verified entry cites "${s?.key}" without an accessed date`);
+      } else if (s?.accessed !== undefined) {
+        const acc = toIsoDateString(s.accessed);
+        if (!acc) errors.push(`${tag}: sources.${s?.key}.accessed must be YYYY-MM-DD`);
+        else if (acc > todayIso) errors.push(`${tag}: sources.${s?.key}.accessed ${acc} is in the future`);
       }
     }
     const refs: { path: string; key: string }[] = [];
@@ -176,10 +205,17 @@ export function validateContent(root: string, today = new Date()): ValidationRes
 
     if (d.review_status === 'verified') {
       if (!d.last_verified) errors.push(`${tag}: verified entry needs last_verified`);
-      else if (String(d.last_verified) > todayIso) errors.push(`${tag}: last_verified ${d.last_verified} is in the future`);
+      else {
+        const lv = toIsoDateString(d.last_verified);
+        if (!lv) errors.push(`${tag}: last_verified must be YYYY-MM-DD`);
+        else if (lv > todayIso) errors.push(`${tag}: last_verified ${lv} is in the future`);
+      }
     } else if (d.last_verified) {
       errors.push(`${tag}: last_verified is only allowed on verified entries (status: ${d.review_status})`);
     }
+
+    checkPublicStrings(d, '', tag, errors);
+    if (e.body) checkPublicStrings(e.body, 'body', tag, errors);
 
     // ---- per collection ---------------------------------------------------
     if (e.collection === 'diseases') checkRef(e, 'organs', d.organs, 'organs');
@@ -192,6 +228,15 @@ export function validateContent(root: string, today = new Date()): ValidationRes
       for (const b of d.broader ?? []) {
         if (byId.get(b)?.data.scope !== 'general') errors.push(`${tag}: broader -> "${b}" must be a general task family`);
       }
+      if (d.scope === 'specific') {
+        const taskOrgans = new Set<string>(d.organs ?? []);
+        for (const disId of d.diseases ?? []) {
+          const disOrgans: string[] = byId.get(disId)?.data.organs ?? [];
+          if (disOrgans.length && !disOrgans.some((o) => taskOrgans.has(o))) {
+            errors.push(`${tag}: disease "${disId}" does not belong to any organ listed in task.organs`);
+          }
+        }
+      }
     }
 
     if (e.collection === 'datasets') {
@@ -203,6 +248,13 @@ export function validateContent(root: string, today = new Date()): ValidationRes
       checkEnum(e, 'annotation_granularity', d.annotation_granularity, ANNOTATION_GRANULARITY);
       if (d.access) checkEnum(e, 'access.method', d.access.method, ACCESS_METHOD);
       if (d.size !== undefined) errors.push(`${tag}: use unit-specific scale fields (patients, slides, ...) instead of "size"`);
+      const dsOrgans = new Set<string>(d.organs ?? []);
+      for (const disId of d.diseases ?? []) {
+        const disOrgans: string[] = byId.get(disId)?.data.organs ?? [];
+        if (disOrgans.length && !disOrgans.some((o) => dsOrgans.has(o))) {
+          errors.push(`${tag}: disease "${disId}" does not belong to any organ listed in dataset.organs`);
+        }
+      }
     }
 
     if (e.collection === 'methods') {
@@ -212,21 +264,33 @@ export function validateContent(root: string, today = new Date()): ValidationRes
       checkEnum(e, 'input_granularity', d.input_granularity, INPUT_GRANULARITY);
       checkEnum(e, 'output_granularity', d.output_granularity, OUTPUT_GRANULARITY);
       if (d.weights) checkEnum(e, 'weights.availability', d.weights.availability, WEIGHTS_AVAILABILITY);
+      const seenAnchors = new Set<string>();
       for (const [i, rel] of (d.datasets ?? []).entries()) {
         const f = `datasets[${i}]`;
         checkEnum(e, `${f}.use`, rel.use, DATASET_USE);
         checkRef(e, `${f}.dataset`, rel.dataset, 'datasets');
         if (!rel.evidence) errors.push(`${tag}: ${f} needs an evidence source`);
+        if (rel.task !== undefined) checkRef(e, `${f}.task`, rel.task, 'tasks');
         if (rel.use === 'evaluation' || rel.use === 'fine-tuning') {
           if (!rel.task) {
             errors.push(`${tag}: ${f} (${rel.use}) must name the task the result was reported for`);
           } else {
-            checkRef(e, `${f}.task`, rel.task, 'tasks');
             const ds = byId.get(rel.dataset);
             if (ds && !(ds.data.tasks ?? []).includes(rel.task)) {
               errors.push(`${tag}: ${f}.task "${rel.task}" is not one of ${rel.dataset}'s tasks`);
             }
           }
+        }
+        if (typeof rel.dataset === 'string' && typeof rel.use === 'string') {
+          const anchor = relAnchor({ dataset: rel.dataset, use: rel.use as any, task: rel.task });
+          if (seenAnchors.has(anchor)) {
+            errors.push(`${tag}: duplicate dataset relation anchor "${anchor}" at ${f}`);
+          } else {
+            seenAnchors.add(anchor);
+          }
+        }
+        if (typeof rel.note === 'string' && /\breported by\b[\s\S]*\bnot by\b/i.test(rel.note) && !/^Third-party result\b/.test(rel.note)) {
+          errors.push(`${tag}: ${f}.note describes a third-party result but must start with "Third-party result"`);
         }
       }
     }

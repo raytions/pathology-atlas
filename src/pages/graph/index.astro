@@ -135,11 +135,33 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
   // Strongest recorded use decides the line style.
   const topUse = (e: GraphEdge) => USE_ORDER.find((u) => e.uses?.includes(u));
 
+  // Fallback task -> organ edges, shown only when Disease nodes are hidden so clinical tasks stay linked to their organs.
+  const diseaseOrgans = new Map<string, string[]>();
+  for (const e of edges) {
+    if (e.kind === 'part-of' && nodes.find((n) => n.id === e.source)?.kind === 'disease') {
+      diseaseOrgans.set(e.source, [...(diseaseOrgans.get(e.source) ?? []), e.target]);
+    }
+  }
+  const directTaskOrgan = new Set(edges.filter((e) => e.kind === 'part-of').map((e) => `${e.source}:${e.target}`));
+  const fallbackEdges: (GraphEdge & { fallbackOrgan: boolean })[] = [];
+  for (const e of edges) {
+    if (e.kind === 'part-of' && nodes.find((n) => n.id === e.source)?.kind === 'task') {
+      for (const orgId of diseaseOrgans.get(e.target) ?? []) {
+        const pair = `${e.source}:${orgId}`;
+        if (!directTaskOrgan.has(pair)) {
+          directTaskOrgan.add(pair);
+          fallbackEdges.push({ id: `part-of-fallback:${pair}`, source: e.source, target: orgId, kind: 'part-of', fallbackOrgan: true });
+        }
+      }
+    }
+  }
+
   const cy = cytoscape({
     container: el,
     elements: [
       ...nodes.map((n) => ({ group: 'nodes' as const, data: { ...n } })),
       ...edges.map((e) => ({ group: 'edges' as const, data: { ...e, top: topUse(e) ?? '' } })),
+      ...fallbackEdges.map((e) => ({ group: 'edges' as const, data: { ...e, top: '' }, classes: 'hidden' })),
     ],
     minZoom: 0.3,
     maxZoom: 3,
@@ -221,7 +243,13 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     const height = rows * ROW_GAP;
     for (const i of [0, 1, 2, 3, 4]) {
       const key = (n: NodeSingular) => {
-        const ys = n.neighborhood('node').toArray().filter((m) => pos.has(m.id())).map((m) => pos.get(m.id())!);
+        const ys = n
+          .connectedEdges()
+          .filter((e) => !e.hasClass('hidden'))
+          .connectedNodes()
+          .toArray()
+          .filter((m) => m.id() !== n.id() && pos.has(m.id()))
+          .map((m) => pos.get(m.id())!);
         return {
           family: n.data('kind') === 'family' ? 1 : 0, // families after clinical tasks
           y: ys.length ? ys.reduce((a, b) => a + b, 0) / ys.length : 1e9,
@@ -265,8 +293,11 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
 
   function select(id: string) {
     const n = cy.getElementById(id);
-    if (n.empty()) return clear();
-    const hood = n.closedNeighborhood();
+    if (n.empty() || n.hasClass('hidden')) return clear();
+    const visibleEdges = n
+      .connectedEdges()
+      .filter((e) => !e.hasClass('hidden') && !e.source().hasClass('hidden') && !e.target().hasClass('hidden'));
+    const hood = n.union(visibleEdges).union(visibleEdges.connectedNodes());
     cy.elements().addClass('faded').unselect();
     hood.removeClass('faded');
     n.select();
@@ -281,7 +312,7 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     detail.querySelector<HTMLAnchorElement>('[data-href]')!.href = d.href;
     const list = detail.querySelector('[data-links]')!;
     list.replaceChildren(
-      ...n.connectedEdges().map((e) => {
+      ...visibleEdges.toArray().map((e) => {
         const ed = e.data() as GraphEdge;
         const otherIsTarget = ed.source === id;
         const other = cy.getElementById(otherIsTarget ? ed.target : ed.source).data() as GraphNode;
@@ -322,6 +353,22 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     return organ.union(diseases).union(tasks).union(families).union(datasets).union(methods);
   }
 
+  function syncFocusOptions() {
+    for (const group of focusSelect.querySelectorAll('optgroup')) {
+      let anyVisible = false;
+      for (const opt of group.querySelectorAll('option')) {
+        const hidden = cy.getElementById(opt.value).hasClass('hidden');
+        opt.hidden = hidden;
+        opt.disabled = hidden;
+        if (!hidden) anyVisible = true;
+      }
+      group.hidden = !anyVisible;
+    }
+    if (focusSelect.value && cy.getElementById(focusSelect.value).hasClass('hidden')) {
+      focusSelect.value = '';
+    }
+  }
+
   function applyFilters() {
     const fd = new FormData(form);
     const kinds = new Set(fd.getAll('kind'));
@@ -329,9 +376,13 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     const third = fd.has('third');
     const organ = String(fd.get('organ') ?? '');
     const scope = organ ? organScope(organ) : cy.nodes();
+    const showFallback = !kinds.has('disease') && kinds.has('organ') && kinds.has('task');
     cy.batch(() => {
       cy.nodes().forEach((n) => {
         n.toggleClass('hidden', !kinds.has(n.data('kind')) || !scope.has(n));
+      });
+      cy.edges('[?fallbackOrgan]').forEach((e) => {
+        e.toggleClass('hidden', !showFallback || e.source().hasClass('hidden') || e.target().hasClass('hidden'));
       });
       cy.edges('[kind="relation"]').forEach((e) => {
         e.toggleClass('hidden', !(e.data('uses') as string[]).some((u) => uses.has(u)) || (!third && e.data('thirdParty')));
@@ -341,6 +392,7 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
         if (organ && m.connectedEdges('[kind="relation"]').filter((e) => !e.hasClass('hidden') && !e.source().hasClass('hidden') && !e.target().hasClass('hidden')).empty()) m.addClass('hidden');
       });
     });
+    syncFocusOptions();
     layout();
   }
 
@@ -353,9 +405,17 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     clear();
     applyFilters();
   });
+  const start = new URLSearchParams(location.search).get('node');
+  if (start) {
+    const startNode = cy.getElementById(start);
+    if (!startNode.empty()) {
+      const kindInput = form.querySelector<HTMLInputElement>(`input[name="kind"][value="${startNode.data('kind')}"]`);
+      if (kindInput && !kindInput.checked) kindInput.checked = true;
+    }
+  }
   // Phones start with one organ: the full graph has more nodes per row than a phone can show.
   const organSelect = form.elements.namedItem('organ') as HTMLSelectElement;
-  if (window.innerWidth < VERTICAL_BELOW && !organSelect.value && !new URLSearchParams(location.search).get('node')) {
+  if (window.innerWidth < VERTICAL_BELOW && !organSelect.value && !start) {
     organSelect.selectedIndex = 1;
   }
   applyFilters();
@@ -370,6 +430,5 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
   });
   form.addEventListener('submit', (ev) => ev.preventDefault());
 
-  const start = new URLSearchParams(location.search).get('node');
   if (start) select(start);
 </script>

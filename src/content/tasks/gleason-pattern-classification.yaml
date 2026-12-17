@@ -17,7 +17,7 @@ reviewer_notes: >-
 sources:
   - key: sicap-preprint
     title: "Silva-Rodríguez J. et al. Going Deeper through the Gleason Scoring Scale (arXiv 2105.10490 v1)"
-    url: https://arxiv.org/abs/2105.10490
+    url: https://arxiv.org/abs/2105.10490v1
     kind: preprint
     accessed: 2026-11-20
     note: Defines patch-level Gleason grading with labels NC, GG3, GG4 and GG5.

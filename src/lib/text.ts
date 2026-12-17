@@ -32,14 +32,21 @@ export function splitLead(note: string, minRest = 40): { lead: string; rest: str
 }
 
 /**
- * A short label for a citation title: "Chen et al. Towards ... Nat Med (2024)" -> "Chen et al. 2024".
- * Titles without "et al." are returned as they are.
+ * A short label for a citation title: "Chen et al. Towards ... Nat Med (2024)" -> "Chen et al. 2024",
+ * "Ilse, Tomczak & Welling. Attention-based ... (ICML 2018)" -> "Ilse, Tomczak & Welling 2018".
+ * Non-citation titles (repositories, model cards, documentation pages) are returned as they are.
  */
 export function shortCite(title: string): string {
-  const who = /^(.+? et al\.)/.exec(title)?.[1];
+  const etAl = /^(.+? et al\.)/.exec(title);
+  const multi = !etAl ? /^([A-Z][\w'-]+(?:\s+[A-Z]\.)*(?:,\s*[A-Z][\w'-]+(?:\s+[A-Z]\.)*)*\s*&\s*[A-Z][\w'-]+(?:\s+[A-Z]\.)*)\.\s+/.exec(title) : null;
+  const single = !etAl && !multi ? /^([A-Z][\w'-]+\s+(?:[A-Z]\.\s*)+)/.exec(title) : null;
+  const who = (etAl?.[1] ?? multi?.[1] ?? single?.[1])?.trim();
   if (!who) return title;
-  const tail = title.slice(who.length);
-  // arXiv ids start with YYMM, so "arXiv 2409.09173" dates the preprint to 2024.
-  const year = /\b(?:19|20)\d{2}\b/.exec(tail)?.[0] ?? /arXiv:? ?(\d{2})\d{2}\.\d{4,5}/.exec(tail)?.[1]?.replace(/^/, '20');
+  const cut = (etAl?.[0] ?? multi?.[0] ?? single?.[0])!.length;
+  const tail = title.slice(cut);
+  // arXiv ids start with YYMM, so "arXiv 2409.09173" or "arXiv 1802.04712" dates the preprint.
+  const year =
+    /\b(?:19|20)\d{2}\b/.exec(tail)?.[0] ??
+    /arXiv:? ?(\d{2})\d{2}\.\d{4,5}/.exec(tail)?.[1]?.replace(/^/, '20');
   return year ? `${who} ${year}` : who;
 }

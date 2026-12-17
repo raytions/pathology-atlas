@@ -31,7 +31,10 @@ export interface CatalogueEntry {
   id: string;
   title: string;
   shortName?: string;
+  /** Model-identifying URLs (weights, model card, own primary paper / preprint). */
   urls: string[];
+  /** Code repository URLs (may be shared across versions or cited as a toolkit by unrelated papers). */
+  codeUrls?: string[];
   status: string;
 }
 
@@ -88,13 +91,26 @@ export function scopeOf(text: string): string {
   return parts.join(' / ');
 }
 
+/** Decode XML character entities from Atom / RSS fields (e.g. "H&amp;E" -> "H&E"). */
+export function decodeXml(text: string): string {
+  return text
+    .replace(/&#(\d+);/g, (_, d) => String.fromCodePoint(Number(d)))
+    .replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)))
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'")
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&amp;/g, '&');
+}
+
 /** Normalise a model name for duplicate / family detection: "UNI2-h" -> "uni", "Virchow2" -> "virchow". */
 export function familyKey(name: string): string {
   const base = name
     .toLowerCase()
     .replace(/^.*\//, '') // drop HF org prefix
-    .replace(/[-_ ]?(v\d+(\.\d+)?|\d+(\.\d+)?)([-_ ]?[a-z]{1,2})?$/i, '') // trailing version / size tag
-    .replace(/[-_ ]?(base|large|huge|giant|small|tiny|preview|h|g|l|b)$/i, '')
+    .replace(/\s*\([^)]*\)$/, '') // drop trailing parenthetical alias
+    .replace(/[-_ ]?(v\d+(\.\d+)?|\d+(\.\d+)?)([-_ ][a-z]{1,2})?$/i, '') // trailing version + separated size tag
+    .replace(/[-_ ](base|large|huge|giant|small|tiny|preview|h|g|l|b)$/i, '') // separated size / stage word
     .replace(/[^a-z0-9]+/g, '');
   return base || name.toLowerCase();
 }
@@ -109,10 +125,27 @@ export function sameUrl(a: string, b: string): boolean {
 /** How a hit relates to the existing catalogue. */
 export function relationToCatalogue(hit: RawHit, catalogue: CatalogueEntry[]): { relation: string; match?: CatalogueEntry; kind: 'same' | 'family' | 'none' } {
   const urls = [hit.url, ...(hit.links ?? [])];
+  // Pass 1: model-specific identity URLs (weights, model card, own primary paper / preprint).
   for (const e of catalogue) {
     if (e.urls.some((u) => urls.some((h) => sameUrl(u, h)))) {
       return { relation: `Same resource as catalogued \`${e.id}\` (${e.status}); a source URL matches.`, match: e, kind: 'same' };
     }
+  }
+  // Pass 2: code repository URLs. A direct repo hit on a unique repo is the same entry; an indirect
+  // link from another paper / model card (or a shared multi-model repo) needs review instead of silent exclusion.
+  const codeMatches = catalogue.filter((e) => (e.codeUrls ?? []).some((u) => urls.some((h) => sameUrl(u, h))));
+  if (codeMatches.length > 0) {
+    const directMatches = catalogue.filter((e) => (e.codeUrls ?? []).some((u) => sameUrl(u, hit.url)));
+    if (directMatches.length === 1) {
+      const e = directMatches[0];
+      return { relation: `Same resource as catalogued \`${e.id}\` (${e.status}); repository URL matches.`, match: e, kind: 'same' };
+    }
+    const e = directMatches[0] ?? codeMatches[0];
+    return {
+      relation: `Shares or links code repository of catalogued \`${e.id}\` (${e.status}); check whether it is a separate model or version.`,
+      match: e,
+      kind: 'family',
+    };
   }
   const key = familyKey(hit.name);
   for (const e of catalogue) {
@@ -219,12 +252,38 @@ export function renderCandidates(cands: Candidate[]): string {
 export const START = '<!-- discover:start -->';
 export const END = '<!-- discover:end -->';
 
-/** Replace only the generated block; keep any reviewer text outside the markers. */
-export function mergeInbox(existing: string | null, generated: string, header: string): string {
-  const block = `${START}\n${generated.trimEnd()}\n${END}`;
-  if (!existing) return `${header.trimEnd()}\n\n${block}\n`;
-  if (existing.includes(START) && existing.includes(END)) {
-    return existing.slice(0, existing.indexOf(START)) + block + existing.slice(existing.indexOf(END) + END.length);
+function extractCandidateStatuses(blockText: string): Map<string, string> {
+  const statuses = new Map<string, string>();
+  const parts = blockText.split(/^### \d+\.\s+/m).slice(1);
+  for (const part of parts) {
+    const nl = part.indexOf('\n');
+    if (nl < 0) continue;
+    const name = part.slice(0, nl).trim().toLowerCase();
+    const statusLines = [...part.matchAll(/^Status:\s+.+$/gm)].map((m) => m[0].trim());
+    if (name && statusLines.length) statuses.set(name, statusLines.join('\n'));
   }
-  return `${existing.trimEnd()}\n\n${block}\n`;
+  return statuses;
+}
+
+function reapplyCandidateStatuses(generated: string, statuses: Map<string, string>): string {
+  if (!statuses.size) return generated;
+  return generated.replace(/(^### \d+\.\s+([^\n]+)\n[\s\S]*?)(?=\n### \d+\.\s+|\n#### |\s*$)/gm, (section, body: string, rawName: string) => {
+    if (/^Status:\s+/m.test(body)) return section;
+    const saved = statuses.get(rawName.trim().toLowerCase());
+    return saved ? `${body.trimEnd()}\n\n${saved}\n` : section;
+  });
+}
+
+/** Replace only the generated block; keep reviewer text outside the markers and per-candidate Status lines inside. */
+export function mergeInbox(existing: string | null, generated: string, header: string): string {
+  if (!existing) return `${header.trimEnd()}\n\n${START}\n${generated.trimEnd()}\n${END}\n`;
+  if (existing.includes(START) && existing.includes(END)) {
+    const startIdx = existing.indexOf(START);
+    const endIdx = existing.indexOf(END);
+    const oldInner = existing.slice(startIdx + START.length, endIdx);
+    const mergedGenerated = reapplyCandidateStatuses(generated, extractCandidateStatuses(oldInner));
+    const block = `${START}\n${mergedGenerated.trimEnd()}\n${END}`;
+    return existing.slice(0, startIdx) + block + existing.slice(endIdx + END.length);
+  }
+  return `${existing.trimEnd()}\n\n${START}\n${generated.trimEnd()}\n${END}\n`;
 }

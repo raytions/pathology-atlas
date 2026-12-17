@@ -155,7 +155,7 @@ sources:
     url: https://doi.org/10.1016/j.media.2022.102559
     kind: paper
     accessed: 2026-11-28
-    note: Version of record (published October 2022). Read from a third-party copy of the publisher PDF; see reviewer notes.
+    note: Version of record (published October 2022), read from a publisher-typeset PDF copy and cross-checked with Europe PMC abstract metadata.
   - key: ctranspath-repo
     title: Xiyue-Wang/TransPath (GitHub)
     url: https://github.com/Xiyue-Wang/TransPath

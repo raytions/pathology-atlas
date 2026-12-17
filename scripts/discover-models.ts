@@ -9,12 +9,14 @@
 //  - Text from external pages is treated as data for heuristics, never as instructions.
 //  - Never writes to src/content/. Output is a candidate pool, not catalogue entries.
 import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
-import { dirname, join } from 'node:path';
+import { dirname, join, resolve, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parse as parseYaml } from 'yaml';
 import {
   classify,
+  decodeXml,
   dedupe,
+  sameUrl,
   sortCandidates,
   mergeInbox,
   relationToCatalogue,
@@ -52,18 +54,19 @@ export async function fromArxiv(query: string, cfg: Config, since: Date): Promis
   const entries = xml.split('<entry>').slice(1);
   const out: RawHit[] = [];
   for (const e of entries) {
-    const pick = (tag: string) => (e.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) ?? [])[1]?.replace(/\s+/g, ' ').trim() ?? '';
+    const pick = (tag: string) => decodeXml((e.match(new RegExp(`<${tag}[^>]*>([\\s\\S]*?)</${tag}>`)) ?? [])[1]?.replace(/\s+/g, ' ').trim() ?? '');
     const id = pick('id').replace(/v\d+$/, '').replace('http://', 'https://');
     const published = pick('published');
     if (published && new Date(published) < since) continue;
+    const title = pick('title');
     const summary = pick('summary');
     const comment = pick('arxiv:comment');
     out.push({
       source: 'arXiv',
       via: query,
-      name: pick('title'),
+      name: title,
       url: id,
-      text: `${pick('title')} ${summary} ${comment}`,
+      text: `${title} ${summary} ${comment}`,
       date: published.slice(0, 10),
       links: findUrls(`${summary} ${comment}`),
     });
@@ -117,14 +120,44 @@ export async function fromHfModel(id: string): Promise<RawHit[]> {
   return [hfHit(data, `model:${id}`)];
 }
 
+/** Validate --out so discovery can never write inside src/ (e.g. src/content) or outside a docs/inbox directory. */
+export function resolveInboxOutDir(outArg: string, repoRoot = root): string {
+  const resolved = resolve(repoRoot, outArg);
+  const srcDir = resolve(repoRoot, 'src');
+  if (resolved === srcDir || resolved.startsWith(srcDir + sep)) {
+    throw new Error(`Refusing to write discovery output inside src/: ${outArg}`);
+  }
+  const normalized = resolved.replace(/\\/g, '/').replace(/\/+$/, '');
+  if (!normalized.endsWith('/docs/inbox')) {
+    throw new Error(`Discovery output directory must be a docs/inbox path, got: ${outArg}`);
+  }
+  return resolved;
+}
+
 /** Current catalogue (any review status) from src/content/methods, for duplicate checks. */
 export function loadCatalogue(dir = join(root, 'src', 'content', 'methods')): CatalogueEntry[] {
   return readdirSync(dir)
     .filter((f) => /\.ya?ml$/.test(f))
     .map((f) => {
       const d = parseYaml(readFileSync(join(dir, f), 'utf8')) ?? {};
-      const urls = [...(d.sources ?? []).map((s: any) => s.url), d.code?.url, d.weights?.url].filter(Boolean);
-      return { id: d.id, title: d.title, shortName: d.short_name, urls, status: d.review_status };
+      const thirdPartyKeys = new Set(
+        (d.datasets ?? [])
+          .filter((r: any) => /^Third-party result\b/i.test(r.note ?? ''))
+          .map((r: any) => r.evidence),
+      );
+      const ownSourceUrls = (d.sources ?? [])
+        .filter(
+          (s: any) =>
+            s?.url &&
+            !thirdPartyKeys.has(s.key) &&
+            (s.key === d.primary_paper || s.kind === 'model-card' || s.kind === 'paper' || s.kind === 'preprint'),
+        )
+        .map((s: any) => s.url);
+      const codeUrls = d.code?.url ? [d.code.url] : [];
+      const urls = [...new Set([d.weights?.url, ...ownSourceUrls].filter(Boolean))].filter(
+        (u) => !codeUrls.some((c) => sameUrl(u, c)),
+      );
+      return { id: d.id, title: d.title, shortName: d.short_name, urls, codeUrls, status: d.review_status };
     });
 }
 
@@ -136,7 +169,7 @@ function arg(name: string, fallback?: string) {
 async function main() {
   const date = arg('date', new Date().toISOString().slice(0, 10))!;
   const cfgPath = arg('config', join(root, 'scripts', 'discover-models.config.json'))!;
-  const outDir = arg('out', join(root, 'docs', 'inbox'))!;
+  const outDir = resolveInboxOutDir(arg('out', join(root, 'docs', 'inbox'))!);
   const dry = process.argv.includes('--dry-run');
   const cfg: Config = JSON.parse(readFileSync(cfgPath, 'utf8'));
   const since = new Date(new Date(`${date}T00:00:00Z`).getTime() - cfg.lookbackDays * 864e5);

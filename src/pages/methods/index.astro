@@ -13,6 +13,9 @@ const { methods, tasks } = catalog;
  * For each method and task: every recorded use, listed separately, plus the
  * inferred "same task family" pointer when nothing evaluates it for that task.
  */
+const hasDatasetForTaskOrFamily = (taskId: string) =>
+  catalog.datasets.some((d) => d.data.tasks.some((dt) => dt === taskId || catalog.task(dt)?.data.broader.includes(taskId)));
+
 const relsFor = (m: (typeof methods)[number]) => {
   const out: Record<string, { kind: string; text: string; rank: number }> = {};
   for (const t of tasks) {
@@ -22,7 +25,15 @@ const relsFor = (m: (typeof methods)[number]) => {
       const ds = [...new Set(link.relations.filter((r) => r.use === u).map((r) => catalog.title(r.dataset)))];
       return `${RELATION_KIND[u].label} ${ds.join(', ')}`;
     });
-    if (link.sameTaskFamily) parts.push(`Same task family; no evaluation on a ${t.data.title} dataset is recorded`);
+    if (link.sameTaskFamily) {
+      if (!hasDatasetForTaskOrFamily(t.id)) {
+        parts.push('Downstream evaluations are recorded under clinical tasks');
+      } else if (t.data.scope === 'general') {
+        parts.push(`Same task family; no evaluation on a catalogued ${t.data.title.toLowerCase()} task is recorded`);
+      } else {
+        parts.push(`Same task family; no evaluation on a ${t.data.title} dataset is recorded`);
+      }
+    }
     const kind = link.uses[0] ?? 'same-task';
     const rank = link.uses.length ? USE_ORDER.indexOf(link.uses[0]) - USE_ORDER.length : 0;
     out[t.id] = { kind, text: `${parts.join('. ')}.`, rank };

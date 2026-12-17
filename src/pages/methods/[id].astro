@@ -83,7 +83,7 @@ const applicable = catalog.tasks.filter(
         <h2 id="access-h" class="text-2xl">Code &amp; weights</h2>
         <p class="mt-1 text-sm text-ink-3">Code and weights often come with different conditions, so they are listed separately.</p>
         <dl class="mt-2 divide-y divide-rule border-y border-rule">
-          <Field label="Code licence" value={d.code ? (d.code.license ?? 'No licence file found') : undefined} source={d.code?.source} />
+          <Field label="Code licence" value={d.code ? (d.code.license ?? 'No licence stated') : undefined} source={d.code?.source} />
           <Field label="Code conditions" value={d.code?.conditions} source={d.code?.conditions ? d.code.source : undefined} />
           <Field label="Weights" value={d.weights ? WEIGHTS_AVAILABILITY[d.weights.availability] : undefined} source={d.weights?.source} />
           <Field label="Weights licence" value={d.weights?.license} source={d.weights?.license ? d.weights.source : undefined} />
@@ -96,7 +96,7 @@ const applicable = catalog.tasks.filter(
       <h2 id="rel-h" class="text-2xl md:text-3xl">Dataset relations</h2>
       <p class="mt-2 max-w-3xl text-sm text-ink-2">
         Each row records how a cited source says the method used a dataset: pretraining, fine-tuning, evaluation or background.
-        Nothing beyond the stated use is implied, and no performance numbers are copied here.
+        Nothing beyond the stated use is implied; reported figures in the notes follow each source's own split and metric, so rows are not directly comparable.
       </p>
       {
         relations.length ? (
@@ -135,8 +135,9 @@ const applicable = catalog.tasks.filter(
                             {r.note ? (
                               rest ? (
                                 <details class="group">
-                                  <summary class="cursor-pointer list-none">
+                                  <summary class="cursor-pointer list-none [&::-webkit-details-marker]:hidden">
                                     {lead} <span class="whitespace-nowrap text-xs text-hema group-open:hidden">More</span>
+                                    <span class="hidden whitespace-nowrap text-xs text-hema group-open:inline">Less</span>
                                   </summary>
                                   <p class="mt-1">{rest}</p>
                                 </details>
