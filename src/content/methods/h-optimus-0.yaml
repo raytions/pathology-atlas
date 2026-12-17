@@ -44,19 +44,19 @@ datasets:
     task: rcc-subtyping
     evidence: phikon2-preprint
     note: >-
-      Reported by the Phikon-v2 authors, not by Bioptimus: ABMIL heads on frozen H-optimus-0 features trained on TCGA-KIRC + KIRP + KICH (949 slides) and tested on the external DHMC cohort, which is not catalogued (Phikon-v2 arXiv v1 Section 3.4; Table 2, DHMC AUC 0.996).
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by Bioptimus: ABMIL heads on frozen H-optimus-0 features trained on TCGA-KIRC + KIRP + KICH (949 slides) and tested on the external DHMC cohort, which is not catalogued (Phikon-v2 arXiv v1 Section 3.4; Table 2, DHMC AUC 0.996).
   - dataset: tcga-kirp
     use: fine-tuning
     task: rcc-subtyping
     evidence: phikon2-preprint
     note: >-
-      Reported by the Phikon-v2 authors, not by Bioptimus: ABMIL heads on frozen H-optimus-0 features trained on TCGA-KIRC + KIRP + KICH (949 slides) and tested on the external DHMC cohort, which is not catalogued (Phikon-v2 arXiv v1 Section 3.4; Table 2, DHMC AUC 0.996).
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by Bioptimus: ABMIL heads on frozen H-optimus-0 features trained on TCGA-KIRC + KIRP + KICH (949 slides) and tested on the external DHMC cohort, which is not catalogued (Phikon-v2 arXiv v1 Section 3.4; Table 2, DHMC AUC 0.996).
   - dataset: tcga-kich
     use: fine-tuning
     task: rcc-subtyping
     evidence: phikon2-preprint
     note: >-
-      Reported by the Phikon-v2 authors, not by Bioptimus: ABMIL heads on frozen H-optimus-0 features trained on TCGA-KIRC + KIRP + KICH (949 slides) and tested on the external DHMC cohort, which is not catalogued (Phikon-v2 arXiv v1 Section 3.4; Table 2, DHMC AUC 0.996).
+      Third-party result, reported by the Phikon-v2 authors (Owkin), not by Bioptimus: ABMIL heads on frozen H-optimus-0 features trained on TCGA-KIRC + KIRP + KICH (949 slides) and tested on the external DHMC cohort, which is not catalogued (Phikon-v2 arXiv v1 Section 3.4; Table 2, DHMC AUC 0.996).
   - dataset: tcga-brca
     use: fine-tuning
     task: breast-receptor-status

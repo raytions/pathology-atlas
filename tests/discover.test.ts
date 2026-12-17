@@ -1,23 +1,22 @@
 // Discovery pipeline helpers: family detection, catalogue matching, inbox merging.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
   classify,
+  decodeXml,
   familyKey,
   mergeInbox,
   relationToCatalogue,
   renderCandidates,
   suggestAction,
   toCandidate,
-  START,
-  END,
   type CatalogueEntry,
   sameUrl,
   type RawHit,
 } from '../scripts/lib/discover-core.ts';
+import { loadCatalogue, resolveInboxOutDir } from '../scripts/discover-models.ts';
 
 const catalogue: CatalogueEntry[] = [
   { id: 'uni', title: 'UNI', shortName: 'UNI', urls: ['https://huggingface.co/MahmoodLab/UNI'], status: 'verified' },
@@ -26,12 +25,18 @@ const catalogue: CatalogueEntry[] = [
 ];
 const hf = (name: string, extra: Partial<RawHit> = {}): RawHit => ({ source: 'Hugging Face', via: 't', name, url: `https://huggingface.co/${name}`, text: name, ...extra });
 
-test('family keys group versions and size variants', () => {
+test('family keys group versions and size variants without truncating plain names', () => {
   assert.equal(familyKey('MahmoodLab/UNI2-h'), 'uni');
+  assert.equal(familyKey('UNI 2 (UNI2-h)'), 'uni');
   assert.equal(familyKey('UNI'), 'uni');
   assert.equal(familyKey('paige-ai/Virchow2'), 'virchow');
   assert.equal(familyKey('owkin/phikon'), familyKey('Phikon-v2'));
   assert.equal(familyKey('bioptimus/H-optimus-1'), familyKey('H-optimus-0'));
+  assert.equal(familyKey('CONCH'), 'conch');
+  assert.equal(familyKey('ABMIL'), 'abmil');
+  assert.equal(familyKey('TransMIL'), 'transmil');
+  assert.equal(familyKey('CTransPath'), 'ctranspath');
+  assert.equal(familyKey('Prov-GigaPath'), 'provgigapath');
   assert.notEqual(familyKey('CONCH'), familyKey('UNI'));
 });
 
@@ -74,20 +79,57 @@ test('vision-language and task-specific classification', () => {
   assert.equal(classify('a viewer application'), 'other');
 });
 
-test('regenerating an inbox keeps reviewer notes outside the generated block', () => {
-  const first = mergeInbox(null, 'auto v1', '# Inbox');
-  const edited = first.replace('# Inbox', '# Inbox\n\nReviewer: picked #2 for the next batch.') + '\n## Triage\nkeep\n';
-  const second = mergeInbox(edited, 'auto v2', '# Inbox');
+test('regenerating an inbox keeps reviewer notes outside and per-candidate Status lines inside', () => {
+  const first = mergeInbox(null, '### 1. ModelA\n\n| Field | Value |\n| --- | --- |\n| Discovered | 2026-12-15 |\n\n### 2. ModelB\n\n| Field | Value |\n| --- | --- |\n| Discovered | 2026-12-15 |', '# Inbox');
+  const edited =
+    first
+      .replace('# Inbox', '# Inbox\n\nReviewer: picked #2 for the next batch.')
+      .replace('### 2. ModelB', 'Status: deferred (paper only)\n\n### 2. ModelB') + '\n## Triage\nkeep\n';
+  const second = mergeInbox(edited, '### 1. ModelB\n\n| Field | Value |\n| --- | --- |\n| Discovered | 2026-12-15 |\n\n### 2. ModelA\n\n| Field | Value |\n| --- | --- |\n| Discovered | 2026-12-15 |', '# Inbox');
   assert.ok(second.includes('Reviewer: picked #2'));
   assert.ok(second.includes('## Triage\nkeep'));
-  assert.ok(second.includes(`${START}\nauto v2\n${END}`));
-  assert.ok(!second.includes('auto v1'));
+  assert.ok(second.includes('Status: deferred (paper only)'), 'per-candidate Status line is preserved even when candidate order shifts');
 });
 
-test('discovery script only writes to docs/inbox, never to src/content', () => {
-  const src = readFileSync(join(dirname(fileURLToPath(import.meta.url)), '..', 'scripts', 'discover-models.ts'), 'utf8');
-  assert.match(src, /'docs', 'inbox'/);
-  const writes = [...src.matchAll(/writeFileSync\(([^,]+),/g)].map((m) => m[1].trim());
-  assert.deepEqual(writes, ['file']);
-  assert.ok(!/writeFileSync\([^)]*src[^)]*content/.test(src));
+test('decodeXml unescapes Atom entities from arXiv titles and abstracts', () => {
+  assert.equal(decodeXml('Standardizing H&amp;E Biomarkers &lt;20x&gt; &quot;HETA&quot;'), 'Standardizing H&E Biomarkers <20x> "HETA"');
+});
+
+test('real catalogue matching resolves H0-mini, Virchow2, Phikon-v2 and UNI2-h to their own entries', () => {
+  const realCat = loadCatalogue();
+  for (const [hfId, expectedId] of [
+    ['bioptimus/H0-mini', 'h0-mini'],
+    ['paige-ai/Virchow2', 'virchow2'],
+    ['owkin/phikon-v2', 'phikon-v2'],
+    ['MahmoodLab/UNI2-h', 'uni2-h'],
+    ['MahmoodLab/UNI', 'uni'],
+  ] as const) {
+    const r = relationToCatalogue(hf(hfId, { links: ['https://github.com/mahmoodlab/UNI'] }), realCat);
+    if (hfId === 'MahmoodLab/UNI2-h') {
+      assert.equal(r.kind, 'same');
+      assert.equal(r.match?.id, 'uni2-h');
+    } else {
+      const clean = relationToCatalogue(hf(hfId), realCat);
+      assert.equal(clean.kind, 'same');
+      assert.equal(clean.match?.id, expectedId, `${hfId} should match ${expectedId}, got ${clean.match?.id}`);
+    }
+  }
+  // An unrelated paper that merely links CLAM as a toolkit is flagged for review, never silently hidden as 'same'.
+  const toolkitUser: RawHit = {
+    source: 'arXiv',
+    via: 'q',
+    name: 'BrandNewMIL',
+    url: 'https://arxiv.org/abs/2699.99999',
+    text: 'new MIL model using CLAM preprocessing',
+    links: ['https://github.com/mahmoodlab/CLAM'],
+  };
+  assert.equal(relationToCatalogue(toolkitUser, realCat).kind, 'family');
+});
+
+test('discovery script rejects --out inside src/ and accepts docs/inbox paths', () => {
+  const repoRoot = join(dirname(fileURLToPath(import.meta.url)), '..');
+  assert.equal(resolveInboxOutDir('docs/inbox', repoRoot), join(repoRoot, 'docs', 'inbox'));
+  assert.ok(resolveInboxOutDir('../inbox/docs/inbox', repoRoot).endsWith(join('inbox', 'docs', 'inbox')));
+  assert.throws(() => resolveInboxOutDir('src/content/methods', repoRoot), /Refusing to write discovery output inside src/);
+  assert.throws(() => resolveInboxOutDir('docs/other', repoRoot), /must be a docs\/inbox path/);
 });

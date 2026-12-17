@@ -30,7 +30,7 @@ code:
 weights:
   availability: gated
   url: https://huggingface.co/xiangjx/musk
-  license: cc-by-nc-nd-4.0
+  license: CC-BY-NC-ND 4.0
   conditions: >-
     Manually approved access request on Hugging Face: full name, affiliation, an official work email
     matching the account's primary email, and the intended research use. Non-commercial academic use

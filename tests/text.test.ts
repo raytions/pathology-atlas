@@ -19,6 +19,8 @@ test('shortCite keeps author and year', () => {
   assert.equal(shortCite('Chen et al. Towards a general-purpose foundation model for computational pathology. Nat Med (2024)'), 'Chen et al. 2024');
   assert.equal(shortCite('Filiot et al. Phikon-v2, a large and public feature extractor. arXiv 2409.09173v1'), 'Filiot et al. 2024');
   assert.equal(shortCite('Chen R. J. et al. Scaling Vision Transformers (arXiv 2206.02647 v1)'), 'Chen R. J. et al. 2022');
+  assert.equal(shortCite('Ilse, Tomczak & Welling. Attention-based Deep Multiple Instance Learning. arXiv 1802.04712 (ICML 2018)'), 'Ilse, Tomczak & Welling 2018');
+  assert.equal(shortCite('Kather J. N. Trained VGG19 model for multiclass histology image classification (Matlab). Zenodo, v0.1 (2018)'), 'Kather J. N. 2018');
   assert.equal(shortCite('Smith et al. A report without a date'), 'Smith et al.');
   assert.equal(shortCite('mahmoodlab/UNI (GitHub)'), 'mahmoodlab/UNI (GitHub)');
 });

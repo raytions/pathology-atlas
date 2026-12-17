@@ -154,7 +154,7 @@ sources:
     accessed: 2026-11-20
   - key: conch-preprint
     title: "Lu M. Y. et al. Towards a Visual-Language Foundation Model for Computational Pathology (arXiv 2307.12914 v2)"
-    url: https://arxiv.org/abs/2307.12914
+    url: https://arxiv.org/abs/2307.12914v2
     kind: preprint
     accessed: 2026-11-20
   - key: conch-model-card

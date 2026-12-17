@@ -6,7 +6,7 @@ summary: >-
   pan-cancer TCGA tiles. Its successor by name, Phikon-v2, is a ViT-L trained with DINOv2 on a
   different public dataset, so the two are catalogued as separate models.
 category: foundation-model
-tasks: [representation-learning]
+tasks: [representation-learning, wsi-classification]
 organs: []
 input_granularity: [patch]
 output_granularity: [patch-embedding]
@@ -177,12 +177,12 @@ review_status: verified
 last_verified: 2026-11-20
 reviewer_notes: >-
   Version relation: phikon-v2 is the later model in the same family (different architecture,
-  method and data); kept as a separate entry. The model card spells the data source "TGCA". No dataset relation is recorded: the medRxiv full text was blocked from our
-  fetcher, and the repository is not used as evidence of results. Its README releases features for 11 TCGA
-  cohorts, Camelyon16, NCT-CRC and Camelyon17-WILDS, and a script to reproduce the paper's tile
-  results (NCT-CRC-HE-100K-NONORM train / CRC-VAL-HE-7K test, Camelyon17-WILDS); relations wait on
-  reading the paper itself. Discovery lists cite Phikon as arXiv 2309.16864; that ID is an
-  unrelated mathematics paper. The medRxiv record was confirmed through Crossref metadata only.
+  method and data); kept as a separate entry. The model card spells the data source "TGCA".
+  Slide-level TCGA / PAIP pretraining and evaluation relations come from the open medRxiv
+  supplementary PDF (media-1.pdf); the main medRxiv HTML text was blocked from our fetcher, so
+  tile-level results mentioned in the repository README (NCT-CRC-HE-100K-NONORM / CRC-VAL-HE-7K,
+  Camelyon17-WILDS) still wait on reading the main paper text. Discovery lists cite Phikon as arXiv
+  2309.16864; that ID is an unrelated mathematics paper.
 sources:
   - key: phikon-preprint
     title: "Filiot A. et al. Scaling Self-Supervised Learning for Histopathology with Masked Image Modeling. medRxiv (2023)"

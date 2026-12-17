@@ -7,7 +7,7 @@ summary: >-
   5x, 10x and 20x. It turns a 224 x 224 H&E patch into a 384-dimensional embedding and is released
   as part of Google's Health AI Developer Foundations (HAI-DEF) under its own terms of use.
 category: foundation-model
-tasks: [representation-learning, roi-classification]
+tasks: [representation-learning, roi-classification, wsi-classification]
 organs: []
 input_granularity: [patch]
 output_granularity: [patch-embedding]
@@ -27,9 +27,10 @@ weights:
   license: Health AI Developer Foundations terms of use
   conditions: >-
     Hugging Face asks users to log in and acknowledge the HAI-DEF terms; requests are processed
-    immediately. Use is governed by the HAI-DEF terms (see reviewer_notes). Also offered on Google
-    Cloud Vertex AI Model Garden.
-  source: pathfoundation-model-card
+    immediately. The HAI-DEF terms allow use, modification and redistribution subject to carrying
+    over the use restrictions and Prohibited Use Policy (not a non-commercial restriction). Also
+    offered on Google Cloud Vertex AI Model Garden.
+  source: haidef-terms
 datasets:
   - dataset: tcga-brca
     use: evaluation

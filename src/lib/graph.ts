@@ -59,12 +59,14 @@ export function buildGraph(c: GraphInput) {
     edges.set(id, e);
   };
 
+  const diseaseById = new Map(c.diseases.map((d) => [d.id, d]));
   for (const d of c.diseases) d.data.organs.forEach((o) => edge(d.id, o, 'part-of'));
   for (const t of c.tasks) {
-    // A clinical task hangs off its diseases; only a task without a public disease links straight to the organ.
+    // A clinical task hangs off its diseases; for any organ not covered by a public disease, link straight to the organ.
     const diseases = t.data.diseases.filter((x) => known.has(x));
-    if (diseases.length) diseases.forEach((x) => edge(t.id, x, 'part-of'));
-    else t.data.organs.forEach((o) => edge(t.id, o, 'part-of'));
+    diseases.forEach((x) => edge(t.id, x, 'part-of'));
+    const coveredOrgans = new Set(diseases.flatMap((x) => diseaseById.get(x)?.data.organs ?? []));
+    t.data.organs.filter((o) => !coveredOrgans.has(o)).forEach((o) => edge(t.id, o, 'part-of'));
     t.data.broader.forEach((b) => edge(t.id, b, 'broader'));
   }
   for (const d of c.datasets) d.data.tasks.forEach((t) => edge(d.id, t, 'covers'));

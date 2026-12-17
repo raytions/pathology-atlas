@@ -83,6 +83,6 @@ sources:
     note: Journal page not opened; metadata confirmed via Crossref and the Mendeley record. Facts come from the arXiv preprint below.
   - key: sicap-preprint
     title: "Silva-Rodríguez J. et al. Going Deeper through the Gleason Scoring Scale (arXiv 2105.10490 v1)"
-    url: https://arxiv.org/abs/2105.10490
+    url: https://arxiv.org/abs/2105.10490v1
     kind: preprint
     accessed: 2026-11-20

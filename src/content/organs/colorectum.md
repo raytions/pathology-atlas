@@ -4,10 +4,10 @@ title: Colorectum
 tagline: Tissue typing and polyp classification on patches, and MSI prediction on whole slides.
 featured: false
 summary: >-
-  Colorectal pathology enters the atlas through two patch-level tasks. Tissue-type classification uses
-  NCT-CRC-HE-100K and CRC-VAL-HE-7K, released together as a training set and a test set from different
-  patients; polyp classification uses MHIST; and slide-level MSI prediction trains on TCGA-COAD and
-  TCGA-READ and tests on PAIP 2020 or CPTAC-COAD.
+  Colorectal pathology enters the atlas through two patch-level tasks and one slide-level biomarker
+  task. Tissue-type classification uses NCT-CRC-HE-100K and CRC-VAL-HE-7K, released together as a
+  training set and a test set from different patients; polyp classification uses MHIST; and
+  slide-level MSI prediction trains on TCGA-COAD and TCGA-READ and tests on PAIP 2020 or CPTAC-COAD.
 review_status: verified
 last_verified: 2026-11-30
 sources:
@@ -38,7 +38,8 @@ lymphocytes, fat, debris and normal mucosa. Telling these apart on small patches
 in many pipelines, for example to measure how much of a tumour is stroma before relating that to
 outcome.
 
-The two datasets below are tile collections, not slide collections. Each released image is a
+The two tissue-typing datasets (NCT-CRC-HE-100K and CRC-VAL-HE-7K) are tile collections, not slide
+collections. Each released image is a
 224 x 224 patch with one tissue label, cut from regions that a blinded observer outlined by hand. Treat
 the larger set as training data and the smaller one as the external test set: they come from
 different patients, and the release itself suggests that use.

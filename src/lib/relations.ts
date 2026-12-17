@@ -66,9 +66,16 @@ export function taskFamily(taskId: string, lookup: Lookup): string[] {
 }
 
 export function relMatchesTask(r: Rel, taskId: string, lookup: Lookup, explicitTask = false): boolean {
-  if (r.task) return r.task === taskId;
+  const target = lookup.task(taskId);
+  const isFamily = !explicitTask && target?.data.scope === 'general';
+  if (r.task) {
+    if (r.task === taskId) return true;
+    return isFamily ? (lookup.task(r.task)?.data.broader.includes(taskId) ?? false) : false;
+  }
   if (explicitTask || RESULT_USES.includes(r.use)) return false;
-  return lookup.dataset(r.dataset)?.data.tasks.includes(taskId) ?? false;
+  if (isFamily && taskId === 'representation-learning' && r.use === 'pretraining') return true;
+  const dsTasks = lookup.dataset(r.dataset)?.data.tasks ?? [];
+  return dsTasks.some((dt) => dt === taskId || (isFamily && (lookup.task(dt)?.data.broader.includes(taskId) ?? false)));
 }
 
 const byUse = (a: Rel, b: Rel) => USE_ORDER.indexOf(a.use) - USE_ORDER.indexOf(b.use);

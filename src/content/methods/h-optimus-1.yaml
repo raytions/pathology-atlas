@@ -62,8 +62,8 @@ datasets:
     evidence: hoptimus1-launch-note
     note: >-
       Training cohort only for HER2-BC, ER-BC and PR-BC: ABMIL heads trained on TCGA-BRCA (HER2 1,087,
-      ER 1,059, PR 1,056 slides; Table 5) and tested on YALE-HER2, IMPRESS and BCNB. Results on the
-      uncatalogued cohorts are in reviewer_notes; BCNB is recorded separately.
+      ER 1,059, PR 1,056 slides; Table 5) and tested on YALE-HER2, IMPRESS and BCNB. YALE-HER2 and
+      IMPRESS are not catalogued here; BCNB is recorded separately.
   - dataset: bcnb
     use: evaluation
     task: breast-receptor-status
