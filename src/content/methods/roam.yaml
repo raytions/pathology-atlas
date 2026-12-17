@@ -12,12 +12,16 @@ organs: []
 input_granularity: [patch-features]
 output_granularity: [slide-label]
 year: 2026
+venue:
+  value: IEEE BIBM 2026
+  source: roam-preprint-v2
 primary_paper: roam-preprint-v2
 code:
   url: https://github.com/xintian-99/ROAM
   conditions: >-
-    Training, evaluation and feature-download scripts with the split files used in the paper. The
-    repository has no LICENSE file and the README states no licence, so reuse terms are unclear.
+    Training, evaluation and feature-download scripts with the 5-fold split files used in the paper.
+    There is no LICENSE file; the README states "A licence for the code will be added once all authors
+    have agreed on it", while the PANDA split CSVs retain the PANDA challenge's CC BY-NC-SA 4.0 licence.
   source: roam-repo
 weights:
   availability: none-found
@@ -32,7 +36,8 @@ datasets:
     task: nsclc-subtyping
     evidence: roam-preprint-v2
     note: >-
-      "NSCLC" task, LUAD vs LUSC on 1,043 TCGA slides (946 patients). Patient-stratified 5-fold
+      "NSCLC" task, LUAD vs LUSC on 1,043 TCGA slides (946 patients; the GigaPath split CSV retains
+      1,016 slides that have both feature and coordinate files). Patient-stratified 5-fold
       cross-validation on frozen UNI2-h or GigaPath features; internal AUC 0.976±0.015 (UNI2-h) and
       0.976±0.016 (GigaPath), mean±std over folds (Table I of arXiv 2612.18876 v1).
   - dataset: tcga-lusc
@@ -40,7 +45,8 @@ datasets:
     task: nsclc-subtyping
     evidence: roam-preprint-v2
     note: >-
-      "NSCLC" task, LUAD vs LUSC on 1,043 TCGA slides (946 patients). Patient-stratified 5-fold
+      "NSCLC" task, LUAD vs LUSC on 1,043 TCGA slides (946 patients; the GigaPath split CSV retains
+      1,016 slides that have both feature and coordinate files). Patient-stratified 5-fold
       cross-validation on frozen UNI2-h or GigaPath features; internal AUC 0.976±0.015 (UNI2-h) and
       0.976±0.016 (GigaPath), mean±std over folds (Table I of arXiv 2612.18876 v1).
   - dataset: cptac-luad
@@ -50,8 +56,8 @@ datasets:
     note: >-
       External test only: the five TCGA fold models are applied to the CPTAC lung cohort (2,206
       slides, 453 patients; CPTAC-LUAD vs CPTAC-LSCC). External AUC 0.855±0.010 (UNI2-h) and
-      0.845±0.007 (GigaPath) (Table I of arXiv 2612.18876 v1). The April version reports 0.845±0.019
-      for UNI2-h.
+      0.845±0.007 (GigaPath) (Table I of arXiv 2612.18876 v1; the earlier April preprint 2604.07298 v1
+      reported 0.845±0.019 for UNI2-h).
   - dataset: cptac-lscc
     use: evaluation
     task: nsclc-subtyping
@@ -59,49 +65,54 @@ datasets:
     note: >-
       External test only: the five TCGA fold models are applied to the CPTAC lung cohort (2,206
       slides, 453 patients; CPTAC-LUAD vs CPTAC-LSCC). External AUC 0.855±0.010 (UNI2-h) and
-      0.845±0.007 (GigaPath) (Table I of arXiv 2612.18876 v1). The April version reports 0.845±0.019
-      for UNI2-h.
+      0.845±0.007 (GigaPath) (Table I of arXiv 2612.18876 v1; the earlier April preprint 2604.07298 v1
+      reported 0.845±0.019 for UNI2-h).
   - dataset: panda
     use: evaluation
     task: gleason-grading
     evidence: roam-preprint-v2
     note: >-
-      Six-class ISUP grading on 10,202 curated biopsies, ISUP-grade-stratified 5-fold cross-validation
-      (not a PANDA challenge split, so not comparable with the leaderboard). Quadratic weighted kappa
-      0.917±0.003 (UNI2-h) and 0.908±0.008 (GigaPath) (Table I of arXiv 2612.18876 v1). The April
-      version gives 10,615 slides.
+      Six-class ISUP grading on 10,202 curated biopsies (9,055 in the GigaPath split CSV),
+      ISUP-grade-stratified 5-fold cross-validation (not a PANDA challenge split, so not comparable
+      with the leaderboard). Quadratic weighted kappa 0.917±0.003 (UNI2-h) and 0.908±0.008 (GigaPath)
+      (Table I of arXiv 2612.18876 v1; the April preprint gave 10,615 slides).
 limitations:
-  - value: Preprint only, in two arXiv records with the same title and authors (2604.07298, April 2026; 2612.18876, December 2026) whose dataset counts and NSCLC external AUC differ.
+  - value: Appears in two arXiv records with the same title and authors — an April 2026 preprint (2604.07298) and the December 2026 IEEE BIBM accepted version (2612.18876) — whose PANDA slide counts and UNI2-h external NSCLC AUC differ slightly.
     source: roam-preprint-v2
   - value: All results use frozen features from two encoders (UNI2-h, GigaPath) and cross-validation within each cohort; only NSCLC has an external test set.
     source: roam-preprint-v2
-  - value: No licence is stated for the code and no trained checkpoints are released.
+  - value: No code licence has been finalised yet and no trained checkpoints are released; the public GigaPath feature archive linked in the README omits CPTAC and CRC features.
     source: roam-repo
-review_status: needs-review
+review_status: verified
+last_verified: 2026-12-17
 reviewer_notes: >-
-  Found in docs/inbox/2026-12-15.md. Relations and numbers use the December record (2612.18876 v1),
-  whose PANDA slide count matches the repository README; the README itself still cites the April
-  record (2604.07298). Confirm with the authors or arXiv which record is canonical before
-  verification. Table I compares 17 baselines including the catalogued ABMIL, CLAM and TransMIL on the
-  same features; those numbers are ROAM's re-runs, not results from the original papers. Two Table I tasks are not linked because no catalogued task fits and dataset task lists were not
-  widened for them: TCGA-BRCA IDC vs all other subtypes (1,126 slides; AUC 0.905±0.014 UNI2-h,
-  0.908±0.020 GigaPath) and TCGA COAD vs READ (600 slides; AUC 0.699±0.030 UNI2-h, 0.673±0.014
-  GigaPath, the one task where ROAM is not best). Not checked:
-  the ablation table (Table II) and the computational-cost figures.
+  Found in docs/inbox/2026-12-15.md. Verified against the full 5-page PDF of arXiv 2612.18876 v1
+  (whose page-1 IEEE notice and arXiv comment confirm acceptance at IEEE BIBM 2026, resolving the
+  canonical version over the April 2604.07298 v1 draft even though the README badge still points to
+  2604.07298) and the repository README. Table II ablates NSCLC (UNI2-h) external CPTAC AUC (full
+  ROAM 0.855±0.010 vs 0.809±0.045 softmax routing, 0.813±0.035 w/o graph regularisation, 0.825±0.015
+  w/o OT-guided pooling, 0.820±0.055 detached routing weights, 0.836±0.023 w/o routing GNN). Section
+  IV-A reports 3.31M parameters, 16.4 GFLOPs and 8.9 ms per 10,000-patch bag on an A100 40 GB GPU.
+  Table I compares 17 baselines including ABMIL, CLAM and TransMIL on the same frozen features; those
+  are ROAM's re-runs, not results from the original papers. Two Table I tasks are not linked because
+  no catalogued task fits: TCGA-BRCA IDC vs non-IDC (1,126 slides, 1,055 patients; AUC 0.905±0.014
+  UNI2-h, 0.908±0.020 GigaPath) and TCGA COAD vs READ (600 slides, 591 patients; AUC 0.699±0.030
+  UNI2-h, 0.673±0.014 GigaPath), plus WSSS4LUAD routing interpretability (22 regions, 7,885 tiles).
 sources:
   - key: roam-preprint-v2
-    title: "Tian X., Lu J., Tsalik E. et al. Region-Graph Optimal Transport Routing for Mixture-of-Experts Whole-Slide Image Classification (arXiv 2612.18876 v1)"
+    title: "Tian X., Lu J., Tsalik E. et al. Region-Graph Optimal Transport Routing for Mixture-of-Experts Whole-Slide Image Classification. IEEE BIBM 2026 (arXiv 2612.18876 v1)"
     url: https://arxiv.org/abs/2612.18876v1
     kind: preprint
-    accessed: 2026-12-16
+    accessed: 2026-12-17
+    note: Author-uploaded IEEE BIBM 2026 accepted short paper (5 pages).
   - key: roam-preprint-v1
     title: "Tian X., Lu J., Tsalik E. et al. Region-Graph Optimal Transport Routing for Mixture-of-Experts Whole-Slide Image Classification (arXiv 2604.07298 v1)"
     url: https://arxiv.org/abs/2604.07298v1
     kind: preprint
-    accessed: 2026-12-16
-    note: Earlier record of the same paper; external CPTAC AUC 0.845±0.019 with UNI2-h and 10,615 PANDA slides.
+    accessed: 2026-12-17
+    note: Earlier April 2026 preprint of the same paper (10 pages); external CPTAC AUC 0.845±0.019 with UNI2-h and 10,615 PANDA slides.
   - key: roam-repo
     title: xintian-99/ROAM (GitHub)
     url: https://github.com/xintian-99/ROAM
     kind: repository
-    accessed: 2026-12-16
+    accessed: 2026-12-17
