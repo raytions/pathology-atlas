@@ -23,13 +23,13 @@ weights:
   conditions: Request access on Hugging Face and accept the terms; the account's primary email must match an institutional email, each user registers individually, redistribution is forbidden, and clinical, diagnostic, RUO / IUO and commercial uses are excluded.
   source: virchow2-model-card
 datasets:
-  - dataset: camelyon17
+  - dataset: camelyon17-wilds
     use: evaluation
     task: lymph-node-metastasis-detection
     evidence: virchow2-preprint
     note: >-
-      Tile-level benchmark on Camelyon17-WILDS (96 x 96 tiles at 10x upsampled to 224, derived from
-      CAMELYON17), weighted F1 in Table 2 (out-of-distribution tile-level tasks) of arXiv v3; Table 3 in v1 and v2. Not the original slide / pN-stage benchmark.
+      Tile-level benchmark on Camelyon17-WILDS (96 x 96 tiles at 10x upsampled to 224), weighted F1
+      in Table 2 (out-of-distribution tile-level tasks) of arXiv v3; Table 3 in v1 and v2.
   - dataset: pcam
     use: evaluation
     task: lymph-node-metastasis-detection
@@ -72,6 +72,11 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL heads trained on TCGA-COAD / READ, median bootstrap AUC), "Paip" column: 0.986.
+related_methods:
+  - method: virchow
+    relation: supersedes
+    source: virchow2-preprint
+    note: Trained on ~3.1M MSKCC slides across mixed magnifications (5x–40x) with 4 register tokens; separate weights and CC-BY-NC-ND 4.0 licence.
 limitations:
   - value: Described in a preprint only; pretraining data is an internal MSKCC collection.
     source: virchow2-model-card

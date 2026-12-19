@@ -8,7 +8,7 @@ import RelationBadge from '../../components/RelationBadge.astro';
 import { relAnchor, USE_ORDER } from '../../lib/relations';
 import { loadCatalog, url, type Method } from '../../lib/catalog';
 import { longName, shortCite, splitLead } from '../../lib/text';
-import { INPUT_GRANULARITY, METHOD_CATEGORY, OUTPUT_GRANULARITY, RELATION_KIND, REVIEW_STATUS, WEIGHTS_AVAILABILITY } from '../../lib/vocab';
+import { INPUT_GRANULARITY, METHOD_CATEGORY, METHOD_RELATION, METHOD_RELATION_INVERSE, OUTPUT_GRANULARITY, RELATION_KIND, REVIEW_STATUS, WEIGHTS_AVAILABILITY } from '../../lib/vocab';
 
 export async function getStaticPaths() {
   const catalog = await loadCatalog();
@@ -36,6 +36,9 @@ const groups = USE_ORDER.map((use) => ({ use, rows: rows.filter(({ rels }) => re
 const applicable = catalog.tasks.filter(
   (t) => t.data.scope === 'specific' && catalog.methodLinkForTask(m, t.id)?.sameTaskFamily === true,
 );
+const outgoingLineage = d.related_methods.filter((r) => catalog.method(r.method));
+const incomingLineage = catalog.incomingMethodRelations(m.id);
+const hasLineage = outgoingLineage.length > 0 || incomingLineage.length > 0;
 ---
 
 <Base title={d.short_name ?? d.title} description={d.summary}>
@@ -76,6 +79,27 @@ const applicable = catalog.tasks.filter(
           <Field label="Input" value={d.input_granularity.map((x) => INPUT_GRANULARITY[x]).join(', ')} />
           <Field label="Output" value={d.output_granularity.map((x) => OUTPUT_GRANULARITY[x]).join(', ')} />
           <Field label="Venue" value={d.venue?.value} source={d.venue?.source} />
+          {hasLineage && (
+            <Field label="Model lineage">
+              <ul class="space-y-1.5">
+                {outgoingLineage.map((r) => (
+                  <li>
+                    <span class="text-ink-2">{METHOD_RELATION[r.relation]}</span>{' '}
+                    <a href={url.method(r.method)}>{catalog.method(r.method)?.data.short_name ?? catalog.title(r.method)}</a>
+                    <Cite source={r.source} />
+                    {r.note && <span class="block text-sm text-ink-2">{r.note}</span>}
+                  </li>
+                ))}
+                {incomingLineage.map((r) => (
+                  <li>
+                    <span class="text-ink-2">{METHOD_RELATION_INVERSE[r.relation]}</span>{' '}
+                    <a href={url.method(r.method.id)}>{r.method.data.short_name ?? r.method.data.title}</a>
+                    {r.note && <span class="block text-sm text-ink-2">{r.note}</span>}
+                  </li>
+                ))}
+              </ul>
+            </Field>
+          )}
         </dl>
       </section>
 

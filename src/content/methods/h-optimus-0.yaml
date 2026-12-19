@@ -32,13 +32,12 @@ datasets:
       Slide-level table, row "Breast cancer detection in lymph nodes: Camelyon16". ABMIL head trained on
       the 270 CAMELYON16 training slides and tested on the 129 challenge test slides; AUC averaged over
       50 trainings.
-  - dataset: camelyon17
+  - dataset: camelyon17-wilds
     use: evaluation
     task: lymph-node-metastasis-detection
     evidence: hoptimus0-readme
     note: >-
-      Tile-level table, row CAM17_WILDS: linear probe on the Camelyon17-WILDS patch derivative (official
-      WILDS train / test split), not the original slide / pN-stage benchmark.
+      Tile-level table, row CAM17_WILDS: linear probe on the Camelyon17-WILDS official train / test split.
   - dataset: tcga-kirc
     use: fine-tuning
     task: rcc-subtyping

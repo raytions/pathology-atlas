@@ -111,7 +111,7 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
 <script>
   import cytoscape, { type NodeSingular } from 'cytoscape';
   import type { GraphEdge, GraphNode } from '../../lib/graph';
-  import { RELATION_KIND } from '../../lib/vocab';
+  import { METHOD_RELATION, METHOD_RELATION_INVERSE, RELATION_KIND } from '../../lib/vocab';
   import { USE_ORDER } from '../../lib/relations';
 
   const el = document.querySelector<HTMLElement>('[data-graph]')!;
@@ -198,6 +198,8 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
       { selector: 'node[kind="method"]', style: { 'background-color': c('moss'), width: 13, height: 13 } },
       { selector: 'edge', style: { width: 1, 'line-color': c('rule-strong'), 'curve-style': 'unbundled-bezier', 'control-point-distances': [0], opacity: 0.7 } },
       { selector: 'edge[kind="built-for"]', style: { 'line-style': 'dashed', 'line-color': c('rule') } },
+      { selector: 'edge[kind="derived-from"]', style: { 'line-style': 'dotted', 'line-color': c('hema-2'), 'target-arrow-shape': 'triangle', 'target-arrow-color': c('hema-2'), 'arrow-scale': 0.7, 'curve-style': 'bezier' } },
+      { selector: 'edge[kind="lineage"]', style: { 'line-style': 'dotted', 'line-color': c('moss'), 'target-arrow-shape': 'triangle', 'target-arrow-color': c('moss'), 'arrow-scale': 0.7, 'curve-style': 'bezier' } },
       ...USE_ORDER.map((u) => ({
         selector: `edge[top="${u}"]`,
         style: { width: u === 'evaluation' ? 2 : 1.5, 'line-color': USE_COLOR[u], 'line-style': USE_LINE[u] } as const,
@@ -288,6 +290,10 @@ const byKind = (k: NodeKind) => graph.nodes.filter((n) => n.kind === k).sort((a,
     if (e.kind === 'relation') return (e.uses ?? []).map((u) => RELATION_KIND[u].short).join(', ') + (e.thirdParty ? ', third-party' : '');
     if (e.kind === 'built-for') return otherIsTarget ? 'built for' : 'method built for this';
     if (e.kind === 'broader') return otherIsTarget ? 'task family' : 'clinical task in family';
+    if (e.kind === 'derived-from') return otherIsTarget ? 'derived from' : 'derived dataset';
+    if (e.kind === 'lineage' && e.relation) {
+      return (otherIsTarget ? METHOD_RELATION[e.relation] : METHOD_RELATION_INVERSE[e.relation]).toLowerCase();
+    }
     return '';
   }
 

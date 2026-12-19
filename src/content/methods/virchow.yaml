@@ -26,14 +26,13 @@ weights:
   conditions: Request access on Hugging Face; the account's primary email must match an institutional email for approval.
   source: virchow-model-card
 datasets:
-  - dataset: camelyon17
+  - dataset: camelyon17-wilds
     use: evaluation
     task: lymph-node-metastasis-detection
     evidence: virchow-paper
     note: >-
-      Tile-level linear probing on Camelyon17-WILDS (96 x 96 tiles derived from CAMELYON17), one of the
-      eight tile benchmarks in Fig. 5, with further metrics in Supplementary Table 4.2. Not the
-      original slide / pN-stage benchmark.
+      Tile-level linear probing on Camelyon17-WILDS (96 x 96 tiles), one of the eight tile
+      benchmarks in Fig. 5, with further metrics in Supplementary Table 4.2.
   - dataset: pcam
     use: evaluation
     task: lymph-node-metastasis-detection

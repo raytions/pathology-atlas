@@ -32,13 +32,12 @@ datasets:
       "Slide Benchmarks" table in the UNI repository README, column "PANDA (5 classes, Public)". The
       README does not name the metric or the PANDA split; it states that three learning rates were
       swept and the test score of the best validation model is reported.
-  - dataset: camelyon17
+  - dataset: camelyon17-wilds
     use: evaluation
     task: lymph-node-metastasis-detection
     evidence: uni-readme
     note: >-
-      "ROI Benchmarks" table, column "C17-WILDS (2 classes, Public)": the CAMELYON17-WILDS patch
-      derivative, not the original slide / pN-stage benchmark.
+      "ROI Benchmarks" table, column "C17-WILDS (2 classes, Public)" on Camelyon17-WILDS.
   - dataset: bach
     use: evaluation
     task: breast-lesion-subtyping
@@ -75,6 +74,11 @@ datasets:
     evidence: uni-readme
     note: >-
       UNI README, "Slide Benchmarks" table, "EBRAINS (30 classes, Public)": 0.711. The README does not name the metric or the split.
+related_methods:
+  - method: uni
+    relation: supersedes
+    source: uni2-model-card
+    note: Second-generation ViT-H/14 UNI encoder trained on >200M H&E and IHC tiles, released under its own model card.
 limitations:
   - value: No peer-reviewed paper describes UNI2-h (the model card links the original UNI paper); training details and benchmark protocol come from the model card and repository README only.
     source: uni2-model-card

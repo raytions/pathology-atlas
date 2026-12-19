@@ -10,7 +10,7 @@ category: foundation-model
 tasks: [wsi-classification]
 organs: []
 input_granularity: [patch, patch-features]
-output_granularity: [slide-embedding]
+output_granularity: [slide-embedding, text-embedding, zero-shot-label]
 year: 2025
 venue:
   value: Nature Medicine 31, 3749-3761 (2025)
@@ -153,6 +153,11 @@ datasets:
     evidence: titan-preprint
     note: >-
       Linear probe on frozen slide embeddings, MSI-high vs stable. arXiv v1 Extended Data Table 42 (caption below the table): external test on CPTAC-COAD (107 slides, 103 patients; 24 MSI) after training on TCGA-CRC, AUROC 0.828, balanced accuracy 0.653.
+related_methods:
+  - method: conch
+    relation: related-to
+    source: titan-model-card
+    note: Builds on CONCH v1.5 patch features and text encoder from the CONCH family.
 limitations:
   - value: Pretraining slides (Mass-340K, mostly Mass General Brigham collections) and reports are not public.
     source: titan-paper

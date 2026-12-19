@@ -1,0 +1,78 @@
+id: camelyon17-wilds
+title: Camelyon17-WILDS
+aliases: [CAMELYON17-WILDS, C17-WILDS]
+summary: >-
+  A 455,954-patch domain-generalisation benchmark derived from the 50 lesion-annotated training
+  slides of CAMELYON17 (10 slides from each of five hospitals). Each 96 x 96 patch carries a binary
+  tumour label and its hospital ID, with training, OOD validation and OOD test splits separated by
+  hospital so stain and scanner shift across centres is tested directly.
+organs: [breast]
+diseases: [breast-cancer-nodal-metastasis]
+tasks: [lymph-node-metastasis-detection]
+specimen: H&E sentinel lymph-node patches (96 x 96 px, extracted after 4x downsampling of the 40x CAMELYON17 WSIs) from five Dutch medical centres.
+stains: [he]
+data_units: [patch]
+annotation_granularity: [patch-label]
+scale:
+  patches:
+    value: 455954
+    source: wilds-paper
+    note: Total across all splits in Appendix E.2 (302,436 train + 33,560 ID val + 34,904 OOD val + 85,054 OOD test).
+  slides:
+    value: 50
+    source: wilds-paper
+    note: Source slides from CAMELYON17 with pixel-level tumour masks (10 WSIs per hospital); WSIs themselves are not in the WILDS archive.
+  centers:
+    value: 5
+    source: wilds-paper
+    note: Five hospitals (3 training, 1 OOD validation, 1 OOD test).
+  storage:
+    value: 10.66 GB compressed (camelyon17_v1.0.tar.gz)
+    source: wilds-repo
+    note: Exact compressed size 10,658,894,493 bytes in wilds/datasets/camelyon17_dataset.py.
+version:
+  value: WILDS v1.0 (camelyon17_v1.0.tar.gz)
+  source: wilds-repo
+splits:
+  value: Official hospital-based split. Training 302,436 patches (30 WSIs, 3 hospitals); ID validation 33,560 patches (same 30 WSIs); OOD validation 34,904 patches (10 WSIs, 4th hospital); OOD test 85,054 patches (10 WSIs, 5th hospital). Each split is 50/50 class-balanced.
+  source: wilds-paper
+evaluation_protocol:
+  value: Binary patch classification (positive if the central 32 x 32 px region contains at least one tumour pixel), scored by average accuracy on the held-out OOD test hospital.
+  source: wilds-paper
+access:
+  method: open-download
+  details: Open download via the wilds Python package or direct archive download from the WILDS Hugging Face mirror, no registration.
+  source: wilds-repo
+terms:
+  license: CC0
+  redistribution: Public-domain dedication (CC0 1.0), inherited from the CAMELYON17 release.
+  source: wilds-site
+official_url: https://wilds.stanford.edu/datasets/#camelyon17
+primary_paper: wilds-paper
+derived_from:
+  dataset: camelyon17
+  source: wilds-paper
+  note: Patch-level out-of-distribution derivative built from the 50 lesion-annotated training WSIs of CAMELYON17; distinct from the original slide / pN-stage challenge.
+limitations:
+  - value: Derived from only 50 of the 1,000 CAMELYON17 slides (10 per hospital) and tests generalisation on a single held-out hospital, so test accuracy varies substantially across random seeds.
+    source: wilds-paper
+  - value: Evaluates tile-level tumour presence rather than slide-level metastasis detection or patient-level pN staging, so scores are not comparable with CAMELYON17 challenge results.
+    source: wilds-paper
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: wilds-paper
+    title: "Koh P. W. et al. WILDS: A Benchmark of in-the-Wild Distribution Shifts. ICML 2021 (arXiv 2012.07421 v2)"
+    url: https://arxiv.org/abs/2012.07421v2
+    kind: paper
+    accessed: 2026-12-19
+  - key: wilds-site
+    title: "WILDS benchmark: Camelyon17-WILDS dataset page"
+    url: https://wilds.stanford.edu/datasets/
+    kind: official-site
+    accessed: 2026-12-19
+  - key: wilds-repo
+    title: "p-lambda/wilds: camelyon17_dataset.py (GitHub)"
+    url: https://github.com/p-lambda/wilds/blob/main/wilds/datasets/camelyon17_dataset.py
+    kind: repository
+    accessed: 2026-12-19

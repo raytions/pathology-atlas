@@ -42,11 +42,11 @@ datasets:
     task: breast-lesion-subtyping
     evidence: uni-paper
     note: Coarse- and fine-grained BRCA subtyping on BRACS appear among the paper's slide-level tasks.
-  - dataset: camelyon17
+  - dataset: camelyon17-wilds
     use: evaluation
     task: lymph-node-metastasis-detection
     evidence: uni-paper
-    note: Evaluated on CAMELYON17-WILDS, a patch-level derivative of CAMELYON17, not on the original slide / pN-stage benchmark.
+    note: Evaluated on CAMELYON17-WILDS patch-level metastasis classification.
   - dataset: crc-val-he-7k
     use: evaluation
     task: colorectal-tissue-classification

@@ -3,11 +3,11 @@
 Status: **inventory and rollout log, not primary verification.** This document began as a bounded
 2026-11-20 candidate scan (`main` at `e8c816c`, 30 deduplicated candidates) and tracks subsequent
 content batches at the bottom. Entries marked **published** below now live as `review_status: verified`
-files under `src/content/` (currently **7 organs, 11 diseases, 18 tasks, 28 datasets and 23 methods**);
+files under `src/content/` (currently **7 organs, 11 diseases, 18 tasks, 29 datasets and 23 methods**);
 unverified rows remain discovery notes only.
 
 - Initial snapshot date: 2026-11-20 (`main` at `e8c816c`, 30 deduplicated candidates)
-- Latest audit update: 2026-12-17 (7 organs · 11 diseases · 18 tasks · 28 datasets · 23 methods public)
+- Latest audit update: 2026-12-19 (7 organs · 11 diseases · 18 tasks · 29 datasets · 23 methods public)
 
 ## How to read this file
 
@@ -60,12 +60,14 @@ being forced into nearby fields.
    fixed-size patch with one class label (NCT-CRC-HE-100K, CRC-VAL-HE-7K, MHIST, PCam) cannot be
    described accurately: `roi-label` means a label on a variable-size region of interest, and
    `region-mask` implies released masks.
-2. **No segmentation / detection outputs in `OUTPUT_GRANULARITY`.** Nucleus and tissue segmentation
-   methods (HoVer-Net, CellViT) and dense-prediction evaluations cannot be expressed.
-   *Update 2026-11-24:* `slide-embedding` added to `OUTPUT_GRANULARITY` for slide encoders
-   (Prov-GigaPath slide encoder, TITAN, THREADS); segmentation / detection outputs are still missing.
-3. **Vision-language models.** `OUTPUT_GRANULARITY` has `patch-embedding` but no text embedding or
-   zero-shot output, so CONCH-style capabilities can only be described in prose.
+2. **Resolved 2026-12-19: segmentation & instance outputs added to `OUTPUT_GRANULARITY` and `ANNOTATION_GRANULARITY`.**
+   `OUTPUT_GRANULARITY` now includes `pixel-mask` and `instance-mask` (alongside `slide-embedding`
+   added 2026-11-24), and `ANNOTATION_GRANULARITY` includes `instance-mask`, unblocking nucleus
+   segmentation datasets and methods (PanNuke, Lizard, HoVer-Net, CellViT).
+3. **Resolved 2026-12-19: vision-language outputs and model lineage added.** `OUTPUT_GRANULARITY`
+   now includes `text-embedding`, `zero-shot-label` and `report-text`; methods support sourced
+   `related_methods` (`supersedes`, `distilled-from`, `uses-encoder`, `variant-of`, `related-to`),
+   and datasets support sourced `derived_from` (used by `pcam` and `camelyon17-wilds`).
 4. **Benchmarks / evaluation frameworks** (kaiko-ai eva, Patho-Bench, THUNDER) are neither datasets
    nor methods. There is no resource type for an evaluation protocol that reuses other datasets.
 5. **Verified entries cannot link to pending ones.** A relation from a verified method (e.g. UNI) to a

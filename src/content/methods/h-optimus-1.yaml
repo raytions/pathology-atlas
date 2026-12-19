@@ -40,14 +40,13 @@ datasets:
       Launch note (2025-04-01) Table 2, row META-BC / "CAMELYON16 Test": AUC 0.996 (SD 0.001). ABMIL
       heads on frozen tile features trained on the 270 CAMELYON16 training slides (111 tumour / 159
       normal) and tested on the 129 test slides (49 / 80) per Table 5; mean of 5 seeds x 10 models.
-  - dataset: camelyon17
+  - dataset: camelyon17-wilds
     use: evaluation
     task: lymph-node-metastasis-detection
     evidence: hoptimus1-launch-note
     note: >-
       Launch note Table 3, column CAM17-WILDS: top-1 accuracy 0.991 (SD 0.000). Linear probe on the
-      Camelyon17-WILDS patch derivative with its official train / test split (370,900 / 85,054 patches,
-      Table 6), not the original slide / pN-stage benchmark.
+      Camelyon17-WILDS official train / test split (370,900 / 85,054 patches, Table 6).
   - dataset: crc-val-he-7k
     use: evaluation
     task: colorectal-tissue-classification
@@ -107,6 +106,11 @@ datasets:
     evidence: hoptimus1-launch-note
     note: >-
       Gastric MSI trained on a TCGA-STAD training split (290 slides) and tested on a held-out TCGA-STAD test split (61 slides): AUC 0.915 (SD 0.003). Launch note Table 5 lists the cohorts; Table 2 gives mean AUC over 50 ABMIL models.
+related_methods:
+  - method: h-optimus-0
+    relation: supersedes
+    source: bioptimus-docs
+    note: Bioptimus documentation describes H-optimus-0 as the previous generation; H-optimus-1 keeps the 1.1B ViT-g/14 size with >1M slides and a CC BY-NC-ND 4.0 licence.
 limitations:
   - value: No full paper; the technical description is a conference abstract plus a company blog post, and the pretraining data is proprietary.
     source: hoptimus1-aacr-abstract

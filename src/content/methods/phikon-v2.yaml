@@ -178,6 +178,11 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       External test on the 47 labelled PAIP cases (35 MSS / MSI-L, 12 MSI-H). arXiv v1 Table 2 (caption below the table), "Paip" column: median bootstrap AUC 0.991.
+related_methods:
+  - method: phikon
+    relation: supersedes
+    source: phikon2-preprint
+    note: ViT-L/16 trained with DINOv2 on PANCAN-XL (58,359 WSIs), replacing Phikon's ViT-B iBOT encoder.
 limitations:
   - value: The preprint describes PANCAN-XL as 132 public datasets plus four internal datasets (58,359 WSIs), whereas the Hugging Face model card states it incorporates only publicly available datasets (~60,000 WSIs).
     source: phikon2-preprint

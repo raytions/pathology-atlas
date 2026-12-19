@@ -12,7 +12,7 @@ category: foundation-model
 tasks: [roi-classification, wsi-classification]
 organs: []
 input_granularity: [patch]
-output_granularity: [patch-embedding]
+output_granularity: [patch-embedding, text-embedding, zero-shot-label]
 year: 2025
 venue:
   value: Nature 638, 769-778 (2025)

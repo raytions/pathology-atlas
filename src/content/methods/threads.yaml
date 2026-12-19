@@ -108,6 +108,11 @@ datasets:
     evidence: threads-preprint
     note: >-
       External test for the TCGA-GBMLGG-trained IDH probe: AUC 0.961 (0.947-0.975) (Extended Data Table 39; main text).
+related_methods:
+  - method: conch
+    relation: related-to
+    source: threads-repo
+    note: Reads CONCH v1.5 patch features from the CONCH family.
 limitations:
   - value: Weights are gated and licensed for non-commercial academic use only (CC-BY-NC-ND 4.0), and the slide encoder depends on CONCH v1.5 features, which are gated separately.
     source: threads-model-card

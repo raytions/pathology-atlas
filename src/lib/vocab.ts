@@ -43,6 +43,7 @@ export const ANNOTATION_GRANULARITY = {
   'region-mask': 'Region mask',
   'lesion-contour': 'Lesion contours',
   'pixel-mask': 'Pixel mask',
+  'instance-mask': 'Instance mask',
 } as const;
 
 export const ACCESS_METHOD = {
@@ -83,7 +84,31 @@ export const OUTPUT_GRANULARITY = {
   'roi-label': 'ROI-level prediction',
   'patch-label': 'Patch-level prediction',
   'slide-embedding': 'Slide embedding',
+  'pixel-mask': 'Pixel-level segmentation mask',
+  'instance-mask': 'Instance segmentation mask',
+  'text-embedding': 'Text embedding / vision-language alignment',
+  'zero-shot-label': 'Zero-shot prediction from text prompts',
+  'report-text': 'Generated pathology text / report',
 } as const;
+
+/** Directed lineage or dependency link between two catalogued methods. */
+export const METHOD_RELATION = {
+  supersedes: 'Supersedes',
+  'distilled-from': 'Distilled from',
+  'uses-encoder': 'Uses encoder',
+  'variant-of': 'Variant of',
+  'related-to': 'Related to',
+} as const;
+
+export const METHOD_RELATION_INVERSE = {
+  supersedes: 'Superseded by',
+  'distilled-from': 'Distilled into',
+  'uses-encoder': 'Used as encoder by',
+  'variant-of': 'Has variant',
+  'related-to': 'Related to',
+} as const;
+
+export type MethodRelation = keyof typeof METHOD_RELATION;
 
 /** How a method used a dataset. Only record what a cited source states. */
 export const DATASET_USE = {
@@ -153,6 +178,7 @@ export const ALL_VOCABS = {
   METHOD_CATEGORY,
   INPUT_GRANULARITY,
   OUTPUT_GRANULARITY,
+  METHOD_RELATION,
   DATASET_USE,
   WEIGHTS_AVAILABILITY,
   TASK_SCOPE,

@@ -8,6 +8,7 @@ import {
   DATA_UNITS,
   INPUT_GRANULARITY,
   METHOD_CATEGORY,
+  METHOD_RELATION,
   OUTPUT_GRANULARITY,
   REVIEW_STATUS,
   SOURCE_KIND,
@@ -169,6 +170,14 @@ const datasets = defineCollection({
     official_url: z.url().optional(),
     /** Key of the primary publication in `sources`. */
     primary_paper: id.optional(),
+    /** When this dataset is derived from another catalogued release (e.g. PCam from CAMELYON16). */
+    derived_from: z
+      .object({
+        dataset: id,
+        source: id,
+        note: z.string().optional(),
+      })
+      .optional(),
     limitations: z.array(sourcedText).default([]),
   }),
 });
@@ -212,6 +221,17 @@ const methods = defineCollection({
           use: z.enum(keysOf(DATASET_USE)),
           task: id.optional(),
           evidence: id,
+          note: z.string().optional(),
+        }),
+      )
+      .default([]),
+    /** Directed lineage or dependency links to other catalogued methods (e.g. supersedes, distilled-from). */
+    related_methods: z
+      .array(
+        z.object({
+          method: id,
+          relation: z.enum(keysOf(METHOD_RELATION)),
+          source: id,
           note: z.string().optional(),
         }),
       )

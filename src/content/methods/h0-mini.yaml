@@ -70,6 +70,11 @@ datasets:
     evidence: h0mini-preprint
     note: >-
       arXiv v3 Table 1 (caption above the table), "Mhist" column: balanced accuracy 0.790. eva benchmark with [CLS] embeddings; the paper does not give the eva version, split or head.
+related_methods:
+  - method: h-optimus-0
+    relation: distilled-from
+    source: h0mini-preprint
+    note: ViT-B/14 student distilled from the 1.1B H-optimus-0 teacher on 6,093 TCGA slides.
 limitations:
   - value: Pretraining tiles come from TCGA, so downstream TCGA-based evaluations can overlap with pretraining.
     source: h0mini-preprint

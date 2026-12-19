@@ -21,6 +21,7 @@ import {
   DATA_UNITS,
   INPUT_GRANULARITY,
   METHOD_CATEGORY,
+  METHOD_RELATION,
   OUTPUT_GRANULARITY,
   REVIEW_STATUS,
   SOURCE_KIND,
@@ -248,6 +249,11 @@ export function validateContent(root: string, today = new Date()): ValidationRes
       checkEnum(e, 'annotation_granularity', d.annotation_granularity, ANNOTATION_GRANULARITY);
       if (d.access) checkEnum(e, 'access.method', d.access.method, ACCESS_METHOD);
       if (d.size !== undefined) errors.push(`${tag}: use unit-specific scale fields (patients, slides, ...) instead of "size"`);
+      if (d.derived_from) {
+        checkRef(e, 'derived_from.dataset', d.derived_from.dataset, 'datasets');
+        if (d.derived_from.dataset === d.id) errors.push(`${tag}: derived_from.dataset cannot reference itself`);
+        if (!d.derived_from.source) errors.push(`${tag}: derived_from needs a source`);
+      }
       const dsOrgans = new Set<string>(d.organs ?? []);
       for (const disId of d.diseases ?? []) {
         const disOrgans: string[] = byId.get(disId)?.data.organs ?? [];
@@ -292,6 +298,17 @@ export function validateContent(root: string, today = new Date()): ValidationRes
         if (typeof rel.note === 'string' && /\breported by\b[\s\S]*\bnot by\b/i.test(rel.note) && !/^Third-party result\b/.test(rel.note)) {
           errors.push(`${tag}: ${f}.note describes a third-party result but must start with "Third-party result"`);
         }
+      }
+      const seenMethodRels = new Set<string>();
+      for (const [i, rel] of (d.related_methods ?? []).entries()) {
+        const f = `related_methods[${i}]`;
+        checkEnum(e, `${f}.relation`, rel.relation, METHOD_RELATION);
+        checkRef(e, `${f}.method`, rel.method, 'methods');
+        if (rel.method === d.id) errors.push(`${tag}: ${f}.method cannot reference itself`);
+        if (!rel.source) errors.push(`${tag}: ${f} needs a source`);
+        const pair = `${rel.relation}:${rel.method}`;
+        if (seenMethodRels.has(pair)) errors.push(`${tag}: duplicate related_methods entry "${pair}" at ${f}`);
+        else seenMethodRels.add(pair);
       }
     }
   }

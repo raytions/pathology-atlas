@@ -4,10 +4,10 @@ title: Breast
 tagline: Lymph-node metastasis, lesion and carcinoma subtyping, and receptor status from H&E.
 featured: false
 summary: >-
-  Breast is covered through three task lines: detecting metastases in lymph nodes (CAMELYON16,
-  CAMELYON17, PCam) or predicting nodal status from the primary biopsy (BCNB); subtyping lesions and
-  carcinomas (BRACS, BACH, TCGA-BRCA); and predicting ER, PR and HER2 status from H&E (BCNB,
-  TCGA-BRCA).
+  Breast is covered through four task lines: detecting metastases in lymph nodes (CAMELYON16,
+  CAMELYON17, PCam, Camelyon17-WILDS) or predicting nodal status from the primary biopsy (BCNB);
+  subtyping lesions and carcinomas (BRACS, BACH, TCGA-BRCA); and predicting ER, PR and HER2 status
+  from H&E (BCNB, TCGA-BRCA).
 review_status: verified
 last_verified: 2026-11-28
 sources:

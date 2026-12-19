@@ -40,6 +40,10 @@ terms:
   note: The Zenodo record's licence field says MIT, which the README applies only to the repository code.
 official_url: https://github.com/basveeling/pcam
 primary_paper: pcam-paper
+derived_from:
+  dataset: camelyon16
+  source: pcam-readme
+  note: 327,680 balanced 96 x 96 patches extracted from the CAMELYON16 WSIs, preserving the train / test slide boundary.
 limitations:
   - value: Derived from CAMELYON16, not an independent cohort; results on PCam and on CAMELYON16 slides are not independent evidence.
     source: pcam-readme

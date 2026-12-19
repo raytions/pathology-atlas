@@ -124,6 +124,13 @@ export class Catalog {
   datasetsForTask = (taskId: string) => this.datasets.filter((d) => d.data.tasks.includes(taskId));
   tasksForDisease = (diseaseId: string) => this.tasks.filter((t) => t.data.diseases.includes(diseaseId));
   datasetsForDisease = (diseaseId: string) => this.datasets.filter((d) => d.data.diseases.includes(diseaseId));
+  derivedDatasets = (datasetId: string) => this.datasets.filter((d) => d.data.derived_from?.dataset === datasetId);
+  incomingMethodRelations = (methodId: string) =>
+    this.methods.flatMap((m) =>
+      m.data.related_methods
+        .filter((r) => r.method === methodId)
+        .map((r) => ({ method: m, relation: r.relation, source: r.source, note: r.note })),
+    );
 }
 
 /** Structured scale as "value unit" parts, in a fixed order. Never invents units. */

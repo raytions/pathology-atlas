@@ -10,7 +10,7 @@ category: foundation-model
 tasks: [roi-classification]
 organs: []
 input_granularity: [patch]
-output_granularity: [patch-embedding]
+output_granularity: [patch-embedding, text-embedding, zero-shot-label]
 year: 2023
 venue:
   value: Nature Medicine 29, 2307-2316 (2023)
