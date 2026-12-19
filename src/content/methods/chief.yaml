@@ -1,0 +1,87 @@
+id: chief
+title: CHIEF (Clinical Histopathology Imaging Evaluation Foundation)
+short_name: CHIEF
+summary: >-
+  A weakly supervised whole-slide foundation model trained on 60,530 WSIs across 19 anatomical
+  sites. It pairs a CTransPath tile encoder with an attention-based slide aggregator guided by
+  anatomical-site text prompts, producing reusable slide-level representations for cancer
+  detection, tumour-origin classification, molecular profiling and prognosis.
+category: foundation-model
+tasks: [wsi-classification, representation-learning]
+organs: []
+input_granularity: [patch, patch-features]
+output_granularity: [patch-embedding, slide-embedding, attention-map]
+year: 2024
+venue:
+  value: Nature 634, 970-978 (2024)
+  source: chief-paper
+primary_paper: chief-paper
+code:
+  url: https://github.com/hms-dbmi/CHIEF
+  license: AGPL-3.0
+  conditions: >-
+    The repository LICENSE file is GNU AGPL v3, while the README licence section states "GPLv3
+    License and is available for non-commercial academic purposes".
+  source: chief-repo
+weights:
+  availability: gated
+  url: https://drive.google.com/drive/folders/1uRv9A1HuTW5m_pJoyMzdN31bE1i-tDaV?usp=sharing
+  license: AGPL-3.0 (non-commercial academic terms in README)
+  conditions: >-
+    Checkpoints (CHIEF_CTransPath.pth and CHIEF_pretraining.pth) require requesting access on Google
+    Drive; the README also links Docker images at hub.docker.com/r/chiefcontainer/chief.
+  source: chief-repo
+datasets:
+  - dataset: cptac-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: cobra-preprint
+    note: >-
+      Third-party result, reported by the COBRA authors (Lenz et al., arXiv 2411.13623 v1 Table 2),
+      not from the CHIEF Nature paper: linear probing on CHIEF slide embeddings trained on TCGA and
+      tested externally on CPTAC NSCLC (LUAD vs LUSC), 5-fold mean AUC 94.7 ± 0.6%.
+  - dataset: cptac-lscc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: cobra-preprint
+    note: >-
+      Third-party result, reported by the COBRA authors (Lenz et al., arXiv 2411.13623 v1 Table 2),
+      not from the CHIEF Nature paper: linear probing on CHIEF slide embeddings trained on TCGA and
+      tested externally on CPTAC NSCLC (LUAD vs LUSC), 5-fold mean AUC 94.7 ± 0.6%.
+  - dataset: cptac-coad
+    use: evaluation
+    task: msi-status
+    evidence: cobra-preprint
+    note: >-
+      Third-party result, reported by the COBRA authors (Lenz et al., arXiv 2411.13623 v1 Table 2),
+      not from the CHIEF Nature paper: linear probing on CHIEF slide embeddings trained on TCGA-CRC
+      and tested externally on CPTAC-COAD MSI prediction, 5-fold mean AUC 70.5 ± 8.8%.
+related_methods:
+  - method: ctranspath
+    relation: uses-encoder
+    source: chief-repo
+    note: Uses a CTransPath-based patch encoder (CHIEF_CTransPath.pth) to extract tile features before slide-level aggregation.
+limitations:
+  - value: The Nature 2024 article full text was paywalled when checked on 2026-12-19, so own-paper per-dataset table numbers are not yet recorded; only third-party CPTAC benchmark rows from COBRA Table 2 are linked so far.
+    source: chief-paper
+  - value: Licence terms differ between the repository LICENSE file (AGPL-3.0) and the README wording (GPLv3, non-commercial academic purposes).
+    source: chief-repo
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: chief-paper
+    title: "Wang X., Zhao J., Marostica E. et al. A pathology foundation model for cancer diagnosis and prognosis prediction. Nature 634, 970-978 (2024)"
+    url: https://www.nature.com/articles/s41586-024-07894-z
+    kind: paper
+    accessed: 2026-12-19
+    note: Bibliographic details verified via Crossref and repository README; full text paywalled.
+  - key: chief-repo
+    title: hms-dbmi/CHIEF (GitHub)
+    url: https://github.com/hms-dbmi/CHIEF
+    kind: repository
+    accessed: 2026-12-19
+  - key: cobra-preprint
+    title: "Lenz T. et al. Unsupervised Foundation Model-Agnostic Slide-Level Representation Learning (arXiv 2411.13623 v1)"
+    url: https://arxiv.org/abs/2411.13623v1
+    kind: preprint
+    accessed: 2026-12-19

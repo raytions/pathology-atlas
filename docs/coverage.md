@@ -3,11 +3,11 @@
 Status: **inventory and rollout log, not primary verification.** This document began as a bounded
 2026-11-20 candidate scan (`main` at `e8c816c`, 30 deduplicated candidates) and tracks subsequent
 content batches at the bottom. Entries marked **published** below now live as `review_status: verified`
-files under `src/content/` (currently **7 organs, 11 diseases, 21 tasks, 31 datasets and 25 methods**);
+files under `src/content/` (currently **7 organs, 11 diseases, 21 tasks, 31 datasets and 35 methods**);
 unverified rows remain discovery notes only.
 
 - Initial snapshot date: 2026-11-20 (`main` at `e8c816c`, 30 deduplicated candidates)
-- Latest audit update: 2026-12-19 (7 organs · 11 diseases · 21 tasks · 31 datasets · 25 methods public)
+- Latest audit update: 2026-12-19 (7 organs · 11 diseases · 21 tasks · 31 datasets · 35 methods public)
 
 ## How to read this file
 

@@ -1,0 +1,83 @@
+id: lunit-dino
+title: Lunit-DINO
+short_name: Lunit-DINO
+summary: >-
+  Compact ViT-Small patch encoders (ViT-S/16 and ViT-S/8, 22M parameters, 384-dimensional
+  embeddings) trained with DINO self-supervision on 19 million patches extracted from public TCGA
+  slides as part of Lunit's CVPR 2023 SSL pathology benchmark (which also evaluated ResNet-50 with
+  Barlow Twins, MoCo v2 and SwAV).
+category: foundation-model
+tasks: [representation-learning, roi-classification]
+organs: []
+input_granularity: [patch]
+output_granularity: [patch-embedding]
+year: 2023
+venue:
+  value: CVPR 2023
+  source: lunit-paper
+primary_paper: lunit-paper
+code:
+  url: https://github.com/lunit-io/benchmark-ssl-pathology
+  license: Lunit, Inc. Public License (non-commercial)
+  conditions: Official repository LICENSE defines the custom Lunit, Inc. Public License for Benchmarking Self-supervised Learning on Diverse Pathology Datasets (non-commercial research).
+  source: lunit-repo
+weights:
+  availability: public
+  url: https://github.com/lunit-io/benchmark-ssl-pathology/releases/tag/pretrained-weights
+  license: Lunit, Inc. Public License (non-commercial)
+  conditions: Pretrained TCGA ViT-S/16, ViT-S/8 and ResNet-50 checkpoints download directly from GitHub Releases without an access request.
+  source: lunit-repo
+datasets:
+  - dataset: bach
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: lunit-preprint
+    note: >-
+      TCGA-pretrained ViT-S DINO evaluated on BACH (arXiv v2 Table 3, top-1 accuracy): DINO p=16
+      achieves 85.83% (linear) and 87.50% (fine-tune); DINO p=8 achieves 83.33% (linear) and 93.33%
+      (fine-tune).
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: lunit-preprint
+    note: >-
+      TCGA-pretrained ViT-S DINO on the NCT-CRC-HE-100K / CRC-VAL-HE-7K benchmark (arXiv v2 Table 3,
+      top-1 accuracy): DINO p=16 achieves 94.19% (linear) and 95.81% (fine-tune); DINO p=8 achieves
+      95.29% (linear) and 97.13% (fine-tune).
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: lunit-preprint
+    note: >-
+      TCGA-pretrained ViT-S DINO on PatchCamelyon (arXiv v2 Table 3, top-1 accuracy): DINO p=16
+      achieves 88.78% (linear) and 90.40% (fine-tune); DINO p=8 achieves 90.12% (linear) and 90.76%
+      (fine-tune).
+  - dataset: mhist
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: lunit-preprint
+    note: >-
+      TCGA-pretrained ViT-S DINO on MHIST (arXiv v2 Table 3, top-1 accuracy): DINO p=16 achieves
+      76.15% (linear) and 79.43% (fine-tune); DINO p=8 achieves 77.89% (linear) and 78.40%
+      (fine-tune).
+limitations:
+  - value: Only the 19M-patch TCGA-pretrained checkpoints are released; the combined TCGA + internal TULIP (32.6M patches) checkpoints from Table 5 are not public.
+    source: lunit-repo
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: lunit-paper
+    title: "Kang M. et al. Benchmarking Self-Supervised Learning on Diverse Pathology Datasets. CVPR 2023"
+    url: https://openaccess.thecvf.com/content/CVPR2023/html/Kang_Benchmarking_Self-Supervised_Learning_on_Diverse_Pathology_Datasets_CVPR_2023_paper.html
+    kind: paper
+    accessed: 2026-12-19
+  - key: lunit-preprint
+    title: "Kang M. et al. Benchmarking Self-Supervised Learning on Diverse Pathology Datasets (arXiv 2212.04690 v2)"
+    url: https://arxiv.org/abs/2212.04690v2
+    kind: preprint
+    accessed: 2026-12-19
+  - key: lunit-repo
+    title: lunit-io/benchmark-ssl-pathology (GitHub)
+    url: https://github.com/lunit-io/benchmark-ssl-pathology
+    kind: repository
+    accessed: 2026-12-19

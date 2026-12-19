@@ -1,0 +1,112 @@
+id: madeleine
+title: MADELEINE
+short_name: MADELEINE
+summary: >-
+  A slide-level representation learning model from Mahmood Lab trained by contrasting matched
+  multi-stain slides (H&E paired with immunohistochemistry or special stains from the same tissue
+  block) using InfoNCE and optimal transport over CONCH patch features. At test time it encodes a
+  single H&E slide into a 512-dimensional slide embedding for few-shot classification and retrieval.
+category: foundation-model
+tasks: [wsi-classification]
+organs: [breast, kidney]
+input_granularity: [patch-features]
+output_granularity: [slide-embedding]
+year: 2024
+venue:
+  value: ECCV 2024
+  source: madeleine-repo
+primary_paper: madeleine-preprint
+code:
+  url: https://github.com/mahmoodlab/MADELEINE
+  license: CC-BY-NC-ND 4.0
+  conditions: The repository LICENSE.md specifies Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International.
+  source: madeleine-repo
+weights:
+  availability: gated
+  url: https://huggingface.co/MahmoodLab/madeleine
+  license: MIT (Hugging Face card) / CC-BY-NC-ND 4.0 (GitHub repository)
+  conditions: >-
+    Gated on Hugging Face (auto-approved request). Note that the Hugging Face metadata lists MIT
+    while the GitHub repository LICENSE.md states CC-BY-NC-ND 4.0; check the active terms before
+    reuse. Requires CONCH patch features, which are gated separately.
+  source: madeleine-model-card
+datasets:
+  - dataset: tcga-brca
+    use: evaluation
+    task: breast-carcinoma-subtyping
+    evidence: madeleine-preprint
+    note: >-
+      Few-shot IDC vs ILC morphological subtyping on 1,041 primary TCGA-BRCA cases (831 IDC, 210
+      ILC) using frozen slide embeddings (Section 4.1, Fig. 2 and Supplementary Section 2; linear
+      probing and prototyping across k = 1, 5, 10, 25 shots per class over 10 random draws).
+  - dataset: tcga-brca
+    use: evaluation
+    task: breast-receptor-status
+    evidence: madeleine-preprint
+    note: >-
+      Few-shot binary ER (996 cases), PR (993 cases) and HER2 status prediction on TCGA-BRCA H&E
+      slides (Section 4.1, Fig. 2 and Supplementary Section 2; k = 25 shots shown in Fig. 2).
+  - dataset: bcnb
+    use: evaluation
+    task: breast-receptor-status
+    evidence: madeleine-preprint
+    note: >-
+      Few-shot binary ER, PR and HER2 status prediction on 1,058 BCNB H&E core-needle biopsy slides
+      (Section 4.1, Fig. 2; k = 25 shots per class over 10 runs).
+  - dataset: cptac-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: cobra-preprint
+    note: >-
+      Third-party result, reported by the COBRA authors (Lenz et al., arXiv 2411.13623 v1 Table 2),
+      not in the MADELEINE paper: linear probing on MADELEINE slide embeddings trained on TCGA and
+      tested externally on CPTAC NSCLC, 5-fold mean AUC 93.7 ± 0.3%.
+  - dataset: cptac-lscc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: cobra-preprint
+    note: >-
+      Third-party result, reported by the COBRA authors (Lenz et al., arXiv 2411.13623 v1 Table 2),
+      not in the MADELEINE paper: linear probing on MADELEINE slide embeddings trained on TCGA and
+      tested externally on CPTAC NSCLC, 5-fold mean AUC 93.7 ± 0.3%.
+  - dataset: cptac-coad
+    use: evaluation
+    task: msi-status
+    evidence: cobra-preprint
+    note: >-
+      Third-party result, reported by the COBRA authors (Lenz et al., arXiv 2411.13623 v1 Table 2),
+      not in the MADELEINE paper: linear probing on MADELEINE slide embeddings trained on TCGA-CRC
+      and tested externally on CPTAC-COAD MSI prediction, 5-fold mean AUC 67.6 ± 7.9%.
+related_methods:
+  - method: conch
+    relation: uses-encoder
+    source: madeleine-preprint
+    note: Uses CONCH as the frozen patch feature extractor because multi-stain pretraining spans H&E, IHC and special stains (Section 3 / p.4).
+limitations:
+  - value: Pretraining covers only breast (public ACROBAT, 4,211 WSIs) and kidney (in-house BWH transplant cohort), rather than pan-cancer archives.
+    source: madeleine-preprint
+  - value: Licence metadata conflicts between the Hugging Face card (MIT) and the GitHub repository LICENSE.md (CC-BY-NC-ND 4.0).
+    source: madeleine-model-card
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: madeleine-preprint
+    title: "Jaume G. et al. Multistain Pretraining for Slide Representation Learning in Pathology. ECCV 2024 (arXiv 2408.02859 v1)"
+    url: https://arxiv.org/abs/2408.02859v1
+    kind: paper
+    accessed: 2026-12-19
+  - key: madeleine-repo
+    title: mahmoodlab/MADELEINE (GitHub)
+    url: https://github.com/mahmoodlab/MADELEINE
+    kind: repository
+    accessed: 2026-12-19
+  - key: madeleine-model-card
+    title: MahmoodLab/madeleine model card (Hugging Face)
+    url: https://huggingface.co/MahmoodLab/madeleine
+    kind: model-card
+    accessed: 2026-12-19
+  - key: cobra-preprint
+    title: "Lenz T. et al. Unsupervised Foundation Model-Agnostic Slide-Level Representation Learning (arXiv 2411.13623 v1)"
+    url: https://arxiv.org/abs/2411.13623v1
+    kind: preprint
+    accessed: 2026-12-19

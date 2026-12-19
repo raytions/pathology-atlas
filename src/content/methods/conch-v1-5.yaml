@@ -1,0 +1,69 @@
+id: conch-v1-5
+title: CONCH v1.5
+short_name: CONCH v1.5
+summary: >-
+  An extended vision-language patch encoder from Mahmood Lab introduced with TITAN. Its ViT-L/16
+  vision tower is initialised from UNI and aligned with the CONCH text tower via CoCa on 1.26
+  million image-caption pairs at 448 x 448 resolution, producing 768-dimensional patch embeddings
+  used as the tile backbone for TITAN and THREADS.
+category: foundation-model
+tasks: [roi-classification, wsi-classification]
+organs: []
+input_granularity: [patch]
+output_granularity: [patch-embedding, text-embedding, zero-shot-label]
+year: 2025
+venue:
+  value: Nature Medicine 31, 3749-3761 (2025)
+  source: titan-paper
+primary_paper: titan-preprint
+code:
+  url: https://github.com/mahmoodlab/TITAN
+  license: CC-BY-NC-ND 4.0
+  conditions: Loaded through the Mahmood Lab TITAN / TRIDENT inference code under CC-BY-NC-ND 4.0 for non-commercial academic research.
+  source: titan-repo
+weights:
+  availability: gated
+  url: https://huggingface.co/MahmoodLab/TITAN
+  license: CC-BY-NC-ND 4.0
+  conditions: >-
+    Shipped inside the gated MahmoodLab/TITAN Hugging Face repository (request access with an
+    institutional primary email, individual registration, non-commercial academic use only, no
+    redistribution).
+  source: titan-model-card
+datasets: []
+related_methods:
+  - method: conch
+    relation: supersedes
+    source: titan-preprint
+    note: Extended version of CONCH trained at 448 x 448 resolution on 1.26M image-caption pairs with a ViT-L/16 vision backbone (vs ViT-B/16 in CONCH v1).
+  - method: uni
+    relation: related-to
+    source: titan-preprint
+    note: Vision backbone is initialised from UNI before 20 epochs of CoCa vision-language training (TITAN arXiv v1 Extended Data Table 100).
+limitations:
+  - value: Documented inside the TITAN publication rather than a standalone CONCH v1.5 paper, and distributed only through the gated MahmoodLab/TITAN repository under CC-BY-NC-ND 4.0.
+    source: titan-preprint
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: titan-paper
+    title: "Ding T. et al. A multimodal whole-slide foundation model for pathology. Nat Med 31, 3749-3761 (2025)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC12618242/
+    kind: paper
+    accessed: 2026-12-19
+  - key: titan-preprint
+    title: "Ding T. et al. Multimodal Whole Slide Foundation Model for Pathology (arXiv 2411.19666 v1)"
+    url: https://arxiv.org/abs/2411.19666v1
+    kind: preprint
+    accessed: 2026-12-19
+    note: Describes CONCH v1.5 architecture and hyperparameters in Methods (p.22, p.25) and Extended Data Table 100 (p.93).
+  - key: titan-model-card
+    title: MahmoodLab/TITAN model card (Hugging Face)
+    url: https://huggingface.co/MahmoodLab/TITAN
+    kind: model-card
+    accessed: 2026-12-19
+  - key: titan-repo
+    title: mahmoodlab/TITAN (GitHub)
+    url: https://github.com/mahmoodlab/TITAN
+    kind: repository
+    accessed: 2026-12-19

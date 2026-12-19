@@ -1,0 +1,72 @@
+id: kaiko
+title: Kaiko (TCGA DINOv2 Vision Transformers)
+short_name: Kaiko
+summary: >-
+  A suite of five DINOv2 Vision Transformer patch encoders (ViT-S/16, ViT-S/8, ViT-B/16, ViT-B/8 and
+  ViT-L/14) trained by kaiko.ai exclusively on public TCGA whole-slide images (~29,000 slides).
+  Released openly via PyTorch Hub alongside the eva evaluation framework as reproducible public-data
+  baselines for pathology representation learning.
+category: foundation-model
+tasks: [representation-learning, roi-classification, wsi-classification]
+organs: []
+input_granularity: [patch]
+output_granularity: [patch-embedding]
+year: 2024
+primary_paper: kaiko-preprint
+code:
+  url: https://github.com/kaiko-ai/towards_large_pathology_fms
+  license: Kaiko Non-Commercial Public License v1
+  conditions: Official repository LICENSE specifies the Kaiko Non-Commercial Public License Version 1 (May 2024); GitHub's detector reports NOASSERTION.
+  source: kaiko-repo
+weights:
+  availability: public
+  url: https://github.com/kaiko-ai/towards_large_pathology_fms
+  license: Kaiko Non-Commercial Public License v1
+  conditions: All five backbones (vits16, vits8, vitb16, vitb8, vitl14) load directly via torch.hub without an access request, under the Kaiko Non-Commercial Public License v1.
+  source: kaiko-repo
+datasets:
+  - dataset: bach
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: kaiko-repo
+    note: >-
+      README Table I (linear probing via eva, averaged balanced accuracy): ViT-L/14 0.870, ViT-B/8
+      0.865, ViT-S/8 0.834, ViT-B/16 0.810, ViT-S/16 0.797.
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: kaiko-repo
+    note: >-
+      README Table I ("CRC", linear probing via eva, averaged balanced accuracy; eva trains on
+      NCT-CRC-HE-100K and scores on CRC-VAL-HE-7K): ViT-B/16 0.960, ViT-B/8 0.956, ViT-S/8 0.946,
+      ViT-S/16 0.943, ViT-L/14 0.930.
+  - dataset: mhist
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: kaiko-repo
+    note: >-
+      README Table I (linear probing via eva, averaged balanced accuracy): ViT-S/8 0.832, ViT-S/16
+      0.828, ViT-B/16 0.826, ViT-B/8 0.809, ViT-L/14 0.809.
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: kaiko-repo
+    note: >-
+      README Table I (linear probing via eva, averaged balanced accuracy on PCam/test): ViT-B/8
+      0.921, ViT-B/16 0.898, ViT-L/14 0.898, ViT-S/16 0.893, ViT-S/8 0.887.
+limitations:
+  - value: Pretrained on TCGA as a whole (without an explicit per-project release table in the README), so downstream TCGA evaluations overlap with pretraining data; released under a custom non-commercial licence.
+    source: kaiko-repo
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: kaiko-preprint
+    title: "Abendroth N. et al. Towards Large-Scale Training of Pathology Foundation Models (arXiv 2404.15217 v1)"
+    url: https://arxiv.org/abs/2404.15217v1
+    kind: preprint
+    accessed: 2026-12-19
+  - key: kaiko-repo
+    title: kaiko-ai/towards_large_pathology_fms (GitHub)
+    url: https://github.com/kaiko-ai/towards_large_pathology_fms
+    kind: repository
+    accessed: 2026-12-19

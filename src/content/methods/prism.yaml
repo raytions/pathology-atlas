@@ -1,0 +1,100 @@
+id: prism
+title: PRISM (Pathology Report and Image Summarization Model)
+short_name: PRISM
+summary: >-
+  A multimodal generative slide-level foundation model from Paige and Microsoft Research. Built on
+  frozen Virchow tile embeddings with a Perceiver aggregator and BioGPT language decoder, it is
+  pretrained on MSKCC whole-slide images paired with clinical pathology reports to produce slide
+  embeddings, zero-shot predictions from text prompts and free-text clinical reports.
+category: foundation-model
+tasks: [wsi-classification]
+organs: []
+input_granularity: [patch-features]
+output_granularity: [slide-embedding, text-embedding, zero-shot-label, report-text]
+year: 2024
+primary_paper: prism-preprint
+weights:
+  availability: gated
+  url: https://huggingface.co/paige-ai/Prism
+  license: CC-BY-NC-ND 4.0
+  conditions: >-
+    Request access on Hugging Face and agree to the terms of use; the account's primary email must
+    match an institutional email, each user registers individually, and redistribution or commercial
+    monetisation of the model or derivatives trained on its outputs is prohibited without approval.
+    Requires Virchow tile embeddings (gated separately).
+  source: prism-model-card
+datasets:
+  - dataset: tcga-brca
+    use: evaluation
+    task: breast-carcinoma-subtyping
+    evidence: prism-preprint
+    note: >-
+      IDC vs ILC subtyping on TCGA-BRCA (out-of-distribution; TCGA was not in PRISM or Virchow
+      pretraining). arXiv v1 Table 1: zero-shot AUC 0.952, linear probe AUC 0.958, fine-tuned AUC
+      0.957 (versus 0.949 for a Perceiver trained from scratch on Virchow embeddings).
+  - dataset: tcga-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: prism-preprint
+    note: >-
+      LUAD vs LUSC subtyping on TCGA-NSCLC (out-of-distribution; TCGA was not in pretraining).
+      arXiv v1 Table 1: zero-shot AUC 0.975, linear probe AUC 0.983, fine-tuned AUC 0.978.
+  - dataset: tcga-lusc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: prism-preprint
+    note: >-
+      LUAD vs LUSC subtyping on TCGA-NSCLC (out-of-distribution; TCGA was not in pretraining).
+      arXiv v1 Table 1: zero-shot AUC 0.975, linear probe AUC 0.983, fine-tuned AUC 0.978.
+  - dataset: cptac-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: cobra-preprint
+    note: >-
+      Third-party result, reported by the COBRA authors (Lenz et al., arXiv 2411.13623 v1 Table 2),
+      not by Paige / Microsoft: linear probing on PRISM slide embeddings trained on TCGA and tested
+      externally on CPTAC NSCLC, 5-fold mean AUC 99.1 ± 0.1%.
+  - dataset: cptac-lscc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: cobra-preprint
+    note: >-
+      Third-party result, reported by the COBRA authors (Lenz et al., arXiv 2411.13623 v1 Table 2),
+      not by Paige / Microsoft: linear probing on PRISM slide embeddings trained on TCGA and tested
+      externally on CPTAC NSCLC, 5-fold mean AUC 99.1 ± 0.1%.
+  - dataset: cptac-coad
+    use: evaluation
+    task: msi-status
+    evidence: cobra-preprint
+    note: >-
+      Third-party result, reported by the COBRA authors (Lenz et al., arXiv 2411.13623 v1 Table 2),
+      not by Paige / Microsoft: linear probing on PRISM slide embeddings trained on TCGA-CRC and
+      tested externally on CPTAC-COAD MSI prediction, 5-fold mean AUC 67.5 ± 9.7%.
+related_methods:
+  - method: virchow
+    relation: uses-encoder
+    source: prism-preprint
+    note: Aggregates frozen Virchow tile embeddings into slide representations via a Perceiver module.
+limitations:
+  - value: Pretraining slides and pathology reports are proprietary MSKCC clinical collections and are not public; inference depends on gated Virchow tile embeddings.
+    source: prism-preprint
+  - value: Released under CC-BY-NC-ND 4.0 for non-commercial academic research only; clinical, diagnostic and commercial uses are excluded.
+    source: prism-model-card
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: prism-preprint
+    title: "Shaikovski G. et al. PRISM: A Multi-Modal Generative Foundation Model for Slide-Level Histopathology (arXiv 2405.10254 v1)"
+    url: https://arxiv.org/abs/2405.10254v1
+    kind: preprint
+    accessed: 2026-12-19
+  - key: prism-model-card
+    title: paige-ai/Prism model card (Hugging Face)
+    url: https://huggingface.co/paige-ai/Prism
+    kind: model-card
+    accessed: 2026-12-19
+  - key: cobra-preprint
+    title: "Lenz T. et al. Unsupervised Foundation Model-Agnostic Slide-Level Representation Learning (arXiv 2411.13623 v1)"
+    url: https://arxiv.org/abs/2411.13623v1
+    kind: preprint
+    accessed: 2026-12-19

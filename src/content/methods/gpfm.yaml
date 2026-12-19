@@ -1,0 +1,143 @@
+id: gpfm
+title: GPFM (Generalizable Pathology Foundation Model)
+short_name: GPFM
+summary: >-
+  A ViT-L/14 patch foundation model (307M parameters, 1024-dimensional embeddings) from HKUST Smart
+  Lab trained with Unified Knowledge Distillation: combining DINOv2 self-distillation with expert
+  knowledge distillation from UNI, CONCH and Phikon over 190 million patches from ~86,000 slides
+  across TCGA, GTEx, CPTAC and over 30 public cohorts.
+category: foundation-model
+tasks: [representation-learning, roi-classification, wsi-classification]
+organs: []
+input_granularity: [patch]
+output_granularity: [patch-embedding]
+year: 2025
+venue:
+  value: Nature Biomedical Engineering 10, 545-564 (2025)
+  source: gpfm-paper
+primary_paper: gpfm-paper
+code:
+  url: https://github.com/birkhoffkiki/GPFM
+  license: CC-BY-NC-ND 4.0
+  conditions: The repository LICENSE file is Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International; GitHub's detector reports NOASSERTION.
+  source: gpfm-repo
+weights:
+  availability: public
+  url: https://huggingface.co/majiabo/GPFM
+  license: MIT (Hugging Face card) / CC-BY-NC-ND 4.0 (GitHub repository)
+  conditions: >-
+    Open download on Hugging Face without an access request. Note that the Hugging Face card tags
+    MIT while the GitHub repository LICENSE file specifies CC-BY-NC-ND 4.0; confirm the applicable
+    terms before commercial use.
+  source: gpfm-model-card
+datasets:
+  - dataset: tcga-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: gpfm-preprint
+    note: WSI classification on TCGA-NSCLC (arXiv v1 Extended Data Table A3). Pretraining archive includes TCGA slides.
+  - dataset: tcga-lusc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: gpfm-preprint
+    note: WSI classification on TCGA-NSCLC (arXiv v1 Extended Data Table A3). Pretraining archive includes TCGA slides.
+  - dataset: cptac-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: gpfm-preprint
+    note: WSI classification on CPTAC-NSCLC (arXiv v1 Extended Data Table A4). Note that CPTAC collections are also part of the GPFM pretraining pool.
+  - dataset: cptac-lscc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: gpfm-preprint
+    note: WSI classification on CPTAC-NSCLC (arXiv v1 Extended Data Table A4). Note that CPTAC collections are also part of the GPFM pretraining pool.
+  - dataset: tcga-kirc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: gpfm-preprint
+    note: WSI classification on TCGA-RCC (arXiv v1 Extended Data Table A5). Pretraining archive includes TCGA slides.
+  - dataset: tcga-kirp
+    use: evaluation
+    task: rcc-subtyping
+    evidence: gpfm-preprint
+    note: WSI classification on TCGA-RCC (arXiv v1 Extended Data Table A5). Pretraining archive includes TCGA slides.
+  - dataset: tcga-kich
+    use: evaluation
+    task: rcc-subtyping
+    evidence: gpfm-preprint
+    note: WSI classification on TCGA-RCC (arXiv v1 Extended Data Table A5). Pretraining archive includes TCGA slides.
+  - dataset: tcga-brca
+    use: evaluation
+    task: breast-carcinoma-subtyping
+    evidence: gpfm-preprint
+    note: Lobular vs ductal carcinoma subtyping on TCGA-BRCA (arXiv v1 Extended Data Table A7). Pretraining archive includes TCGA slides.
+  - dataset: bracs
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: gpfm-preprint
+    note: Coarse-grained (3-class, Extended Data Table A8) and fine-grained (7-class, Extended Data Table A9) breast carcinoma subtyping on BRACS.
+  - dataset: panda
+    use: evaluation
+    task: gleason-grading
+    evidence: gpfm-preprint
+    note: Prostate cancer grade assessment on PANDA (arXiv v1 Extended Data Table A10).
+  - dataset: ebrains
+    use: evaluation
+    task: brain-tumour-subtyping
+    evidence: gpfm-preprint
+    note: Brain tumour subtyping on EBRAINS (arXiv v1 Extended Data Table A14).
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: gpfm-preprint
+    note: Patch-level colorectal tissue classification on CRC-100K (arXiv v1 Extended Data Table A21; AUC 0.995 noted in main text p.10).
+  - dataset: bach
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: gpfm-preprint
+    note: Patch-level breast cancer tissue classification on BACH (arXiv v1 Extended Data Table A23).
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: gpfm-preprint
+    note: Patch-level metastatic tissue classification on PCam (arXiv v1 Extended Data Table A29).
+related_methods:
+  - method: uni
+    relation: distilled-from
+    source: gpfm-preprint
+    note: One of the three expert teacher models (UNI, Phikon, CONCH) used in GPFM's Unified Knowledge Distillation (Section 4, p.17).
+  - method: conch
+    relation: distilled-from
+    source: gpfm-preprint
+    note: One of the three expert teacher models (UNI, Phikon, CONCH) used in GPFM's Unified Knowledge Distillation (Section 4, p.17).
+  - method: phikon
+    relation: distilled-from
+    source: gpfm-preprint
+    note: One of the three expert teacher models (UNI, Phikon, CONCH) used in GPFM's Unified Knowledge Distillation (Section 4, p.17).
+limitations:
+  - value: Pretraining includes TCGA, GTEx and CPTAC cohorts, creating overlap with downstream TCGA and CPTAC evaluations; additionally, distilling from CC-BY-NC-ND teachers (UNI, CONCH) and the GitHub CC-BY-NC-ND 4.0 licence conflict with the MIT tag on Hugging Face.
+    source: gpfm-preprint
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: gpfm-paper
+    title: "Ma J. et al. Towards a generalizable pathology foundation model via unified knowledge distillation. Nat Biomed Eng 10, 545-564 (2025)"
+    url: https://www.nature.com/articles/s41551-025-01488-4
+    kind: paper
+    accessed: 2026-12-19
+    note: Bibliographic metadata confirmed via Crossref; table locations come from the arXiv preprint below.
+  - key: gpfm-preprint
+    title: "Ma J. et al. Towards A Generalizable Pathology Foundation Model via Unified Knowledge Distillation (arXiv 2407.18449 v1)"
+    url: https://arxiv.org/abs/2407.18449v1
+    kind: preprint
+    accessed: 2026-12-19
+  - key: gpfm-repo
+    title: birkhoffkiki/GPFM (GitHub)
+    url: https://github.com/birkhoffkiki/GPFM
+    kind: repository
+    accessed: 2026-12-19
+  - key: gpfm-model-card
+    title: majiabo/GPFM model card (Hugging Face)
+    url: https://huggingface.co/majiabo/GPFM
+    kind: model-card
+    accessed: 2026-12-19

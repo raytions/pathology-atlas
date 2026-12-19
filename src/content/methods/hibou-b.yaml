@@ -1,0 +1,113 @@
+id: hibou-b
+title: Hibou-B
+short_name: Hibou-B
+summary: >-
+  A ViT-B/14 patch encoder (86M parameters, 768-dimensional embeddings) with register tokens from
+  HistAI, trained with DINOv2 on 512 million patches sampled from a proprietary collection of over
+  1 million multi-organ H&E and IHC whole-slide images. Released under Apache 2.0 as the compact
+  sibling of Hibou-L.
+category: foundation-model
+tasks: [representation-learning, roi-classification, wsi-classification]
+organs: []
+input_granularity: [patch]
+output_granularity: [patch-embedding]
+year: 2024
+primary_paper: hibou-preprint
+code:
+  url: https://github.com/HistAI/hibou
+  license: Apache 2.0
+  conditions: Apache 2.0 inference code and Hugging Face Transformers integration (requires trust_remote_code=True for register-token support).
+  source: hibou-repo
+weights:
+  availability: gated
+  url: https://huggingface.co/histai/hibou-b
+  license: Apache 2.0
+  conditions: Auto-approved access request on Hugging Face under Apache 2.0.
+  source: hibou-model-card
+datasets:
+  - dataset: crc-val-he-7k
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: hibou-preprint
+    note: >-
+      Linear probe on frozen features trained on NCT-CRC-HE-100K-NONORM and tested on the 7,180
+      CRC-VAL-HE-7K tiles (Section 4.1, Table 1): top-1 accuracy 0.955.
+  - dataset: pcam
+    use: evaluation
+    task: lymph-node-metastasis-detection
+    evidence: hibou-preprint
+    note: >-
+      Linear probe on frozen features (96 x 96 tiles upsampled to 224 x 224; Section 4.1, Table 1):
+      top-1 accuracy 0.946.
+  - dataset: mhist
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: hibou-preprint
+    note: >-
+      Linear probe on frozen features (Section 4.1, Table 1): top-1 accuracy 0.812.
+  - dataset: tcga-brca
+    use: evaluation
+    task: breast-carcinoma-subtyping
+    evidence: hibou-preprint
+    note: >-
+      IDC vs ILC on 963 TCGA-BRCA WSIs (767 IDC, 196 ILC), attention pooling on frozen patch
+      features, 80:10:10 split (Section 4.2, Table 2): test AUC 0.929.
+  - dataset: tcga-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: hibou-preprint
+    note: >-
+      LUAD vs LUSC on 973 TCGA-NSCLC WSIs (453 LUAD, 520 LUSC), attention pooling on frozen patch
+      features, 80:10:10 split (Section 4.2, Table 2): test AUC 0.952.
+  - dataset: tcga-lusc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: hibou-preprint
+    note: >-
+      LUAD vs LUSC on 973 TCGA-NSCLC WSIs (453 LUAD, 520 LUSC), attention pooling on frozen patch
+      features, 80:10:10 split (Section 4.2, Table 2): test AUC 0.952.
+  - dataset: tcga-kirc
+    use: evaluation
+    task: rcc-subtyping
+    evidence: hibou-preprint
+    note: >-
+      Three-class RCC subtyping on 927 TCGA WSIs (523 clear cell, 291 papillary, 113 chromophobe),
+      attention pooling on frozen patch features, 80:10:10 split (Section 4.2, Table 2): test AUC
+      0.993.
+  - dataset: tcga-kirp
+    use: evaluation
+    task: rcc-subtyping
+    evidence: hibou-preprint
+    note: >-
+      Three-class RCC subtyping on 927 TCGA WSIs (523 clear cell, 291 papillary, 113 chromophobe),
+      attention pooling on frozen patch features, 80:10:10 split (Section 4.2, Table 2): test AUC
+      0.993.
+  - dataset: tcga-kich
+    use: evaluation
+    task: rcc-subtyping
+    evidence: hibou-preprint
+    note: >-
+      Three-class RCC subtyping on 927 TCGA WSIs (523 clear cell, 291 papillary, 113 chromophobe),
+      attention pooling on frozen patch features, 80:10:10 split (Section 4.2, Table 2): test AUC
+      0.993.
+limitations:
+  - value: Pretraining slides (>1M WSIs) are proprietary HistAI data and are not public; described in a preprint without external slide-level test cohorts.
+    source: hibou-preprint
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: hibou-preprint
+    title: "Nechaev D., Pchelnikov A., Ivanova E. Hibou: A Family of Foundational Vision Transformers for Pathology (arXiv 2406.05074 v1)"
+    url: https://arxiv.org/abs/2406.05074v1
+    kind: preprint
+    accessed: 2026-12-19
+  - key: hibou-repo
+    title: HistAI/hibou (GitHub)
+    url: https://github.com/HistAI/hibou
+    kind: repository
+    accessed: 2026-12-19
+  - key: hibou-model-card
+    title: histai/hibou-b model card (Hugging Face)
+    url: https://huggingface.co/histai/hibou-b
+    kind: model-card
+    accessed: 2026-12-19

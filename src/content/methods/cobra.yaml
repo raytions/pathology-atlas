@@ -1,0 +1,134 @@
+id: cobra
+title: COBRA (COntrastive Biomarker Representation Alignment)
+short_name: COBRA
+summary: >-
+  An unsupervised, encoder-agnostic slide-level foundation model from Kather Lab built with two
+  Mamba-2 state-space layers and multi-head gated attention. Pretrained with MoCo-v3 across patch
+  embeddings from four foundation models (CTransPath, H-optimus-0, Virchow2 and Prov-GigaPath) on
+  3,048 public TCGA slides, it produces 768-dimensional slide embeddings from single or combined
+  patch encoders.
+category: foundation-model
+tasks: [wsi-classification, representation-learning]
+organs: []
+input_granularity: [patch-features]
+output_granularity: [slide-embedding, attention-map]
+year: 2025
+venue:
+  value: CVPR 2025
+  source: cobra-repo
+primary_paper: cobra-preprint
+code:
+  url: https://github.com/KatherLab/COBRA
+  license: GPL-3.0
+  conditions: Official training, feature extraction, cross-validation and heatmap code released under GPL-3.0.
+  source: cobra-repo
+weights:
+  availability: gated
+  url: https://huggingface.co/KatherLab/COBRA
+  license: GPL-3.0
+  conditions: Gated on Hugging Face (auto-approved request) under GPL-3.0.
+  source: cobra-model-card
+datasets:
+  - dataset: tcga-brca
+    use: pretraining
+    evidence: cobra-preprint
+    note: Part of the 3,048-WSI TCGA pretraining cohort (1,112 TCGA-BRCA WSIs; Section 4.1).
+  - dataset: tcga-coad
+    use: pretraining
+    evidence: cobra-preprint
+    note: Part of the 3,048-WSI TCGA pretraining cohort ("TCGA-CRC", 566 WSIs pooled across colon and rectum; Section 4.1).
+  - dataset: tcga-read
+    use: pretraining
+    evidence: cobra-preprint
+    note: Part of the 3,048-WSI TCGA pretraining cohort ("TCGA-CRC", 566 WSIs pooled across colon and rectum; Section 4.1).
+  - dataset: tcga-luad
+    use: pretraining
+    evidence: cobra-preprint
+    note: Part of the 3,048-WSI TCGA pretraining cohort (524 TCGA-LUAD WSIs; Section 4.1).
+  - dataset: tcga-lusc
+    use: pretraining
+    evidence: cobra-preprint
+    note: Part of the 3,048-WSI TCGA pretraining cohort (496 TCGA-LUSC WSIs; Section 4.1).
+  - dataset: tcga-stad
+    use: pretraining
+    evidence: cobra-preprint
+    note: Part of the 3,048-WSI TCGA pretraining cohort (350 TCGA-STAD WSIs; Section 4.1).
+  - dataset: tcga-luad
+    use: fine-tuning
+    task: nsclc-subtyping
+    evidence: cobra-preprint
+    note: Training cohort for downstream linear classifiers on frozen COBRA slide embeddings, evaluated externally on CPTAC (Section 4.1, Table 2).
+  - dataset: tcga-lusc
+    use: fine-tuning
+    task: nsclc-subtyping
+    evidence: cobra-preprint
+    note: Training cohort for downstream linear classifiers on frozen COBRA slide embeddings, evaluated externally on CPTAC (Section 4.1, Table 2).
+  - dataset: cptac-luad
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: cobra-preprint
+    note: >-
+      External test on CPTAC NSCLC (498 CPTAC-LUAD + 478 CPTAC-LSCC WSIs) with TCGA-trained linear
+      heads on frozen COBRA slide embeddings. arXiv v1 Table 2 (5-fold mean ± std): AUC 98.6 ± 0.2%.
+  - dataset: cptac-lscc
+    use: evaluation
+    task: nsclc-subtyping
+    evidence: cobra-preprint
+    note: >-
+      External test on CPTAC NSCLC (498 CPTAC-LUAD + 478 CPTAC-LSCC WSIs) with TCGA-trained linear
+      heads on frozen COBRA slide embeddings. arXiv v1 Table 2 (5-fold mean ± std): AUC 98.6 ± 0.2%.
+  - dataset: tcga-coad
+    use: fine-tuning
+    task: msi-status
+    evidence: cobra-preprint
+    note: Training cohort ("TCGA-CRC") for downstream MSI linear classifiers tested externally on CPTAC-COAD (Section 4.1, Table 2).
+  - dataset: tcga-read
+    use: fine-tuning
+    task: msi-status
+    evidence: cobra-preprint
+    note: Training cohort ("TCGA-CRC") for downstream MSI linear classifiers tested externally on CPTAC-COAD (Section 4.1, Table 2).
+  - dataset: cptac-coad
+    use: evaluation
+    task: msi-status
+    evidence: cobra-preprint
+    note: >-
+      External test on 233 CPTAC-COAD WSIs with TCGA-CRC-trained linear heads on frozen COBRA slide
+      embeddings. arXiv v1 Table 2 (5-fold mean ± std): AUC 88.4 ± 0.3%.
+related_methods:
+  - method: ctranspath
+    relation: uses-encoder
+    source: cobra-preprint
+    note: One of the four patch encoders whose embeddings are aligned during COBRA pretraining.
+  - method: h-optimus-0
+    relation: uses-encoder
+    source: cobra-preprint
+    note: One of the four patch encoders whose embeddings are aligned during COBRA pretraining.
+  - method: virchow2
+    relation: uses-encoder
+    source: cobra-preprint
+    note: One of the four patch encoders whose embeddings are aligned during COBRA pretraining.
+  - method: prov-gigapath
+    relation: uses-encoder
+    source: cobra-preprint
+    note: One of the four patch encoders whose embeddings are aligned during COBRA pretraining.
+limitations:
+  - value: Pretraining uses 3,048 slides from five TCGA cancer types only; best reported performance uses multi-FM weighting across all four underlying patch encoders, adding feature-extraction cost.
+    source: cobra-preprint
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: cobra-preprint
+    title: "Lenz T. et al. Unsupervised Foundation Model-Agnostic Slide-Level Representation Learning. CVPR 2025 (arXiv 2411.13623 v1)"
+    url: https://arxiv.org/abs/2411.13623v1
+    kind: paper
+    accessed: 2026-12-19
+  - key: cobra-repo
+    title: KatherLab/COBRA (GitHub)
+    url: https://github.com/KatherLab/COBRA
+    kind: repository
+    accessed: 2026-12-19
+  - key: cobra-model-card
+    title: KatherLab/COBRA model card (Hugging Face)
+    url: https://huggingface.co/KatherLab/COBRA
+    kind: model-card
+    accessed: 2026-12-19
