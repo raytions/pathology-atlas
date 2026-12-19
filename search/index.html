@@ -1,0 +1,217 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Search every organ, disease, task, dataset and method in Pathology Atlas by name, alias, licence, modality or summary."><meta name="theme-color" content="#f6f3ec"><link rel="icon" type="image/svg+xml" href="/pathology-atlas/favicon.svg"><title>Search · Pathology Atlas</title><link rel="stylesheet" href="/pathology-atlas/_astro/Base.DqXeGQTX.css"></head><body class="flex min-h-screen flex-col"><span id="new-tab-note" hidden>Opens in a new tab</span><a href="#main" class="sr-only z-50 bg-ink px-4 py-2 text-paper focus:not-sr-only focus:fixed focus:left-3 focus:top-3">Skip to content</a><header class="border-b border-rule"><div class="wrap flex flex-col gap-3 py-4 md:flex-row md:items-center md:justify-between"><a href="/pathology-atlas/" class="group inline-flex items-center gap-3 text-ink no-underline" aria-label="Pathology Atlas, home"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="15" r="13.5" fill="none" stroke="currentColor" stroke-width="1"></circle><circle cx="15" cy="15" r="6.5" fill="none" stroke="var(--color-eosin)" stroke-width="1"></circle><circle cx="10" cy="10" r="2" fill="var(--color-hema)"></circle><circle cx="20.5" cy="11.5" r="1.6" fill="var(--color-hema)"></circle><circle cx="12.5" cy="21" r="1.8" fill="var(--color-hema)"></circle><circle cx="21" cy="19.5" r="1.2" fill="var(--color-hema)"></circle></svg><span class="font-serif text-xl tracking-tight group-hover:text-eosin">Pathology Atlas</span></a><nav aria-label="Primary"><ul class="-mx-1 flex flex-wrap text-[0.86rem] sm:-mx-2 sm:gap-x-1 sm:gap-y-1 sm:text-[0.95rem]"><li><a href="/pathology-atlas/organs/" class="block whitespace-nowrap rounded-sm px-1 py-1.5 no-underline sm:px-2 text-ink-2 hover:text-hema">Organs</a></li><li><a href="/pathology-atlas/tasks/" class="block whitespace-nowrap rounded-sm px-1 py-1.5 no-underline sm:px-2 text-ink-2 hover:text-hema">Tasks</a></li><li><a href="/pathology-atlas/datasets/" class="block whitespace-nowrap rounded-sm px-1 py-1.5 no-underline sm:px-2 text-ink-2 hover:text-hema">Datasets</a></li><li><a href="/pathology-atlas/methods/" class="block whitespace-nowrap rounded-sm px-1 py-1.5 no-underline sm:px-2 text-ink-2 hover:text-hema"><span class="sm:hidden">Methods</span><span class="hidden sm:inline">Methods &amp; Models</span></a></li><li><a href="/pathology-atlas/compare/" class="block whitespace-nowrap rounded-sm px-1 py-1.5 no-underline sm:px-2 text-ink-2 hover:text-hema">Compare</a></li><li><a href="/pathology-atlas/graph/" class="block whitespace-nowrap rounded-sm px-1 py-1.5 no-underline sm:px-2 text-ink-2 hover:text-hema">Graph</a></li><li><a href="/pathology-atlas/search/" aria-current="page" class="block whitespace-nowrap rounded-sm px-1 py-1.5 no-underline sm:px-2 text-ink underline decoration-eosin decoration-2 underline-offset-[6px]">Search</a></li><li><a href="/pathology-atlas/about/" class="block whitespace-nowrap rounded-sm px-1 py-1.5 no-underline sm:px-2 text-ink-2 hover:text-hema">About</a></li></ul></nav></div></header><main id="main" class="flex-1" tabindex="-1"><section class="wrap pt-10"><p class="eyebrow">Catalogue search</p><h1 class="mt-2 text-4xl md:text-5xl">Search the atlas</h1><p class="mt-3 max-w-2xl text-ink-2">Instant client-side search over all 125 verified entries (organs, diseases, tasks, datasets and methods), including aliases, licences, venues and data units. The underlying machine-readable index is also available at <a href="/pathology-atlas/catalog.json"><code>catalog.json</code></a>.</p><div class="mt-7 border border-rule bg-card p-5"><label for="atlas-search-input" class="field-label block">Query</label><div class="mt-2 flex flex-col gap-3 sm:flex-row"><input id="atlas-search-input" type="search" autocomplete="off" placeholder="Search e.g. Apache 2.0, PanNuke, CONCH, melanoma, slide embedding, CC0..." class="w-full border border-rule-strong bg-paper px-3.5 py-2.5 text-base text-ink placeholder:text-ink-3 focus:border-hema focus:outline-none" autofocus><button id="atlas-search-clear" type="button" class="cursor-pointer border border-rule bg-paper px-4 py-2 text-sm text-ink-2 hover:border-hema hover:text-hema">Clear</button></div><div class="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Filter by entry type"><button type="button" data-kind="all" aria-pressed="true" class="kind-btn cursor-pointer border px-2.5 py-1 text-xs transition-colors border-hema bg-hema text-paper">All</button><button type="button" data-kind="method" aria-pressed="false" class="kind-btn cursor-pointer border px-2.5 py-1 text-xs transition-colors border-rule bg-paper text-ink-2 hover:border-hema">Methods (35)</button><button type="button" data-kind="dataset" aria-pressed="false" class="kind-btn cursor-pointer border px-2.5 py-1 text-xs transition-colors border-rule bg-paper text-ink-2 hover:border-hema">Datasets (41)</button><button type="button" data-kind="task" aria-pressed="false" class="kind-btn cursor-pointer border px-2.5 py-1 text-xs transition-colors border-rule bg-paper text-ink-2 hover:border-hema">Tasks (27)</button><button type="button" data-kind="organ" aria-pressed="false" class="kind-btn cursor-pointer border px-2.5 py-1 text-xs transition-colors border-rule bg-paper text-ink-2 hover:border-hema">Organs (9)</button><button type="button" data-kind="disease" aria-pressed="false" class="kind-btn cursor-pointer border px-2.5 py-1 text-xs transition-colors border-rule bg-paper text-ink-2 hover:border-hema">Diseases (13)</button></div><p class="mt-3 text-xs text-ink-3">Try:<button type="button" class="example-q cursor-pointer underline decoration-rule hover:text-hema" data-q="Apache 2.0">Apache 2.0</button> · <button type="button" class="example-q cursor-pointer underline decoration-rule hover:text-hema" data-q="PanNuke">PanNuke</button> · <button type="button" class="example-q cursor-pointer underline decoration-rule hover:text-hema" data-q="CONCH">CONCH</button> · <button type="button" class="example-q cursor-pointer underline decoration-rule hover:text-hema" data-q="survival">survival</button> · <button type="button" class="example-q cursor-pointer underline decoration-rule hover:text-hema" data-q="CC0">CC0</button> · <button type="button" class="example-q cursor-pointer underline decoration-rule hover:text-hema" data-q="melanoma">melanoma</button> · <button type="button" class="example-q cursor-pointer underline decoration-rule hover:text-hema" data-q="slide embedding">slide embedding</button> · <button type="button" class="example-q cursor-pointer underline decoration-rule hover:text-hema" data-q="TCGA">TCGA</button></p></div><div class="mt-6 flex items-baseline justify-between gap-2"><p id="search-status" class="text-sm text-ink-2" aria-live="polite">Loading index…</p></div><ul id="search-results" class="mt-4 divide-y divide-rule border-t border-rule"></ul></section></main><footer class="mt-20 border-t border-rule"><div class="wrap grid gap-6 py-8 text-sm text-ink-2 md:grid-cols-2"><p class="max-w-sm"><span class="font-serif text-base text-ink">Pathology Atlas</span><br>A small, source-checked index for computational pathology research. Summaries are original; facts link to their sources.</p><p class="md:text-right"><a href="/pathology-atlas/about/#editorial-policy">Editorial policy</a><span aria-hidden="true"> · </span><a href="/pathology-atlas/catalog.json">JSON catalogue</a><span aria-hidden="true"> · </span><a href="https://github.com/raytions/pathology-atlas/issues/new?template=fact-error.yml" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">Report an error</a><br><span class="text-xs text-ink-3">Content CC BY 4.0 · Code MIT · Press <kbd class="border border-rule px-1 font-mono text-[0.7rem]">/</kbd> to search</span></p></div></footer><script>(function(){const searchHref = "/pathology-atlas/search/";
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+        const t = e.target;
+        if (t instanceof HTMLElement && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        e.preventDefault();
+        const input = document.getElementById('atlas-search-input');
+        if (input instanceof HTMLInputElement) input.focus();
+        else window.location.href = searchHref;
+      });
+    })();</script></body></html><script>(function(){const catalogUrl = "/pathology-atlas/catalog.json";
+
+  const input = document.getElementById('atlas-search-input');
+  const clearBtn = document.getElementById('atlas-search-clear');
+  const statusEl = document.getElementById('search-status');
+  const listEl = document.getElementById('search-results');
+  const kindBtns = Array.from(document.querySelectorAll('.kind-btn'));
+
+  let activeKind = 'all';
+  let docs = [];
+
+  const KIND_LABELS = {
+    method: 'Method / Model',
+    dataset: 'Dataset',
+    task: 'Task',
+    organ: 'Organ',
+    disease: 'Disease',
+  };
+
+  function esc(s) {
+    return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function buildDocs(data) {
+    const out = [];
+    for (const m of data.methods || []) {
+      const meta = [m.category_label, m.year, m.weights_availability, m.weights_license || m.code_license].filter(Boolean).join(' · ');
+      out.push({
+        kind: 'method',
+        id: m.id,
+        title: m.short_name || m.title,
+        subtitle: m.title !== m.short_name ? m.title : '',
+        summary: m.summary,
+        href: m.href,
+        meta,
+        haystack: [
+          m.id, m.title, m.short_name, m.summary, m.category_label, m.venue, m.year,
+          m.code_license, m.weights_license, m.weights_availability,
+          ...(m.input_granularity || []), ...(m.output_granularity || []), ...(m.tasks || []),
+          ...(m.datasets || []).map((r) => r.dataset),
+        ].filter(Boolean).join(' ').toLowerCase(),
+      });
+    }
+    for (const d of data.datasets || []) {
+      const meta = [...(d.data_units || []), d.access_method, d.license].filter(Boolean).join(' · ');
+      out.push({
+        kind: 'dataset',
+        id: d.id,
+        title: d.title,
+        subtitle: (d.aliases || []).join(' · '),
+        summary: d.summary,
+        href: d.href,
+        meta,
+        haystack: [
+          d.id, d.title, ...(d.aliases || []), d.summary, d.access_method, d.license,
+          ...(d.organs || []), ...(d.diseases || []), ...(d.tasks || []),
+          ...(d.stains || []), ...(d.data_units || []), ...(d.annotation_granularity || []),
+          d.derived_from,
+        ].filter(Boolean).join(' ').toLowerCase(),
+      });
+    }
+    for (const t of data.tasks || []) {
+      out.push({
+        kind: 'task',
+        id: t.id,
+        title: t.title,
+        subtitle: t.scope === 'general' ? 'Task family' : 'Clinical task',
+        summary: t.summary,
+        href: t.href,
+        meta: (t.organs || []).join(', '),
+        haystack: [t.id, t.title, t.scope, t.prediction_target, t.summary, ...(t.organs || []), ...(t.diseases || []), ...(t.broader || [])].filter(Boolean).join(' ').toLowerCase(),
+      });
+    }
+    for (const o of data.organs || []) {
+      out.push({
+        kind: 'organ',
+        id: o.id,
+        title: o.title,
+        subtitle: o.tagline || '',
+        summary: o.summary,
+        href: o.href,
+        meta: 'Organ topic',
+        haystack: [o.id, o.title, o.tagline, o.summary].filter(Boolean).join(' ').toLowerCase(),
+      });
+    }
+    for (const dis of data.diseases || []) {
+      out.push({
+        kind: 'disease',
+        id: dis.id,
+        title: dis.title,
+        subtitle: (dis.synonyms || []).join(' · '),
+        summary: dis.summary,
+        href: dis.href,
+        meta: (dis.organs || []).join(', '),
+        haystack: [dis.id, dis.title, ...(dis.synonyms || []), dis.summary, ...(dis.organs || [])].filter(Boolean).join(' ').toLowerCase(),
+      });
+    }
+    return out;
+  }
+
+  function scoreDoc(doc, tokens) {
+    if (!tokens.length) return 1;
+    let score = 0;
+    const titleLow = doc.title.toLowerCase();
+    const idLow = doc.id.toLowerCase();
+    const subLow = doc.subtitle.toLowerCase();
+    for (const tok of tokens) {
+      if (!doc.haystack.includes(tok)) return 0;
+      if (idLow === tok || titleLow === tok) score += 20;
+      else if (titleLow.startsWith(tok) || idLow.startsWith(tok)) score += 12;
+      else if (titleLow.includes(tok) || subLow.includes(tok)) score += 6;
+      else score += 2;
+    }
+    return score;
+  }
+
+  function syncUrl(q) {
+    const params = new URLSearchParams();
+    if (q) params.set('q', q);
+    if (activeKind !== 'all') params.set('kind', activeKind);
+    const qs = params.toString();
+    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+  }
+
+  function render() {
+    const raw = (input?.value || '').trim();
+    const tokens = raw.toLowerCase().split(/\s+/).filter(Boolean);
+    syncUrl(raw);
+
+    const hits = [];
+    for (const doc of docs) {
+      if (activeKind !== 'all' && doc.kind !== activeKind) continue;
+      const sc = scoreDoc(doc, tokens);
+      if (sc > 0) hits.push({ doc, sc });
+    }
+    hits.sort((a, b) => b.sc - a.sc || a.doc.title.localeCompare(b.doc.title));
+
+    if (statusEl) {
+      statusEl.textContent = tokens.length
+        ? `${hits.length} result${hits.length === 1 ? '' : 's'} for “${raw}”`
+        : `Showing all ${hits.length} entries${activeKind !== 'all' ? ` in ${KIND_LABELS[activeKind]}` : ''}`;
+    }
+
+    if (!listEl) return;
+    if (!hits.length) {
+      listEl.innerHTML = `<li class="py-8 text-sm text-ink-2">No matching entries. Try broader terms (for example an organ name, licence like <code>CC0</code> or <code>Apache 2.0</code>, or a task name).</li>`;
+      return;
+    }
+
+    listEl.innerHTML = hits.slice(0, 120).map(({ doc }) => `
+      <li class="py-4">
+        <div class="flex flex-wrap items-baseline justify-between gap-2">
+          <a href="${esc(doc.href)}" class="font-serif text-xl text-ink hover:text-hema">${esc(doc.title)}</a>
+          <span class="font-mono text-[0.7rem] uppercase tracking-wider text-ink-3">${esc(KIND_LABELS[doc.kind])}</span>
+        </div>
+        ${doc.subtitle ? `<p class="mt-0.5 text-xs text-ink-3">${esc(doc.subtitle)}</p>` : ''}
+        <p class="mt-1.5 max-w-3xl text-sm text-ink-2">${esc(doc.summary)}</p>
+        ${doc.meta ? `<p class="mt-1.5 text-xs text-ink-3">${esc(doc.meta)}</p>` : ''}
+      </li>
+    `).join('');
+  }
+
+  function setKind(k) {
+    activeKind = k;
+    kindBtns.forEach((b) => {
+      const on = b.dataset.kind === k;
+      b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      b.className = on
+        ? 'kind-btn cursor-pointer border border-hema bg-hema px-2.5 py-1 text-xs text-paper transition-colors'
+        : 'kind-btn cursor-pointer border border-rule bg-paper px-2.5 py-1 text-xs text-ink-2 transition-colors hover:border-hema';
+    });
+    render();
+  }
+
+  kindBtns.forEach((b) => b.addEventListener('click', () => setKind(b.dataset.kind || 'all')));
+  document.querySelectorAll('.example-q').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      if (input) {
+        input.value = btn.dataset.q || '';
+        input.focus();
+      }
+      render();
+    });
+  });
+  input?.addEventListener('input', render);
+  clearBtn?.addEventListener('click', () => {
+    if (input) input.value = '';
+    setKind('all');
+    input?.focus();
+  });
+
+  const params = new URLSearchParams(location.search);
+  if (params.get('q') && input) input.value = params.get('q');
+  const initKind = params.get('kind');
+  if (initKind && KIND_LABELS[initKind]) activeKind = initKind;
+
+  fetch(catalogUrl)
+    .then((r) => r.json())
+    .then((data) => {
+      docs = buildDocs(data);
+      setKind(activeKind);
+    })
+    .catch(() => {
+      if (statusEl) statusEl.textContent = 'Could not load catalog.json.';
+    });
+})();</script>

@@ -1,0 +1,5358 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-19",
+  "counts": {
+    "organs": 9,
+    "diseases": 13,
+    "tasks": 27,
+    "datasets": 41,
+    "methods": 35
+  },
+  "organs": [
+    {
+      "id": "brain",
+      "title": "Brain",
+      "tagline": "Many-class brain tumour subtyping on EBRAINS, and IDH status from TCGA to EBRAINS.",
+      "summary": "Brain enters the atlas through two slide-level tasks: classifying a tumour into one of many WHO types on the EBRAINS Digital Brain Tumour Atlas, and predicting IDH mutation in diffuse glioma, usually trained on TCGA-GBM and TCGA-LGG and tested on EBRAINS.",
+      "href": "/pathology-atlas/organs/brain/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "breast",
+      "title": "Breast",
+      "tagline": "Lymph-node metastasis, lesion and carcinoma subtyping, and receptor status from H&E.",
+      "summary": "Breast is covered through four task lines: detecting metastases in lymph nodes (CAMELYON16, CAMELYON17, PCam, Camelyon17-WILDS) or predicting nodal status from the primary biopsy (BCNB); subtyping lesions and carcinomas (BRACS, BACH, TCGA-BRCA); and predicting ER, PR and HER2 status from H&E (BCNB, TCGA-BRCA).",
+      "href": "/pathology-atlas/organs/breast/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "colorectum",
+      "title": "Colorectum",
+      "tagline": "Tissue typing and polyp classification on patches, and MSI prediction on whole slides.",
+      "summary": "Colorectal pathology enters the atlas through two patch-level tasks and one slide-level biomarker task. Tissue-type classification uses NCT-CRC-HE-100K and CRC-VAL-HE-7K, released together as a training set and a test set from different patients; polyp classification uses MHIST; and slide-level MSI prediction trains on TCGA-COAD and TCGA-READ and tests on PAIP 2020 or CPTAC-COAD.",
+      "href": "/pathology-atlas/organs/colorectum/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "kidney",
+      "title": "Kidney",
+      "tagline": "Three-way renal cell carcinoma subtyping on the TCGA kidney projects.",
+      "summary": "Kidney enters the atlas through renal cell carcinoma subtyping: clear cell, papillary and chromophobe, one TCGA project each. It is the usual multi-class companion to lung subtyping in slide-classification papers.",
+      "href": "/pathology-atlas/organs/kidney/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "liver",
+      "title": "Liver",
+      "tagline": "Hepatocellular carcinoma prognosis on TCGA-LIHC and pan-cancer nuclear benchmarks.",
+      "summary": "Liver enters the atlas through hepatocellular carcinoma prognosis on TCGA-LIHC and pan-cancer nuclear instance segmentation in PanNuke. Public liver cohorts are widely included in pan-cancer pretraining corpora, so checking pretraining overlap is essential before reading cross-validation scores.",
+      "href": "/pathology-atlas/organs/liver/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "lung",
+      "title": "Lung",
+      "tagline": "LUAD vs LUSC subtyping on TCGA diagnostic slides, with CPTAC as the usual external test.",
+      "summary": "Lung enters the atlas through non-small cell lung cancer subtyping. Papers train on the TCGA-LUAD and TCGA-LUSC diagnostic slides and, when they test externally, use the CPTAC lung collections, so the same four public cohorts recur across slide classifiers and pathology encoders.",
+      "href": "/pathology-atlas/organs/lung/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "prostate",
+      "title": "Prostate",
+      "tagline": "Biopsy grading under the Gleason / ISUP system, with one large public benchmark.",
+      "summary": "Computational work on the prostate centres on needle biopsies and the Gleason grading system. PANDA is a large public benchmark whose labels are slide-level grades, so grading on it is a weakly supervised slide-level task.",
+      "href": "/pathology-atlas/organs/prostate/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "skin",
+      "title": "Skin",
+      "tagline": "Cutaneous melanoma prognosis on TCGA-SKCM and pan-cancer cellular benchmarks.",
+      "summary": "Skin enters the atlas through cutaneous melanoma survival prediction on TCGA-SKCM alongside pan-cancer nuclear instance segmentation in PanNuke. Unlike clear-cut subtype classifiers, prognostic tasks on melanoma slides test whether representations capture tumour-infiltrating lymphocytes, growth pattern and cytologic atypia.",
+      "href": "/pathology-atlas/organs/skin/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "stomach",
+      "title": "Stomach",
+      "tagline": "MSI prediction on TCGA gastric adenocarcinoma, alongside colorectal cancer.",
+      "summary": "Stomach enters the atlas through microsatellite instability prediction on TCGA-STAD, the gastric counterpart of the colorectal MSI benchmarks.",
+      "href": "/pathology-atlas/organs/stomach/",
+      "last_verified": "2026-11-30"
+    }
+  ],
+  "diseases": [
+    {
+      "id": "cns-tumours",
+      "title": "Brain and CNS tumours",
+      "synonyms": [
+        "Brain tumours",
+        "Central nervous system tumours"
+      ],
+      "organs": [
+        "brain"
+      ],
+      "summary": "The wide family of primary tumours of the brain and its coverings, from diffuse gliomas and meningiomas to rare embryonal and mesenchymal tumours. The WHO classification lists well over a hundred types, many of them rare, which makes them a natural many-class benchmark.",
+      "href": "/pathology-atlas/diseases/cns-tumours/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "breast-cancer-nodal-metastasis",
+      "title": "Breast cancer lymph-node metastasis",
+      "synonyms": [
+        "Sentinel lymph node metastasis",
+        "SLN metastasis"
+      ],
+      "organs": [
+        "breast"
+      ],
+      "summary": "Spread of breast cancer to the axillary lymph nodes, assessed first in the sentinel nodes and categorised by the size of the largest deposit (macro-metastasis, micro-metastasis, isolated tumour cells). Together with the number and location of involved nodes, it determines the pN stage.",
+      "href": "/pathology-atlas/diseases/breast-cancer-nodal-metastasis/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "breast-lesions",
+      "title": "Breast lesions (benign, atypical, malignant)",
+      "synonyms": [
+        "Breast carcinoma subtypes",
+        "Breast lesion spectrum"
+      ],
+      "organs": [
+        "breast"
+      ],
+      "summary": "The diagnostic spectrum of breast tissue lesions, from normal and benign changes through atypical (pre-cancerous) lesions to in-situ and invasive carcinoma. Some of these categories, notably the atypical lesions, are hard to tell apart on H&E.",
+      "href": "/pathology-atlas/diseases/breast-lesions/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "colorectal-cancer",
+      "title": "Colorectal cancer",
+      "synonyms": [
+        "Colorectal adenocarcinoma",
+        "CRC"
+      ],
+      "organs": [
+        "colorectum"
+      ],
+      "summary": "Cancer of the colon or rectum. In computational pathology it is studied at patch level (tissue composition) as well as at slide level, for example to predict outcome.",
+      "href": "/pathology-atlas/diseases/colorectal-cancer/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "colorectal-polyps",
+      "title": "Colorectal polyps",
+      "synonyms": [],
+      "organs": [
+        "colorectum"
+      ],
+      "summary": "Growths in the lining of the colon or rectum, removed in large numbers at colonoscopy. Some are harmless, while others are precursors of cancer. Telling a benign hyperplastic polyp from a sessile serrated adenoma matters because the latter calls for earlier follow-up, and pathologists often disagree on it.",
+      "href": "/pathology-atlas/diseases/colorectal-polyps/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "cutaneous-melanoma",
+      "title": "Cutaneous melanoma",
+      "synonyms": [
+        "Skin cutaneous melanoma",
+        "SKCM",
+        "Malignant melanoma of skin"
+      ],
+      "organs": [
+        "skin"
+      ],
+      "summary": "A malignant neoplasm arising from melanocytes of the skin. In computational pathology, TCGA-SKCM diagnostic slides are used extensively for prognostic modelling, immune-microenvironment analysis and pan-cancer representation pretraining.",
+      "href": "/pathology-atlas/diseases/cutaneous-melanoma/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "diffuse-glioma",
+      "title": "Diffuse glioma",
+      "synonyms": [
+        "Glioblastoma",
+        "Lower-grade glioma",
+        "GBM",
+        "LGG"
+      ],
+      "organs": [
+        "brain"
+      ],
+      "summary": "Infiltrating gliomas of the brain, from lower-grade astrocytomas and oligodendrogliomas to glioblastoma. Molecular markers, above all IDH mutation, separate groups with very different outcomes and now enter the diagnosis alongside histology.",
+      "href": "/pathology-atlas/diseases/diffuse-glioma/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "gastric-cancer",
+      "title": "Gastric cancer",
+      "synonyms": [
+        "Stomach adenocarcinoma",
+        "Gastric adenocarcinoma",
+        "STAD"
+      ],
+      "organs": [
+        "stomach"
+      ],
+      "summary": "Adenocarcinoma of the stomach. TCGA divided it into four molecular subtypes, one of them defined by microsatellite instability, which is why gastric cancer appears next to colorectal cancer in MSI prediction benchmarks.",
+      "href": "/pathology-atlas/diseases/gastric-cancer/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "hepatocellular-carcinoma",
+      "title": "Hepatocellular carcinoma",
+      "synonyms": [
+        "HCC",
+        "Liver hepatocellular carcinoma",
+        "LIHC"
+      ],
+      "organs": [
+        "liver"
+      ],
+      "summary": "The most common primary liver cancer, arising from hepatocytes often in the setting of chronic hepatitis or cirrhosis. Whole-slide benchmarks centre on TCGA-LIHC for pan-cancer pretraining, tumour grading and survival prediction.",
+      "href": "/pathology-atlas/diseases/hepatocellular-carcinoma/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "invasive-breast-carcinoma",
+      "title": "Invasive breast carcinoma",
+      "synonyms": [
+        "Invasive breast cancer",
+        "IDC",
+        "ILC"
+      ],
+      "organs": [
+        "breast"
+      ],
+      "summary": "Breast cancer that has invaded beyond the duct or lobule. Invasive ductal (no special type) and invasive lobular carcinoma are the main histological types, and oestrogen receptor, progesterone receptor and HER2 status, measured by immunohistochemistry, guide treatment.",
+      "href": "/pathology-atlas/diseases/invasive-breast-carcinoma/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "non-small-cell-lung-cancer",
+      "title": "Non-small cell lung cancer",
+      "synonyms": [
+        "NSCLC"
+      ],
+      "organs": [
+        "lung"
+      ],
+      "summary": "The group of lung carcinomas that includes adenocarcinoma and squamous cell carcinoma, its two most common histological subtypes. The subtypes differ in morphology and in their molecular alterations, and the subtype is reported from the H&E slide.",
+      "href": "/pathology-atlas/diseases/non-small-cell-lung-cancer/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "prostate-adenocarcinoma",
+      "title": "Prostate adenocarcinoma",
+      "synonyms": [
+        "Prostate cancer",
+        "Acinar adenocarcinoma of the prostate"
+      ],
+      "organs": [
+        "prostate"
+      ],
+      "summary": "The common form of prostate cancer and the target of Gleason grading. The PANDA challenge, the largest public benchmark here, focused on acinar adenocarcinoma in biopsies.",
+      "href": "/pathology-atlas/diseases/prostate-adenocarcinoma/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "renal-cell-carcinoma",
+      "title": "Renal cell carcinoma",
+      "synonyms": [
+        "RCC"
+      ],
+      "organs": [
+        "kidney"
+      ],
+      "summary": "Carcinoma of the kidney arising from the renal tubules. Clear cell, papillary and chromophobe carcinoma are its most common histological subtypes; they differ in morphology and genetics, and TCGA profiled each in a separate project.",
+      "href": "/pathology-atlas/diseases/renal-cell-carcinoma/",
+      "last_verified": "2026-11-28"
+    }
+  ],
+  "tasks": [
+    {
+      "id": "aln-metastasis-prediction",
+      "title": "Axillary node status from biopsy",
+      "scope": "specific",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-cancer-nodal-metastasis"
+      ],
+      "broader": [
+        "wsi-classification"
+      ],
+      "prediction_target": "Axillary lymph-node status (e.g. N0 vs N+) predicted from the primary-tumour core-needle biopsy.",
+      "summary": "Predicting whether a breast cancer has already spread to the axillary nodes by looking only at the primary tumour. Unlike lymph-node metastasis detection, the nodes themselves are never imaged, so the model infers a clinical outcome rather than finding visible tumour.",
+      "href": "/pathology-atlas/tasks/aln-metastasis-prediction/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "brain-tumour-subtyping",
+      "title": "Brain tumour subtyping",
+      "scope": "specific",
+      "organs": [
+        "brain"
+      ],
+      "diseases": [
+        "cns-tumours"
+      ],
+      "broader": [
+        "wsi-classification"
+      ],
+      "prediction_target": "Diagnostic class of a brain tumour slide, usually from a coarse (12-class) or fine (30-class) label set derived from EBRAINS.",
+      "summary": "Assigning a brain tumour slide to one of many diagnostic classes. The common benchmark keeps the EBRAINS classes with at least 30 slides (30 fine classes, grouped into 12 coarse ones), which makes it one of the hardest many-class slide tasks in use.",
+      "href": "/pathology-atlas/tasks/brain-tumour-subtyping/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "breast-lesion-subtyping",
+      "title": "Breast lesion subtyping",
+      "scope": "specific",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-lesions"
+      ],
+      "broader": [
+        "wsi-classification",
+        "roi-classification"
+      ],
+      "prediction_target": "Lesion type (benign / atypical / malignant) or one of seven finer subtypes.",
+      "summary": "Classifying breast tissue into lesion categories at slide or region level. Coarse and fine-grained label sets are both in use, so check which one a reported number refers to.",
+      "href": "/pathology-atlas/tasks/breast-lesion-subtyping/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "breast-receptor-status",
+      "title": "Breast receptor status prediction",
+      "scope": "specific",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "invasive-breast-carcinoma"
+      ],
+      "broader": [
+        "wsi-classification"
+      ],
+      "prediction_target": "ER, PR or HER2 status (positive / negative) per slide, predicted from H&E; each receptor is a separate binary task.",
+      "summary": "Predicting the immunohistochemistry result for a hormone receptor or HER2 from the H&E slide alone. Labels come from routine IHC, so papers differ in how they handle equivocal HER2 cases; check which receptor and which label rule a reported number refers to.",
+      "href": "/pathology-atlas/tasks/breast-receptor-status/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "colonic-nucleus-segmentation",
+      "title": "Colonic nucleus segmentation & classification",
+      "scope": "specific",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer"
+      ],
+      "broader": [
+        "nucleus-instance-segmentation"
+      ],
+      "prediction_target": "Per-nucleus instance masks and six-class colon cell labels (epithelial, lymphocyte, plasma, neutrophil, eosinophil, connective).",
+      "summary": "Large-scale instance segmentation and six-class typing of colonic nuclei on H&E tissue regions, separating epithelial, connective and four inflammatory cell types. Multi-class panoptic quality is strongly sensitive to rare granulocyte classes (neutrophils and eosinophils).",
+      "href": "/pathology-atlas/tasks/colonic-nucleus-segmentation/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "colorectal-polyp-classification",
+      "title": "Colorectal polyp classification",
+      "scope": "specific",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-polyps"
+      ],
+      "broader": [
+        "roi-classification"
+      ],
+      "prediction_target": "The predominant histological pattern of a patch from a colorectal polyp, hyperplastic polyp (HP) versus sessile serrated adenoma (SSA).",
+      "summary": "A binary patch-level task on polyp tissue, separate from nine-class tissue typing of cancer resections: the labels describe a polyp type, not a tissue component, and reference labels are themselves uncertain because pathologists disagree on many images.",
+      "href": "/pathology-atlas/tasks/colorectal-polyp-classification/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "colorectal-tissue-classification",
+      "title": "Colorectal tissue classification",
+      "scope": "specific",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer"
+      ],
+      "broader": [
+        "roi-classification"
+      ],
+      "prediction_target": "One of nine tissue classes per patch (adipose, background, debris, lymphocytes, mucus, smooth muscle, normal colon mucosa, cancer-associated stroma, colorectal adenocarcinoma epithelium).",
+      "summary": "Assigning a tissue type to each small H&E patch from colorectal cancer specimens. It is a region-level task often used as a quick probe of image encoders, and as a building block for measuring tissue composition across a slide.",
+      "href": "/pathology-atlas/tasks/colorectal-tissue-classification/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "gleason-grading",
+      "title": "Gleason grading",
+      "scope": "specific",
+      "organs": [
+        "prostate"
+      ],
+      "diseases": [
+        "prostate-adenocarcinoma"
+      ],
+      "broader": [
+        "wsi-classification"
+      ],
+      "prediction_target": "ISUP grade group (0 = benign, 1-5) per biopsy, optionally the Gleason score.",
+      "summary": "Assigning a Gleason score or ISUP grade group to prostate tissue from its glandular architecture. In public benchmarks the unit is usually one needle biopsy, labelled at slide level, and agreement is measured with quadratically weighted Cohen's kappa.",
+      "href": "/pathology-atlas/tasks/gleason-grading/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "gleason-pattern-classification",
+      "title": "Gleason pattern classification",
+      "scope": "specific",
+      "organs": [
+        "prostate"
+      ],
+      "diseases": [
+        "prostate-adenocarcinoma"
+      ],
+      "broader": [
+        "roi-classification"
+      ],
+      "prediction_target": "Gleason pattern of a tissue patch (non-cancerous, 3, 4 or 5); in SICAPv2 the majority grade of the patch mask.",
+      "summary": "Labelling small prostate tissue patches by their Gleason pattern rather than grading a whole biopsy. It is a region-level task with its own label set and metrics, so results on it are not results on biopsy-level Gleason grading.",
+      "href": "/pathology-atlas/tasks/gleason-pattern-classification/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "glioma-idh-status",
+      "title": "Glioma IDH status prediction",
+      "scope": "specific",
+      "organs": [
+        "brain"
+      ],
+      "diseases": [
+        "diffuse-glioma"
+      ],
+      "broader": [
+        "wsi-classification"
+      ],
+      "prediction_target": "IDH mutation status (mutant vs wild type) per glioma slide, predicted from H&E.",
+      "summary": "Predicting a key molecular marker of diffuse glioma from the H&E slide. The usual protocol trains on TCGA glioblastoma and lower-grade glioma slides and tests on the IDH-annotated part of EBRAINS.",
+      "href": "/pathology-atlas/tasks/glioma-idh-status/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "breast-carcinoma-subtyping",
+      "title": "IDC vs ILC subtyping",
+      "scope": "specific",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "invasive-breast-carcinoma"
+      ],
+      "broader": [
+        "wsi-classification"
+      ],
+      "prediction_target": "Invasive ductal vs invasive lobular carcinoma, one label per slide.",
+      "summary": "Telling the two main histological types of invasive breast carcinoma apart on a diagnostic slide. Built from TCGA-BRCA, it is the breast counterpart of NSCLC and RCC subtyping in slide-classification benchmarks, with lobular cases the minority class.",
+      "href": "/pathology-atlas/tasks/breast-carcinoma-subtyping/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "liver-tumour-segmentation",
+      "title": "Liver cancer (HCC) segmentation",
+      "scope": "specific",
+      "organs": [
+        "liver"
+      ],
+      "diseases": [
+        "hepatocellular-carcinoma"
+      ],
+      "broader": [
+        "tissue-segmentation"
+      ],
+      "prediction_target": "Whole-slide binary pixel masks for whole tumour area and viable tumour cell nests in hepatocellular carcinoma resections.",
+      "summary": "Segmenting whole tumour extent and viable tumour nests on H&E hepatocellular carcinoma whole-slide images, and estimating viable tumour burden (ratio of viable to whole tumour area), benchmarked by the MICCAI PAIP 2019 challenge.",
+      "href": "/pathology-atlas/tasks/liver-tumour-segmentation/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "liver-cancer-survival-prediction",
+      "title": "Liver cancer survival prediction",
+      "scope": "specific",
+      "organs": [
+        "liver"
+      ],
+      "diseases": [
+        "hepatocellular-carcinoma"
+      ],
+      "broader": [
+        "survival-prediction"
+      ],
+      "prediction_target": "Patient-level survival risk score on hepatocellular carcinoma WSIs, evaluated with Harrell's C-index.",
+      "summary": "Estimating survival outcome from H&E whole-slide images of hepatocellular carcinoma, centred on the TCGA-LIHC cohort. C-index estimates vary across fold splits and clinical endpoints (overall versus disease-specific survival).",
+      "href": "/pathology-atlas/tasks/liver-cancer-survival-prediction/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "lymph-node-metastasis-detection",
+      "title": "Lymph-node metastasis detection",
+      "scope": "specific",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-cancer-nodal-metastasis"
+      ],
+      "broader": [
+        "wsi-classification",
+        "roi-classification"
+      ],
+      "prediction_target": "Presence of metastasis per slide, per patch (PCam) or per lesion.",
+      "summary": "Finding tumour deposits in sentinel lymph node sections. Benchmarks score it either per slide (is there a metastasis?) or per lesion (where is each one?), and the two settings need different annotations.",
+      "href": "/pathology-atlas/tasks/lymph-node-metastasis-detection/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "melanoma-nucleus-tissue-segmentation",
+      "title": "Melanoma nuclei & tissue segmentation",
+      "scope": "specific",
+      "organs": [
+        "skin"
+      ],
+      "diseases": [
+        "cutaneous-melanoma"
+      ],
+      "broader": [
+        "nucleus-instance-segmentation",
+        "tissue-segmentation"
+      ],
+      "prediction_target": "Joint pixel-level tissue compartment masks and per-nucleus instance segmentation / cell-type classification on melanoma H&E ROIs.",
+      "summary": "Simultaneous segmentation of tissue compartments and immune / tumour cell nuclei in primary and metastatic cutaneous melanoma H&E regions, enabling quantitative immune-microenvironment profiling as benchmarked by the PUMA dataset and challenge.",
+      "href": "/pathology-atlas/tasks/melanoma-nucleus-tissue-segmentation/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "melanoma-survival-prediction",
+      "title": "Melanoma survival prediction",
+      "scope": "specific",
+      "organs": [
+        "skin"
+      ],
+      "diseases": [
+        "cutaneous-melanoma"
+      ],
+      "broader": [
+        "survival-prediction"
+      ],
+      "prediction_target": "Patient-level survival risk score on cutaneous melanoma WSIs, evaluated with Harrell's C-index.",
+      "summary": "Estimating patient survival risk from H&E slides of cutaneous melanoma, most commonly evaluated by cross-validation on TCGA-SKCM. Because TCGA-SKCM contains both primary and metastatic specimens, compare case filtering and pretraining overlap alongside C-index values.",
+      "href": "/pathology-atlas/tasks/melanoma-survival-prediction/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "msi-status",
+      "title": "MSI status prediction",
+      "scope": "specific",
+      "organs": [
+        "colorectum",
+        "stomach"
+      ],
+      "diseases": [
+        "colorectal-cancer",
+        "gastric-cancer"
+      ],
+      "broader": [
+        "wsi-classification"
+      ],
+      "prediction_target": "Microsatellite instability (MSI-high vs microsatellite stable) per slide or patient, predicted from H&E.",
+      "summary": "Predicting from the H&E slide whether a colorectal or gastric tumour is microsatellite unstable, a status otherwise measured by PCR or immunohistochemistry and used to select patients for immunotherapy. Labels for TCGA come from molecular calls rather than routine tests, so check which label source a result uses.",
+      "href": "/pathology-atlas/tasks/msi-status/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "nsclc-subtyping",
+      "title": "NSCLC subtyping",
+      "scope": "specific",
+      "organs": [
+        "lung"
+      ],
+      "diseases": [
+        "non-small-cell-lung-cancer"
+      ],
+      "broader": [
+        "wsi-classification"
+      ],
+      "prediction_target": "Lung adenocarcinoma vs lung squamous cell carcinoma, one label per slide.",
+      "summary": "Telling the two main non-small cell lung cancer subtypes apart on a diagnostic slide. With TCGA-LUAD and TCGA-LUSC as the usual source of slides, it became the standard binary benchmark for weakly supervised slide classifiers and slide-level probes of pathology encoders.",
+      "href": "/pathology-atlas/tasks/nsclc-subtyping/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "nucleus-instance-segmentation",
+      "title": "Nucleus instance segmentation & classification",
+      "scope": "general",
+      "organs": [],
+      "diseases": [],
+      "broader": [],
+      "prediction_target": "Per-nucleus instance masks (separating touching or overlapping nuclei) paired with cell-type labels.",
+      "summary": "Dense cell-level analysis on H&E histology: every individual nucleus in a tile or region is segmented as a distinct instance and assigned a cell type (such as neoplastic, epithelial, inflammatory or connective). Evaluated primarily with binary and multi-class panoptic quality (bPQ and mPQ) rather than slide-level AUC.",
+      "href": "/pathology-atlas/tasks/nucleus-instance-segmentation/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "pan-cancer-nucleus-segmentation",
+      "title": "Pan-cancer nucleus segmentation & classification",
+      "scope": "specific",
+      "organs": [
+        "breast",
+        "colorectum",
+        "kidney",
+        "liver",
+        "lung",
+        "prostate",
+        "skin",
+        "stomach"
+      ],
+      "diseases": [],
+      "broader": [
+        "nucleus-instance-segmentation"
+      ],
+      "prediction_target": "Per-nucleus instance masks and five-class cell labels (neoplastic, non-neoplastic epithelial, inflammatory, connective, dead) across multiple tissue types.",
+      "summary": "Simultaneous segmentation and five-class typing of cell nuclei across diverse organs on H&E patches, led by the 19-tissue PanNuke benchmark. Models are judged by panoptic quality averaged across tissue types so performance on rare organs and small dead nuclei is not hidden by majority classes.",
+      "href": "/pathology-atlas/tasks/pan-cancer-nucleus-segmentation/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "pn-staging",
+      "title": "Patient-level pN staging",
+      "scope": "specific",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-cancer-nodal-metastasis"
+      ],
+      "broader": [
+        "wsi-classification"
+      ],
+      "prediction_target": "pN stage per patient, aggregated from slide-level metastasis categories.",
+      "summary": "Combining slide-level findings (none, isolated tumour cells, micro- or macro-metastasis) across several lymph nodes into a patient-level pathological N stage. CAMELYON17 included it to assess automated pN staging.",
+      "href": "/pathology-atlas/tasks/pn-staging/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "rcc-subtyping",
+      "title": "RCC subtyping",
+      "scope": "specific",
+      "organs": [
+        "kidney"
+      ],
+      "diseases": [
+        "renal-cell-carcinoma"
+      ],
+      "broader": [
+        "wsi-classification"
+      ],
+      "prediction_target": "Clear cell vs papillary vs chromophobe renal cell carcinoma, one label per slide.",
+      "summary": "Classifying a renal cell carcinoma slide into its three most common subtypes. Built from the TCGA kidney projects (KIRC, KIRP, KICH), it is the usual multi-class counterpart to NSCLC subtyping in slide-classification papers, with a strongly imbalanced class distribution.",
+      "href": "/pathology-atlas/tasks/rcc-subtyping/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "roi-classification",
+      "title": "ROI / patch classification",
+      "scope": "general",
+      "organs": [],
+      "diseases": [],
+      "broader": [],
+      "prediction_target": "One label per region of interest or tile.",
+      "summary": "Classifying fixed regions cut from slides rather than whole slides. Common as a linear-probe benchmark for pretrained encoders, and as the region-level track of datasets such as BRACS.",
+      "href": "/pathology-atlas/tasks/roi-classification/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "representation-learning",
+      "title": "Self-supervised representation learning",
+      "scope": "general",
+      "organs": [],
+      "diseases": [],
+      "broader": [],
+      "prediction_target": "A reusable feature vector per patch, used by downstream heads.",
+      "summary": "Pretraining an image encoder on unlabelled histology so its patch features can feed many downstream tasks. Encoders are judged by how well light-weight heads perform on top of them.",
+      "href": "/pathology-atlas/tasks/representation-learning/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "survival-prediction",
+      "title": "Survival & prognosis prediction",
+      "scope": "general",
+      "organs": [],
+      "diseases": [],
+      "broader": [],
+      "prediction_target": "Patient-level time-to-event risk score (overall or disease-specific survival) from H&E whole-slide images, typically scored with Harrell's concordance index (C-index).",
+      "summary": "Predicting patient survival outcomes directly from histology slides under right-censored follow-up (commonly via Cox proportional hazards or discrete-time negative log-likelihood heads on frozen patch or slide embeddings). Unlike classification tasks, scores depend heavily on follow-up censoring, cohort composition and whether the encoder was pretrained on the evaluated TCGA cohort.",
+      "href": "/pathology-atlas/tasks/survival-prediction/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "tissue-segmentation",
+      "title": "Tissue & tumour region segmentation",
+      "scope": "general",
+      "organs": [],
+      "diseases": [],
+      "broader": [],
+      "prediction_target": "Pixel- or region-level semantic masks delineating tumour, viable tumour or tissue compartments on H&E tiles and whole-slide images.",
+      "summary": "Dense semantic segmentation of anatomical tissue compartments or tumour extent on H&E histology (distinct from individual nucleus instance segmentation). Evaluated with Dice, Jaccard / IoU or challenge-specific tumour-burden metrics.",
+      "href": "/pathology-atlas/tasks/tissue-segmentation/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "wsi-classification",
+      "title": "Weakly supervised slide classification",
+      "scope": "general",
+      "organs": [],
+      "diseases": [],
+      "broader": [],
+      "prediction_target": "One label per whole-slide image (or per patient), learned from slide-level labels.",
+      "summary": "The task family behind most slide-level benchmarks: a gigapixel slide is tiled into patches, patch features are aggregated, and only the slide label supervises training. Metastasis detection and cancer subtyping, the applications in the cited paper, are instances of it.",
+      "href": "/pathology-atlas/tasks/wsi-classification/",
+      "last_verified": "2026-11-20"
+    }
+  ],
+  "datasets": [
+    {
+      "id": "bach",
+      "title": "BACH",
+      "aliases": [
+        "ICIAR 2018 Grand Challenge on Breast Cancer Histology images"
+      ],
+      "summary": "The ICIAR 2018 breast histology challenge. Part A is a balanced set of high-resolution microscopy images labelled normal, benign, in situ or invasive carcinoma; Part B is a small set of whole slides with region annotations of the same classes. Part A is a common four-class probe for pathology encoders.",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-lesions"
+      ],
+      "tasks": [
+        "breast-lesion-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "ROI image",
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "ROI label",
+        "Region mask"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": 40,
+        "rois": 500,
+        "patches": null,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Open download",
+      "license": "CC BY-NC-ND 4.0",
+      "derived_from": null,
+      "official_url": "https://iciar2018-challenge.grand-challenge.org/",
+      "href": "/pathology-atlas/datasets/bach/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "bcnb",
+      "title": "BCNB",
+      "aliases": [
+        "Early Breast Cancer Core-Needle Biopsy WSI dataset",
+        "BALNMP"
+      ],
+      "summary": "Core-needle biopsy slides of early breast cancer, one per patient, released with the patient's axillary lymph-node status and routine pathology labels (ER, PR, HER2, Ki67, grade, molecular subtype). It is the public benchmark for predicting nodal spread and receptor status from the primary-tumour biopsy.",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "invasive-breast-carcinoma",
+        "breast-cancer-nodal-metastasis"
+      ],
+      "tasks": [
+        "aln-metastasis-prediction",
+        "breast-receptor-status"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Patient label",
+        "Lesion contours"
+      ],
+      "scale": {
+        "patients": 1058,
+        "slides": 1058,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Registration required",
+      "license": "Custom non-commercial terms (not a Creative Commons licence).",
+      "derived_from": null,
+      "official_url": "https://bupt-ai-cz.github.io/BCNB/",
+      "href": "/pathology-atlas/datasets/bcnb/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "bracs",
+      "title": "BRACS",
+      "aliases": [
+        "BReAst Carcinoma Subtyping"
+      ],
+      "summary": "Breast lesion WSIs and extracted regions labelled by consensus of three pathologists across benign, atypical and malignant categories. Ships with patient-level train / validation / test splits at both slide and region level.",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-lesions"
+      ],
+      "tasks": [
+        "breast-lesion-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI",
+        "ROI image"
+      ],
+      "annotation_granularity": [
+        "Slide label",
+        "ROI label"
+      ],
+      "scale": {
+        "patients": 189,
+        "slides": 547,
+        "rois": 4539,
+        "patches": null,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Registration required",
+      "license": "CC0 (as stated in the dataset paper)",
+      "derived_from": null,
+      "official_url": "https://www.bracs.icar.cnr.it/",
+      "href": "/pathology-atlas/datasets/bracs/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "breakhis",
+      "title": "BreakHis (Breast Cancer Histopathological Database)",
+      "aliases": [
+        "BreaKHis",
+        "BreaKHis v1.0"
+      ],
+      "summary": "A multi-magnification H&E breast tumour image dataset from 82 patients collected at P&D Laboratory in Brazil, containing 7,909 microscopic images (700 x 460 px) across four magnifications (40x, 100x, 200x, 400x) and eight histological subtypes (four benign, four malignant). Standard public benchmark for breast lesion classification.",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-lesions",
+        "invasive-breast-carcinoma"
+      ],
+      "tasks": [
+        "breast-lesion-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "ROI image"
+      ],
+      "annotation_granularity": [
+        "ROI label"
+      ],
+      "scale": {
+        "patients": 82,
+        "slides": null,
+        "rois": 7909,
+        "patches": null,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Open download",
+      "license": "CC BY 4.0",
+      "derived_from": null,
+      "official_url": "https://web.inf.ufpr.br/vri/databases/breast-cancer-histopathological-database-breakhis/",
+      "href": "/pathology-atlas/datasets/breakhis/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "camelyon16",
+      "title": "CAMELYON16",
+      "aliases": [
+        "Cancer Metastases in Lymph Nodes Challenge 2016"
+      ],
+      "summary": "Sentinel lymph node WSIs from two Dutch hospitals with exhaustive metastasis contours, built for the first WSI challenge in computational pathology. Small, well annotated and still the default sanity check for slide-level metastasis detection.",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-cancer-nodal-metastasis"
+      ],
+      "tasks": [
+        "lymph-node-metastasis-detection"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label",
+        "Lesion contours"
+      ],
+      "scale": {
+        "patients": 399,
+        "slides": 399,
+        "rois": null,
+        "patches": null,
+        "centers": 2,
+        "storage": null
+      },
+      "access_method": "Open download",
+      "license": "CC0",
+      "derived_from": null,
+      "official_url": "https://registry.opendata.aws/camelyon/",
+      "href": "/pathology-atlas/datasets/camelyon16/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "camelyon17",
+      "title": "CAMELYON17",
+      "aliases": [
+        "Cancer Metastases in Lymph Nodes Challenge 2017"
+      ],
+      "summary": "A five-centre extension of CAMELYON16 that moves from single slides to patients: slides are grouped into artificial patients and scored by pN stage. Useful for testing robustness across centres and scanners.",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-cancer-nodal-metastasis"
+      ],
+      "tasks": [
+        "lymph-node-metastasis-detection",
+        "pn-staging"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label",
+        "Patient label",
+        "Lesion contours"
+      ],
+      "scale": {
+        "patients": 200,
+        "slides": 1000,
+        "rois": null,
+        "patches": null,
+        "centers": 5,
+        "storage": "About 2.95 TB for the combined CAMELYON16 + CAMELYON17 release (1,399 WSIs)."
+      },
+      "access_method": "Open download",
+      "license": "CC0",
+      "derived_from": null,
+      "official_url": "https://registry.opendata.aws/camelyon/",
+      "href": "/pathology-atlas/datasets/camelyon17/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "camelyon17-wilds",
+      "title": "Camelyon17-WILDS",
+      "aliases": [
+        "CAMELYON17-WILDS",
+        "C17-WILDS"
+      ],
+      "summary": "A 455,954-patch domain-generalisation benchmark derived from the 50 lesion-annotated training slides of CAMELYON17 (10 slides from each of five hospitals). Each 96 x 96 patch carries a binary tumour label and its hospital ID, with training, OOD validation and OOD test splits separated by hospital so stain and scanner shift across centres is tested directly.",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-cancer-nodal-metastasis"
+      ],
+      "tasks": [
+        "lymph-node-metastasis-detection"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "Patch"
+      ],
+      "annotation_granularity": [
+        "Patch label"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": 50,
+        "rois": null,
+        "patches": 455954,
+        "centers": 5,
+        "storage": "10.66 GB compressed (camelyon17_v1.0.tar.gz)"
+      },
+      "access_method": "Open download",
+      "license": "CC0",
+      "derived_from": "camelyon17",
+      "official_url": "https://wilds.stanford.edu/datasets/#camelyon17",
+      "href": "/pathology-atlas/datasets/camelyon17-wilds/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "chaoyang",
+      "title": "Chaoyang",
+      "aliases": [
+        "Chaoyang colon dataset"
+      ],
+      "summary": "A 6,160-patch H&E colorectal histology dataset from Chaoyang Hospital (Beijing) covering four tissue classes (normal, serrated, adenocarcinoma and adenoma) at 20x magnification. Notable for retaining real-world inter-pathologist label noise in the training split while providing a multi-pathologist consensus test set.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer",
+        "colorectal-polyps"
+      ],
+      "tasks": [
+        "colorectal-tissue-classification"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "Patch"
+      ],
+      "annotation_granularity": [
+        "Patch label"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": null,
+        "rois": null,
+        "patches": 6160,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Registration required",
+      "license": "Non-commercial research licence",
+      "derived_from": null,
+      "official_url": "https://bupt-ai-cz.github.io/HSA-NRL/",
+      "href": "/pathology-atlas/datasets/chaoyang/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "consep",
+      "title": "CoNSeP (Colorectal Nuclear Segmentation and Phenotypes)",
+      "aliases": [
+        "CoNSeP"
+      ],
+      "summary": "An H&E colorectal adenocarcinoma benchmark introduced with HoVer-Net, comprising 41 tiles (1,000 x 1,000 px at 40x) from University Hospitals Coventry and Warwickshire with 24,319 exhaustively segmented and typed nuclei. Widely used to benchmark simultaneous nuclear instance segmentation and classification as well as self-supervised backbone transfer.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer"
+      ],
+      "tasks": [
+        "colonic-nucleus-segmentation"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "ROI image"
+      ],
+      "annotation_granularity": [
+        "Instance mask"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": null,
+        "rois": 41,
+        "patches": null,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": null,
+      "license": null,
+      "derived_from": null,
+      "official_url": "https://doi.org/10.1016/j.media.2019.101563",
+      "href": "/pathology-atlas/datasets/consep/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "cptac-ccrcc",
+      "title": "CPTAC-CCRCC",
+      "aliases": [
+        "Clinical Proteomic Tumor Analysis Consortium clear cell renal cell carcinoma cohort"
+      ],
+      "summary": "H&E whole-slide images from the CPTAC clear cell renal cell carcinoma proteogenomic cohort, released on The Cancer Imaging Archive. All tumour slides are clear cell, so in subtyping papers it serves only as part of an external test set, pooled with other cohorts that contain the rarer subtypes.",
+      "organs": [
+        "kidney"
+      ],
+      "diseases": [
+        "renal-cell-carcinoma"
+      ],
+      "tasks": [
+        "rcc-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 222,
+        "slides": 783,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 190 GB for the clear cell slides (Version 14); the rare-tumour slides add about 27 GB."
+      },
+      "access_method": "Open download",
+      "license": "CC BY 4.0",
+      "derived_from": null,
+      "official_url": "https://www.cancerimagingarchive.net/collection/cptac-ccrcc/",
+      "href": "/pathology-atlas/datasets/cptac-ccrcc/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "cptac-coad",
+      "title": "CPTAC-COAD",
+      "aliases": [
+        "Clinical Proteomic Tumor Analysis Consortium colon adenocarcinoma cohort"
+      ],
+      "summary": "H&E whole-slide images from the CPTAC colon adenocarcinoma proteogenomic cohort, released on The Cancer Imaging Archive. MSI status for the same patients is published with the proteogenomic study, which makes it a small independent cohort for MSI prediction outside TCGA.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer"
+      ],
+      "tasks": [
+        "msi-status"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 106,
+        "slides": 373,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 66.7 GB of SVS files (Version 1)."
+      },
+      "access_method": "Open download",
+      "license": "CC BY 4.0",
+      "derived_from": null,
+      "official_url": "https://www.cancerimagingarchive.net/collection/cptac-coad/",
+      "href": "/pathology-atlas/datasets/cptac-coad/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "cptac-lscc",
+      "title": "CPTAC-LSCC",
+      "aliases": [
+        "Clinical Proteomic Tumor Analysis Consortium lung squamous cell carcinoma cohort"
+      ],
+      "summary": "H&E whole-slide images from the CPTAC lung squamous cell carcinoma proteogenomic cohort, released on The Cancer Imaging Archive. Slides include tumour and normal tissue from the same patients. Slide-classification papers commonly use it as an external test set for models trained on TCGA.",
+      "organs": [
+        "lung"
+      ],
+      "diseases": [
+        "non-small-cell-lung-cancer"
+      ],
+      "tasks": [
+        "nsclc-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 212,
+        "slides": 1081,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 414 GB of SVS files (Version 15)."
+      },
+      "access_method": "Open download",
+      "license": "CC BY 4.0",
+      "derived_from": null,
+      "official_url": "https://www.cancerimagingarchive.net/collection/cptac-lscc/",
+      "href": "/pathology-atlas/datasets/cptac-lscc/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "cptac-luad",
+      "title": "CPTAC-LUAD",
+      "aliases": [
+        "Clinical Proteomic Tumor Analysis Consortium lung adenocarcinoma cohort"
+      ],
+      "summary": "H&E whole-slide images from the CPTAC lung adenocarcinoma proteogenomic cohort, released on The Cancer Imaging Archive. Slides include tumour and normal tissue from the same patients. Slide-classification papers commonly use it as an external test set for models trained on TCGA.",
+      "organs": [
+        "lung"
+      ],
+      "diseases": [
+        "non-small-cell-lung-cancer"
+      ],
+      "tasks": [
+        "nsclc-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 243,
+        "slides": 1137,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 431.5 GB of SVS files (Version 13)."
+      },
+      "access_method": "Open download",
+      "license": "CC BY 4.0",
+      "derived_from": null,
+      "official_url": "https://www.cancerimagingarchive.net/collection/cptac-luad/",
+      "href": "/pathology-atlas/datasets/cptac-luad/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "crc-val-he-7k",
+      "title": "CRC-VAL-HE-7K",
+      "aliases": [
+        "CRC-100K (test set)"
+      ],
+      "summary": "7,180 H&E patches with the same nine tissue classes, size and resolution as NCT-CRC-HE-100K, from colorectal adenocarcinoma patients who do not appear in that set. Released as its external test set, and it is the test split behind most reported colorectal tissue-classification results catalogued here.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer"
+      ],
+      "tasks": [
+        "colorectal-tissue-classification"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "Patch"
+      ],
+      "annotation_granularity": [
+        "Patch label"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": null,
+        "rois": null,
+        "patches": 7180,
+        "centers": null,
+        "storage": "About 0.8 GB (CRC-VAL-HE-7K.zip)"
+      },
+      "access_method": "Open download",
+      "license": "CC BY 4.0",
+      "derived_from": null,
+      "official_url": "https://doi.org/10.5281/zenodo.1214456",
+      "href": "/pathology-atlas/datasets/crc-val-he-7k/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "ebrains",
+      "title": "EBRAINS Digital Brain Tumour Atlas",
+      "aliases": [
+        "EBRAINS",
+        "Digital Brain Tumour Atlas"
+      ],
+      "summary": "3,115 H&E slides of 126 brain tumour types from the neuropathology archive of the Medical University of Vienna, each with its WHO 2016 diagnosis and basic clinical data. Its breadth of rare tumour types makes it the usual benchmark for many-class brain tumour subtyping, and a subset with IDH status is used as an external test for IDH prediction.",
+      "organs": [
+        "brain"
+      ],
+      "diseases": [
+        "cns-tumours",
+        "diffuse-glioma"
+      ],
+      "tasks": [
+        "brain-tumour-subtyping",
+        "glioma-idh-status"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 2880,
+        "slides": 3115,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 3.6 TiB of NDPI files."
+      },
+      "access_method": "Application / DUA",
+      "license": "EBRAINS Data Use Agreement (no named licence); non-commercial use only.",
+      "derived_from": null,
+      "official_url": "https://doi.org/10.25493/WQ48-ZGX",
+      "href": "/pathology-atlas/datasets/ebrains/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "gleason2019",
+      "title": "Gleason2019",
+      "aliases": [
+        "MICCAI 2019 Gleason Challenge",
+        "Gleason 2019"
+      ],
+      "summary": "The MICCAI 2019 prostate Gleason grading challenge dataset of H&E tissue microarray (TMA) cores, each annotated in pixel-level detail by up to six expert pathologists (released as Maps 1–6). It supports both pixel-level Gleason pattern segmentation and core-level Gleason score prediction, explicitly exposing inter-observer variability among pathologists.",
+      "organs": [
+        "prostate"
+      ],
+      "diseases": [
+        "prostate-adenocarcinoma"
+      ],
+      "tasks": [
+        "gleason-pattern-classification",
+        "gleason-grading"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "TMA core"
+      ],
+      "annotation_granularity": [
+        "Pixel mask",
+        "Slide label"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": null,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Platform account + rules",
+      "license": "Challenge terms (no named open licence; no redistribution)",
+      "derived_from": null,
+      "official_url": "https://gleason2019.grand-challenge.org/",
+      "href": "/pathology-atlas/datasets/gleason2019/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "lizard",
+      "title": "Lizard",
+      "aliases": [
+        "Lizard dataset"
+      ],
+      "summary": "A large-scale colonic H&E dataset with 495,179 exhaustively segmented and classified nuclei across 291 tissue regions drawn from six public pathology sources (GlaS, CRAG, CoNSeP, DigestPath, PanNuke and TCGA). Every nucleus carries an instance mask and one of six cell-type labels, making it the primary benchmark for colon nuclear segmentation and tumour-microenvironment profiling.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer"
+      ],
+      "tasks": [
+        "colonic-nucleus-segmentation"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "ROI image"
+      ],
+      "annotation_granularity": [
+        "Instance mask"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": null,
+        "rois": 291,
+        "patches": null,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": null,
+      "license": null,
+      "derived_from": null,
+      "official_url": "https://openaccess.thecvf.com/content/ICCV2021W/CDPath/html/Graham_Lizard_A_Large-Scale_Dataset_for_Colonic_Nuclear_Instance_Segmentation_and_ICCVW_2021_paper.html",
+      "href": "/pathology-atlas/datasets/lizard/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "mhist",
+      "title": "MHIST",
+      "aliases": [
+        "Minimalist Histopathology Image Analysis Dataset"
+      ],
+      "summary": "3,152 small H&E patches of colorectal polyps, each labelled hyperplastic polyp or sessile serrated adenoma by majority vote of seven pathologists, with the vote count released alongside the label. Deliberately small, with a fixed train / test split, so that a baseline trains in minutes.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-polyps"
+      ],
+      "tasks": [
+        "colorectal-polyp-classification"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "Patch"
+      ],
+      "annotation_granularity": [
+        "Patch label"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": 328,
+        "rois": null,
+        "patches": 3152,
+        "centers": null,
+        "storage": "images.zip, 333 MB"
+      },
+      "access_method": "Registration required",
+      "license": "Dataset Research Use Agreement (custom terms from the data publisher), non-commercial research only",
+      "derived_from": null,
+      "official_url": "https://bmirds.github.io/MHIST/",
+      "href": "/pathology-atlas/datasets/mhist/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "monuseg",
+      "title": "MoNuSeg (Multi-Organ Nuclei Segmentation)",
+      "aliases": [
+        "MoNuSeg 2018",
+        "Kumar dataset"
+      ],
+      "summary": "A classic multi-organ H&E benchmark for binary nuclear instance segmentation built from 40x TCGA whole-slide images across multiple hospitals and organs. The 30 training tiles (first published as the Kumar 2017 dataset, ~22,000 nuclear boundaries) and 14 held-out test tiles (~7,000 nuclear boundaries) are widely used to test cross-organ generalisation of nuclear segmenters.",
+      "organs": [
+        "breast",
+        "colorectum",
+        "kidney",
+        "liver",
+        "prostate",
+        "stomach"
+      ],
+      "diseases": [],
+      "tasks": [
+        "pan-cancer-nucleus-segmentation"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "ROI image"
+      ],
+      "annotation_granularity": [
+        "Instance mask"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": null,
+        "rois": 44,
+        "patches": null,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Open download",
+      "license": "CC BY-NC-SA 4.0",
+      "derived_from": null,
+      "official_url": "https://monuseg.grand-challenge.org/Data/",
+      "href": "/pathology-atlas/datasets/monuseg/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "nct-crc-he-100k",
+      "title": "NCT-CRC-HE-100K",
+      "aliases": [
+        "CRC-100K (training set)",
+        "NCT-CRC-HE-100K-NONORM"
+      ],
+      "summary": "100,000 non-overlapping 224 x 224 H&E patches at 0.5 microns per pixel, each labelled with one of nine tissue classes, cut from hand-delineated regions of 86 slides. Released in a colour-normalised version and an unnormalised version; it is the usual training set for colorectal tissue classification.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer"
+      ],
+      "tasks": [
+        "colorectal-tissue-classification"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "Patch"
+      ],
+      "annotation_granularity": [
+        "Patch label"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": 86,
+        "rois": null,
+        "patches": 100000,
+        "centers": null,
+        "storage": "About 11.7 GB per variant (NCT-CRC-HE-100K.zip and NCT-CRC-HE-100K-NONORM.zip)"
+      },
+      "access_method": "Open download",
+      "license": "CC BY 4.0",
+      "derived_from": null,
+      "official_url": "https://doi.org/10.5281/zenodo.1214456",
+      "href": "/pathology-atlas/datasets/nct-crc-he-100k/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "paip2019",
+      "title": "PAIP 2019 (Liver Cancer Segmentation Challenge)",
+      "aliases": [
+        "PAIP2019",
+        "PAIP 2019"
+      ],
+      "summary": "The MICCAI 2019 Pathology AI Platform challenge dataset for hepatocellular carcinoma segmentation on 100 H&E whole-slide images (one slide per patient) from Seoul National University hospitals. Supplies pathologist-verified binary pixel masks for both whole tumour extent and viable tumour cell nests, alongside viable tumour burden targets.",
+      "organs": [
+        "liver"
+      ],
+      "diseases": [
+        "hepatocellular-carcinoma"
+      ],
+      "tasks": [
+        "liver-tumour-segmentation"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Pixel mask",
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 100,
+        "slides": 100,
+        "rois": null,
+        "patches": null,
+        "centers": 3,
+        "storage": null
+      },
+      "access_method": "Platform account + rules",
+      "license": "Challenge Data Use and Confidentiality Agreement (no named open licence)",
+      "derived_from": null,
+      "official_url": "https://paip2019.grand-challenge.org/",
+      "href": "/pathology-atlas/datasets/paip2019/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "paip2020",
+      "title": "PAIP 2020",
+      "aliases": [
+        "PAIP2020",
+        "Pathology AI Platform 2020 challenge"
+      ],
+      "summary": "The second Pathology AI Platform challenge: colorectal cancer slides from three Seoul National University hospitals, labelled MSI-high or microsatellite stable by PCR, with tumour outlines for the training slides. Small, but one of the few public cohorts with MSI labels outside TCGA.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer"
+      ],
+      "tasks": [
+        "msi-status"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label",
+        "Region mask"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": 118,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Application / DUA",
+      "license": "CC BY-NC 4.0 (challenge rules), together with the PAIP data use agreement",
+      "derived_from": null,
+      "official_url": "https://paip2020.grand-challenge.org/",
+      "href": "/pathology-atlas/datasets/paip2020/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "panda",
+      "title": "PANDA",
+      "aliases": [
+        "Prostate cANcer graDe Assessment",
+        "PANDA challenge"
+      ],
+      "summary": "A large public set of prostate biopsy WSIs with grade labels, released for a 2020 Kaggle competition that the paper describes as the largest histopathology competition to date. Each biopsy has an ISUP grade group and Gleason score; many training slides also carry partial masks whose label scheme differs by contributing centre.",
+      "organs": [
+        "prostate"
+      ],
+      "diseases": [
+        "prostate-adenocarcinoma"
+      ],
+      "tasks": [
+        "gleason-grading"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label",
+        "Region mask"
+      ],
+      "scale": {
+        "patients": 2113,
+        "slides": 10616,
+        "rois": null,
+        "patches": null,
+        "centers": 2,
+        "storage": "411.9 GB, 21,135 files (multi-level TIFF + CSV)"
+      },
+      "access_method": "Platform account + rules",
+      "license": "CC BY-SA-NC 4.0 (as stated by the organisers)",
+      "derived_from": null,
+      "official_url": "https://panda.grand-challenge.org/data/",
+      "href": "/pathology-atlas/datasets/panda/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "pannuke",
+      "title": "PanNuke",
+      "aliases": [
+        "PanNuke dataset"
+      ],
+      "summary": "A pan-cancer H&E dataset for nuclear instance segmentation and five-class cell typing across 19 tissue types, built through seven semi-automatic annotation rounds verified by pathologists. Released as three standardised folds of 256 x 256 patches at 40x resolution, it is the primary multi-organ benchmark for cell-level segmentation models.",
+      "organs": [
+        "breast",
+        "colorectum",
+        "kidney",
+        "liver",
+        "lung",
+        "prostate",
+        "skin",
+        "stomach"
+      ],
+      "diseases": [],
+      "tasks": [
+        "pan-cancer-nucleus-segmentation"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "Patch"
+      ],
+      "annotation_granularity": [
+        "Instance mask"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": null,
+        "rois": 481,
+        "patches": 7904,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Open download",
+      "license": "CC BY-NC-SA 4.0",
+      "derived_from": null,
+      "official_url": "https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke/",
+      "href": "/pathology-atlas/datasets/pannuke/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "pcam",
+      "title": "PatchCamelyon (PCam)",
+      "aliases": [
+        "PCam"
+      ],
+      "summary": "327,680 small patches cut from the CAMELYON16 lymph-node slides, each labelled by whether its centre contains tumour. It turns metastasis detection into a balanced patch-classification benchmark that fits in memory, and is a standard linear-probe task for pathology encoders.",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "breast-cancer-nodal-metastasis"
+      ],
+      "tasks": [
+        "lymph-node-metastasis-detection"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "Patch"
+      ],
+      "annotation_granularity": [
+        "Patch label"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": 399,
+        "rois": null,
+        "patches": 327680,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Open download",
+      "license": "CC0",
+      "derived_from": "camelyon16",
+      "official_url": "https://github.com/basveeling/pcam",
+      "href": "/pathology-atlas/datasets/pcam/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "puma",
+      "title": "PUMA (Melanoma Nuclei & Tissue Segmentation)",
+      "aliases": [
+        "PUMA dataset",
+        "PUMA challenge"
+      ],
+      "summary": "An open-access H&E cutaneous melanoma benchmark from UMC Utrecht and TU Eindhoven with joint tissue-compartment semantic masks and per-nucleus instance / cell-type annotations across 310 high-resolution ROIs (155 primary, 155 metastatic). Its 206 public training ROIs are released under CC0 1.0 on Zenodo alongside MIT-licensed baseline and evaluation code.",
+      "organs": [
+        "skin"
+      ],
+      "diseases": [
+        "cutaneous-melanoma"
+      ],
+      "tasks": [
+        "melanoma-nucleus-tissue-segmentation"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "ROI image"
+      ],
+      "annotation_granularity": [
+        "Instance mask",
+        "Pixel mask"
+      ],
+      "scale": {
+        "patients": null,
+        "slides": null,
+        "rois": 310,
+        "patches": null,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Open download",
+      "license": "CC0 1.0",
+      "derived_from": null,
+      "official_url": "https://zenodo.org/records/15050523",
+      "href": "/pathology-atlas/datasets/puma/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "sicapv2",
+      "title": "SICAPv2",
+      "aliases": [
+        "SICAP v2",
+        "SICAP"
+      ],
+      "summary": "Prostate core-needle biopsy patches (512 x 512 at 10x) from 155 slides of 95 patients, each with a pixel-level Gleason grade mask, plus a primary and secondary Gleason grade per slide and a patient-level train / validation / test partition proposed by the authors.",
+      "organs": [
+        "prostate"
+      ],
+      "diseases": [
+        "prostate-adenocarcinoma"
+      ],
+      "tasks": [
+        "gleason-grading",
+        "gleason-pattern-classification"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "Patch"
+      ],
+      "annotation_granularity": [
+        "Slide label",
+        "Patch label",
+        "Region mask"
+      ],
+      "scale": {
+        "patients": 95,
+        "slides": 155,
+        "rois": null,
+        "patches": 18783,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Open download",
+      "license": "CC BY 4.0",
+      "derived_from": null,
+      "official_url": "https://data.mendeley.com/datasets/9xxm58dvs3/2",
+      "href": "/pathology-atlas/datasets/sicapv2/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "tcga-brca",
+      "title": "TCGA-BRCA",
+      "aliases": [
+        "TCGA breast invasive carcinoma project"
+      ],
+      "summary": "The TCGA breast invasive carcinoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for subtyping and receptor-status benchmarks; papers build their own splits from them.",
+      "organs": [
+        "breast"
+      ],
+      "diseases": [
+        "invasive-breast-carcinoma"
+      ],
+      "tasks": [
+        "breast-carcinoma-subtyping",
+        "breast-receptor-status"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 1098,
+        "slides": 1133,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 1.16 TB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-BRCA",
+      "href": "/pathology-atlas/datasets/tcga-brca/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "tcga-coad",
+      "title": "TCGA-COAD",
+      "aliases": [
+        "TCGA colon adenocarcinoma project"
+      ],
+      "summary": "The TCGA colon adenocarcinoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for MSI benchmarks; papers build their own splits from them.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer"
+      ],
+      "tasks": [
+        "msi-status"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 461,
+        "slides": 459,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 284 GB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-COAD",
+      "href": "/pathology-atlas/datasets/tcga-coad/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "tcga-gbm",
+      "title": "TCGA-GBM",
+      "aliases": [
+        "TCGA glioblastoma project"
+      ],
+      "summary": "The TCGA glioblastoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for glioma benchmarks; papers build their own splits from them.",
+      "organs": [
+        "brain"
+      ],
+      "diseases": [
+        "diffuse-glioma"
+      ],
+      "tasks": [
+        "glioma-idh-status"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 617,
+        "slides": 860,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 444 GB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-GBM",
+      "href": "/pathology-atlas/datasets/tcga-gbm/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "tcga-kich",
+      "title": "TCGA-KICH",
+      "aliases": [
+        "TCGA kidney chromophobe carcinoma project"
+      ],
+      "summary": "The TCGA kidney chromophobe carcinoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for subtyping benchmarks; papers build their own splits from them.",
+      "organs": [
+        "kidney"
+      ],
+      "diseases": [
+        "renal-cell-carcinoma"
+      ],
+      "tasks": [
+        "rcc-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 113,
+        "slides": 121,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 154 GB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-KICH",
+      "href": "/pathology-atlas/datasets/tcga-kich/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "tcga-kirc",
+      "title": "TCGA-KIRC",
+      "aliases": [
+        "TCGA kidney renal clear cell carcinoma project"
+      ],
+      "summary": "The TCGA kidney renal clear cell carcinoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for subtyping benchmarks; papers build their own splits from them.",
+      "organs": [
+        "kidney"
+      ],
+      "diseases": [
+        "renal-cell-carcinoma"
+      ],
+      "tasks": [
+        "rcc-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 537,
+        "slides": 519,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 476 GB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-KIRC",
+      "href": "/pathology-atlas/datasets/tcga-kirc/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "tcga-kirp",
+      "title": "TCGA-KIRP",
+      "aliases": [
+        "TCGA kidney renal papillary cell carcinoma project"
+      ],
+      "summary": "The TCGA kidney renal papillary cell carcinoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for subtyping benchmarks; papers build their own splits from them.",
+      "organs": [
+        "kidney"
+      ],
+      "diseases": [
+        "renal-cell-carcinoma"
+      ],
+      "tasks": [
+        "rcc-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 291,
+        "slides": 299,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 308 GB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-KIRP",
+      "href": "/pathology-atlas/datasets/tcga-kirp/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "tcga-lgg",
+      "title": "TCGA-LGG",
+      "aliases": [
+        "TCGA lower-grade glioma project"
+      ],
+      "summary": "The TCGA lower-grade glioma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for glioma benchmarks; papers build their own splits from them.",
+      "organs": [
+        "brain"
+      ],
+      "diseases": [
+        "diffuse-glioma"
+      ],
+      "tasks": [
+        "glioma-idh-status"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 516,
+        "slides": 844,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 973 GB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-LGG",
+      "href": "/pathology-atlas/datasets/tcga-lgg/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "tcga-lihc",
+      "title": "TCGA-LIHC",
+      "aliases": [
+        "TCGA Liver Hepatocellular Carcinoma"
+      ],
+      "summary": "Diagnostic H&E whole-slide images from The Cancer Genome Atlas Liver Hepatocellular Carcinoma project, linked to clinical survival outcomes and multi-omic profiles. Widely used in pan-cancer pretraining corpora and liver prognosis benchmarks.",
+      "organs": [
+        "liver"
+      ],
+      "diseases": [
+        "hepatocellular-carcinoma"
+      ],
+      "tasks": [
+        "liver-cancer-survival-prediction"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Patient label",
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 365,
+        "slides": 379,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "468.9 GB (379 diagnostic SVS files)"
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-LIHC",
+      "href": "/pathology-atlas/datasets/tcga-lihc/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "tcga-luad",
+      "title": "TCGA-LUAD",
+      "aliases": [
+        "TCGA lung adenocarcinoma project"
+      ],
+      "summary": "The TCGA lung adenocarcinoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for subtyping benchmarks; papers build their own splits from them.",
+      "organs": [
+        "lung"
+      ],
+      "diseases": [
+        "non-small-cell-lung-cancer"
+      ],
+      "tasks": [
+        "nsclc-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 585,
+        "slides": 541,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 415 GB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-LUAD",
+      "href": "/pathology-atlas/datasets/tcga-luad/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "tcga-lusc",
+      "title": "TCGA-LUSC",
+      "aliases": [
+        "TCGA lung squamous cell carcinoma project"
+      ],
+      "summary": "The TCGA lung squamous cell carcinoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for subtyping benchmarks; papers build their own splits from them.",
+      "organs": [
+        "lung"
+      ],
+      "diseases": [
+        "non-small-cell-lung-cancer"
+      ],
+      "tasks": [
+        "nsclc-subtyping"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 504,
+        "slides": 512,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 409 GB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-LUSC",
+      "href": "/pathology-atlas/datasets/tcga-lusc/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "tcga-read",
+      "title": "TCGA-READ",
+      "aliases": [
+        "TCGA rectum adenocarcinoma project"
+      ],
+      "summary": "The TCGA rectum adenocarcinoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for MSI benchmarks; papers build their own splits from them.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-cancer"
+      ],
+      "tasks": [
+        "msi-status"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 172,
+        "slides": 166,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 79 GB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-READ",
+      "href": "/pathology-atlas/datasets/tcga-read/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "tcga-skcm",
+      "title": "TCGA-SKCM",
+      "aliases": [
+        "TCGA Skin Cutaneous Melanoma"
+      ],
+      "summary": "Diagnostic H&E whole-slide images from The Cancer Genome Atlas Skin Cutaneous Melanoma project, paired with clinical survival follow-up and genomic profiles. Used widely in pan-cancer survival prediction benchmarks and foundation-model pretraining cohorts.",
+      "organs": [
+        "skin"
+      ],
+      "diseases": [
+        "cutaneous-melanoma"
+      ],
+      "tasks": [
+        "melanoma-survival-prediction"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Patient label",
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 433,
+        "slides": 475,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "549.3 GB (475 diagnostic SVS files)"
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-SKCM",
+      "href": "/pathology-atlas/datasets/tcga-skcm/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "tcga-stad",
+      "title": "TCGA-STAD",
+      "aliases": [
+        "TCGA stomach adenocarcinoma project"
+      ],
+      "summary": "The TCGA stomach adenocarcinoma project on the NCI Genomic Data Commons. Its open-access diagnostic H&E slides, with the diagnosis implied by project membership, are one of the standard sources of whole slides for MSI benchmarks; papers build their own splits from them.",
+      "organs": [
+        "stomach"
+      ],
+      "diseases": [
+        "gastric-cancer"
+      ],
+      "tasks": [
+        "msi-status"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "WSI"
+      ],
+      "annotation_granularity": [
+        "Slide label"
+      ],
+      "scale": {
+        "patients": 443,
+        "slides": 442,
+        "rois": null,
+        "patches": null,
+        "centers": null,
+        "storage": "About 356 GB of diagnostic slide files (Data Release 46.0)."
+      },
+      "access_method": "Open download",
+      "license": "No licence stated by GDC or NCI.",
+      "derived_from": null,
+      "official_url": "https://portal.gdc.cancer.gov/projects/TCGA-STAD",
+      "href": "/pathology-atlas/datasets/tcga-stad/",
+      "last_verified": "2026-11-30"
+    },
+    {
+      "id": "unitopatho",
+      "title": "UniToPatho",
+      "aliases": [
+        "UNITOPATHO"
+      ],
+      "summary": "An annotated colorectal polyp dataset of 9,536 H&E patches extracted from 292 whole-slide images (one slide per patient) at the University of Turin, labelled across six classes covering normal tissue, hyperplastic polyps and tubular or tubulo-villous adenomas with low- or high-grade dysplasia. Released at two physical crop scales (800 µm and 7,000 µm) with a patient-level train / test split.",
+      "organs": [
+        "colorectum"
+      ],
+      "diseases": [
+        "colorectal-polyps"
+      ],
+      "tasks": [
+        "colorectal-polyp-classification"
+      ],
+      "stains": [
+        "H&E"
+      ],
+      "data_units": [
+        "Patch"
+      ],
+      "annotation_granularity": [
+        "Patch label"
+      ],
+      "scale": {
+        "patients": 292,
+        "slides": 292,
+        "rois": null,
+        "patches": 9536,
+        "centers": null,
+        "storage": null
+      },
+      "access_method": "Registration required",
+      "license": null,
+      "derived_from": null,
+      "official_url": "https://github.com/EIDOSLAB/UNITOPATHO",
+      "href": "/pathology-atlas/datasets/unitopatho/",
+      "last_verified": "2026-12-19"
+    }
+  ],
+  "methods": [
+    {
+      "id": "abmil",
+      "title": "Attention-based deep MIL (ABMIL)",
+      "short_name": "ABMIL",
+      "summary": "Frames multiple-instance learning as learning a bag-label distribution and replaces max or mean pooling with a learned attention pooling, so each instance gets an interpretable weight. It is the aggregator many later slide-level models build on or compare against.",
+      "category": "mil-aggregator",
+      "category_label": "MIL aggregator",
+      "year": 2018,
+      "venue": "ICML 2018",
+      "tasks": [
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Slide-level prediction",
+        "Patch attention scores / heatmap"
+      ],
+      "code_url": "https://github.com/AMLab-Amsterdam/AttentionDeepMIL",
+      "code_license": "MIT",
+      "weights_availability": "None found in official sources",
+      "weights_availability_key": "none-found",
+      "weights_url": null,
+      "weights_license": null,
+      "related_methods": [],
+      "datasets": [],
+      "href": "/pathology-atlas/methods/abmil/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "cellvit",
+      "title": "CellViT",
+      "short_name": "CellViT",
+      "summary": "A Vision Transformer U-Net architecture for simultaneous nuclear instance segmentation and cell-type classification, pairing pretrained ViT encoders (SAM-H or HIPT ViT-256) with a HoVer-Net-style horizontal/vertical distance decoder. It supports large 1024 x 1024 inference tiles for faster whole-slide processing than CNN baselines.",
+      "category": "segmentation-model",
+      "category_label": "Segmentation model",
+      "year": 2024,
+      "venue": "Medical Image Analysis 94, 103143 (2024)",
+      "tasks": [
+        "nucleus-instance-segmentation"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches",
+        "Whole-slide image"
+      ],
+      "output_granularity": [
+        "Instance segmentation mask"
+      ],
+      "code_url": "https://github.com/TIO-IKIM/CellViT",
+      "code_license": "Apache 2.0 with Commons Clause (component-dependent)",
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://github.com/TIO-IKIM/CellViT",
+      "weights_license": "Apache 2.0 (SAM-H) / Apache 2.0 with Commons Clause (CellViT256)",
+      "related_methods": [
+        {
+          "method": "hover-net",
+          "relation": "related-to"
+        },
+        {
+          "method": "hipt",
+          "relation": "uses-encoder"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "pannuke",
+          "use": "evaluation",
+          "task": "pan-cancer-nucleus-segmentation"
+        },
+        {
+          "dataset": "monuseg",
+          "use": "evaluation",
+          "task": "pan-cancer-nucleus-segmentation"
+        }
+      ],
+      "href": "/pathology-atlas/methods/cellvit/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "chief",
+      "title": "CHIEF (Clinical Histopathology Imaging Evaluation Foundation)",
+      "short_name": "CHIEF",
+      "summary": "A weakly supervised whole-slide foundation model trained on 60,530 WSIs across 19 anatomical sites. It pairs a CTransPath tile encoder with an attention-based slide aggregator guided by anatomical-site text prompts, producing reusable slide-level representations for cancer detection, tumour-origin classification, molecular profiling and prognosis.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": "Nature 634, 970-978 (2024)",
+      "tasks": [
+        "wsi-classification",
+        "representation-learning"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches",
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Patch embedding",
+        "Slide embedding",
+        "Patch attention scores / heatmap"
+      ],
+      "code_url": "https://github.com/hms-dbmi/CHIEF",
+      "code_license": "AGPL-3.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://drive.google.com/drive/folders/1uRv9A1HuTW5m_pJoyMzdN31bE1i-tDaV?usp=sharing",
+      "weights_license": "AGPL-3.0 (non-commercial academic terms in README)",
+      "related_methods": [
+        {
+          "method": "ctranspath",
+          "relation": "uses-encoder"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "cptac-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-lscc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-coad",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/chief/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "clam",
+      "title": "CLAM",
+      "short_name": "CLAM",
+      "summary": "Clustering-constrained attention MIL. Learns a slide label from bags of patch features and adds an instance-level clustering loss on the most and least attended patches. The repository is also a widely reused WSI tiling and feature-extraction toolkit.",
+      "category": "mil-aggregator",
+      "category_label": "MIL aggregator",
+      "year": 2021,
+      "venue": "Nature Biomedical Engineering",
+      "tasks": [
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Slide-level prediction",
+        "Patch attention scores / heatmap"
+      ],
+      "code_url": "https://github.com/mahmoodlab/CLAM",
+      "code_license": "GPL-3.0",
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://github.com/mahmoodlab/CLAM#trained-model-checkpoints",
+      "weights_license": null,
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "camelyon17",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-lscc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        }
+      ],
+      "href": "/pathology-atlas/methods/clam/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "cobra",
+      "title": "COBRA (COntrastive Biomarker Representation Alignment)",
+      "short_name": "COBRA",
+      "summary": "An unsupervised, encoder-agnostic slide-level foundation model from Kather Lab built with two Mamba-2 state-space layers and multi-head gated attention. Pretrained with MoCo-v3 across patch embeddings from four foundation models (CTransPath, H-optimus-0, Virchow2 and Prov-GigaPath) on 3,048 public TCGA slides, it produces 768-dimensional slide embeddings from single or combined patch encoders.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2025,
+      "venue": "CVPR 2025",
+      "tasks": [
+        "wsi-classification",
+        "representation-learning"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Slide embedding",
+        "Patch attention scores / heatmap"
+      ],
+      "code_url": "https://github.com/KatherLab/COBRA",
+      "code_license": "GPL-3.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/KatherLab/COBRA",
+      "weights_license": "GPL-3.0",
+      "related_methods": [
+        {
+          "method": "ctranspath",
+          "relation": "uses-encoder"
+        },
+        {
+          "method": "h-optimus-0",
+          "relation": "uses-encoder"
+        },
+        {
+          "method": "virchow2",
+          "relation": "uses-encoder"
+        },
+        {
+          "method": "prov-gigapath",
+          "relation": "uses-encoder"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "tcga-brca",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-read",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-stad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "fine-tuning",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "fine-tuning",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-lscc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "fine-tuning",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "tcga-read",
+          "use": "fine-tuning",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "cptac-coad",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/cobra/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "conch",
+      "title": "CONCH",
+      "short_name": "CONCH",
+      "summary": "A vision-language foundation model trained contrastively on about 1.17 million histopathology image-caption pairs. Its ViT-B/16 image encoder gives patch embeddings for supervised heads, and the paired text encoder allows zero-shot classification and retrieval from text prompts.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": "Nature Medicine",
+      "tasks": [
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding",
+        "Text embedding / vision-language alignment",
+        "Zero-shot prediction from text prompts"
+      ],
+      "code_url": "https://github.com/mahmoodlab/CONCH",
+      "code_license": "CC-BY-NC-ND 4.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/MahmoodLab/CONCH",
+      "weights_license": "CC-BY-NC-ND 4.0",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "sicapv2",
+          "use": "evaluation",
+          "task": "gleason-pattern-classification"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-carcinoma-subtyping"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "ebrains",
+          "use": "evaluation",
+          "task": "brain-tumour-subtyping"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "unitopatho",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        }
+      ],
+      "href": "/pathology-atlas/methods/conch/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "conch-v1-5",
+      "title": "CONCH v1.5",
+      "short_name": "CONCH v1.5",
+      "summary": "An extended vision-language patch encoder from Mahmood Lab introduced with TITAN. Its ViT-L/16 vision tower is initialised from UNI and aligned with the CONCH text tower via CoCa on 1.26 million image-caption pairs at 448 x 448 resolution, producing 768-dimensional patch embeddings used as the tile backbone for TITAN and THREADS.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2025,
+      "venue": "Nature Medicine 31, 3749-3761 (2025)",
+      "tasks": [
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding",
+        "Text embedding / vision-language alignment",
+        "Zero-shot prediction from text prompts"
+      ],
+      "code_url": "https://github.com/mahmoodlab/TITAN",
+      "code_license": "CC-BY-NC-ND 4.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/MahmoodLab/TITAN",
+      "weights_license": "CC-BY-NC-ND 4.0",
+      "related_methods": [
+        {
+          "method": "conch",
+          "relation": "supersedes"
+        },
+        {
+          "method": "uni",
+          "relation": "related-to"
+        }
+      ],
+      "datasets": [],
+      "href": "/pathology-atlas/methods/conch-v1-5/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "ctranspath",
+      "title": "CTransPath",
+      "short_name": "CTransPath",
+      "summary": "A hybrid patch encoder that puts a small convolutional stem in front of a Swin Transformer, trained without labels on about 15 million patches cut from TCGA and PAIP slides. Its training objective (SRCL) extends MoCo v3 contrastive learning by treating the most similar other patches as extra positives. The frozen features are meant to be reused for patch classification and, with an attention-MIL head, for slide classification.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2022,
+      "venue": "Medical Image Analysis 81, 102559 (2022)",
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": "https://github.com/Xiyue-Wang/TransPath",
+      "code_license": "GPL-3.0",
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://drive.google.com/file/d/1DoDx_70_TLj98gTf6YTXnu4tFhsFocDX/view?usp=sharing",
+      "weights_license": null,
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "nct-crc-he-100k",
+          "use": "fine-tuning",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/ctranspath/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "gpfm",
+      "title": "GPFM (Generalizable Pathology Foundation Model)",
+      "short_name": "GPFM",
+      "summary": "A ViT-L/14 patch foundation model (307M parameters, 1024-dimensional embeddings) from HKUST Smart Lab trained with Unified Knowledge Distillation: combining DINOv2 self-distillation with expert knowledge distillation from UNI, CONCH and Phikon over 190 million patches from ~86,000 slides across TCGA, GTEx, CPTAC and over 30 public cohorts.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2025,
+      "venue": "Nature Biomedical Engineering 10, 545-564 (2025)",
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification",
+        "survival-prediction"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": "https://github.com/birkhoffkiki/GPFM",
+      "code_license": "CC-BY-NC-ND 4.0",
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://huggingface.co/majiabo/GPFM",
+      "weights_license": "MIT (Hugging Face card) / CC-BY-NC-ND 4.0 (GitHub repository)",
+      "related_methods": [
+        {
+          "method": "uni",
+          "relation": "distilled-from"
+        },
+        {
+          "method": "conch",
+          "relation": "distilled-from"
+        },
+        {
+          "method": "phikon",
+          "relation": "distilled-from"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-lscc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-carcinoma-subtyping"
+        },
+        {
+          "dataset": "bracs",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "ebrains",
+          "use": "evaluation",
+          "task": "brain-tumour-subtyping"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "tcga-skcm",
+          "use": "evaluation",
+          "task": "melanoma-survival-prediction"
+        },
+        {
+          "dataset": "unitopatho",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "breakhis",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "chaoyang",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        }
+      ],
+      "href": "/pathology-atlas/methods/gpfm/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "h-optimus-0",
+      "title": "H-optimus-0",
+      "short_name": "H-optimus-0",
+      "summary": "A 1.1-billion-parameter ViT-g/14 tile encoder from Bioptimus, trained with self-supervised learning on a proprietary collection of more than 500,000 H&E whole-slide images. It outputs 1536-dimensional tile embeddings; the release README benchmarks them with linear probes and with attention MIL heads for slide-level tasks.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": null,
+      "code_license": "Apache 2.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/bioptimus/H-optimus-0",
+      "weights_license": "Apache 2.0",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "camelyon17-wilds",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "fine-tuning",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "fine-tuning",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "fine-tuning",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "fine-tuning",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "fine-tuning",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "tcga-read",
+          "use": "fine-tuning",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "tcga-stad",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/h-optimus-0/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "h-optimus-1",
+      "title": "H-optimus-1",
+      "short_name": "H-optimus-1",
+      "summary": "Bioptimus' second-generation tile encoder, a 1.1-billion-parameter ViT-g/14 trained with self-supervised learning on a proprietary set of over one million H&E slides from more than 800,000 patients. It keeps H-optimus-0's 1536-dimensional tile embeddings but, unlike that Apache 2.0 release, ships under a non-commercial, no-derivatives licence; the company's launch note benchmarks it with ABMIL heads and linear probes.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2025,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": null,
+      "code_license": "CC BY-NC-ND 4.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/bioptimus/H-optimus-1",
+      "weights_license": "CC BY-NC-ND 4.0",
+      "related_methods": [
+        {
+          "method": "h-optimus-0",
+          "relation": "supersedes"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "camelyon17-wilds",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "fine-tuning",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "fine-tuning",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "tcga-read",
+          "use": "fine-tuning",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "cptac-coad",
+          "use": "evaluation",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "tcga-stad",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/h-optimus-1/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "h0-mini",
+      "title": "H0-mini",
+      "short_name": "H0-mini",
+      "summary": "A ViT-B/14 tile encoder distilled from H-optimus-0 with DINOv2-style self-distillation on about 43 million tiles from 6,093 TCGA slides. The paper reports it as competitive with much larger encoders; it is a separate model with its own, more restrictive licence.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2025,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": null,
+      "code_license": null,
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/bioptimus/H0-mini",
+      "weights_license": "CC BY-NC-ND 4.0",
+      "related_methods": [
+        {
+          "method": "h-optimus-0",
+          "relation": "distilled-from"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "fine-tuning",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        }
+      ],
+      "href": "/pathology-atlas/methods/h0-mini/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "hibou-b",
+      "title": "Hibou-B",
+      "short_name": "Hibou-B",
+      "summary": "A ViT-B/14 patch encoder (86M parameters, 768-dimensional embeddings) with register tokens from HistAI, trained with DINOv2 on 512 million patches sampled from a proprietary collection of over 1 million multi-organ H&E and IHC whole-slide images. Released under Apache 2.0 as the compact sibling of Hibou-L.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": "https://github.com/HistAI/hibou",
+      "code_license": "Apache 2.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/histai/hibou-b",
+      "weights_license": "Apache 2.0",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-carcinoma-subtyping"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        }
+      ],
+      "href": "/pathology-atlas/methods/hibou-b/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "hibou-l",
+      "title": "Hibou-L",
+      "short_name": "Hibou-L",
+      "summary": "The ViT-L/14 flagship of HistAI's Hibou family (304M parameters, 1024-dimensional embeddings) with register tokens, trained with DINOv2 for 1.175M iterations on 1.2 billion patches from over 1 million proprietary multi-organ WSIs. Initially closed at preprint release, its weights were open-sourced under Apache 2.0 in August 2024.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": "https://github.com/HistAI/hibou",
+      "code_license": "Apache 2.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/histai/hibou-L",
+      "weights_license": "Apache 2.0",
+      "related_methods": [
+        {
+          "method": "hibou-b",
+          "relation": "variant-of"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-carcinoma-subtyping"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        }
+      ],
+      "href": "/pathology-atlas/methods/hibou-l/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "hipt",
+      "title": "HIPT (Hierarchical Image Pyramid Transformer)",
+      "short_name": "HIPT",
+      "summary": "A three-level vision transformer for whole slides: a ViT-S encodes 256 x 256 patches, a small ViT aggregates those patch tokens into 4096 x 4096 region embeddings, and a light slide-level transformer pools the regions. The first two levels are pretrained with DINO, one after the other, on TCGA diagnostic slides and then frozen, so only the top level is trained with slide labels.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2022,
+      "venue": "CVPR 2022, pp. 16144-16155",
+      "tasks": [
+        "representation-learning",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Whole-slide image"
+      ],
+      "output_granularity": [
+        "Patch embedding",
+        "Slide embedding",
+        "Slide-level prediction"
+      ],
+      "code_url": "https://github.com/mahmoodlab/HIPT",
+      "code_license": "Apache 2.0 with Commons Clause",
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://github.com/mahmoodlab/HIPT/tree/master/HIPT_4K/Checkpoints",
+      "weights_license": "Apache 2.0 with Commons Clause",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "tcga-brca",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-carcinoma-subtyping"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "nct-crc-he-100k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "tcga-gbm",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-lgg",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-read",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-stad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-skcm",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-lihc",
+          "use": "pretraining",
+          "task": null
+        }
+      ],
+      "href": "/pathology-atlas/methods/hipt/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "hover-net",
+      "title": "HoVer-Net",
+      "short_name": "HoVer-Net",
+      "summary": "A multi-branch convolutional network for simultaneous nuclear instance segmentation and cell-type classification in H&E histology. Alongside foreground and cell-type branches, it predicts horizontal and vertical distances from each nuclear pixel to its centre of mass, allowing a watershed post-processor to split densely clustered nuclei.",
+      "category": "segmentation-model",
+      "category_label": "Segmentation model",
+      "year": 2019,
+      "venue": "Medical Image Analysis 58, 101563 (2019)",
+      "tasks": [
+        "nucleus-instance-segmentation"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches",
+        "Whole-slide image"
+      ],
+      "output_granularity": [
+        "Instance segmentation mask"
+      ],
+      "code_url": "https://github.com/vqdang/hover_net",
+      "code_license": "MIT",
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://github.com/vqdang/hover_net",
+      "weights_license": "MIT",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "pannuke",
+          "use": "evaluation",
+          "task": "pan-cancer-nucleus-segmentation"
+        },
+        {
+          "dataset": "lizard",
+          "use": "evaluation",
+          "task": "colonic-nucleus-segmentation"
+        },
+        {
+          "dataset": "consep",
+          "use": "evaluation",
+          "task": "colonic-nucleus-segmentation"
+        },
+        {
+          "dataset": "monuseg",
+          "use": "evaluation",
+          "task": "pan-cancer-nucleus-segmentation"
+        }
+      ],
+      "href": "/pathology-atlas/methods/hover-net/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "kaiko",
+      "title": "Kaiko (TCGA DINOv2 Vision Transformers)",
+      "short_name": "Kaiko",
+      "summary": "A suite of five DINOv2 Vision Transformer patch encoders (ViT-S/16, ViT-S/8, ViT-B/16, ViT-B/8 and ViT-L/14) trained by kaiko.ai exclusively on public TCGA whole-slide images (~29,000 slides). Released openly via PyTorch Hub alongside the eva evaluation framework as reproducible public-data baselines for pathology representation learning.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": "https://github.com/kaiko-ai/towards_large_pathology_fms",
+      "code_license": "Kaiko Non-Commercial Public License v1",
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://github.com/kaiko-ai/towards_large_pathology_fms",
+      "weights_license": "Kaiko Non-Commercial Public License v1",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        }
+      ],
+      "href": "/pathology-atlas/methods/kaiko/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "kather2019-vgg19",
+      "title": "Kather et al. 2019 VGG19 tissue classifier",
+      "short_name": "Kather 2019 VGG19",
+      "summary": "An ImageNet-pretrained VGG19, fully retrained to sort colorectal H&E patches into nine tissue classes. It was the tissue classifier behind the paper's deep stroma score for survival, and it is the original reference result for the NCT-CRC-HE-100K / CRC-VAL-HE-7K pair.",
+      "category": "end-to-end-cnn",
+      "category_label": "End-to-end CNN",
+      "year": 2019,
+      "venue": "PLOS Medicine 16, e1002730 (2019)",
+      "tasks": [
+        "colorectal-tissue-classification"
+      ],
+      "organs": [
+        "colorectum"
+      ],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch-level prediction"
+      ],
+      "code_url": "https://github.com/jnkather/deep-stroma-histology",
+      "code_license": "MIT",
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://doi.org/10.5281/zenodo.1420524",
+      "weights_license": "CC BY 4.0",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "nct-crc-he-100k",
+          "use": "fine-tuning",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        }
+      ],
+      "href": "/pathology-atlas/methods/kather2019-vgg19/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "lunit-dino",
+      "title": "Lunit-DINO",
+      "short_name": "Lunit-DINO",
+      "summary": "Compact ViT-Small patch encoders (ViT-S/16 and ViT-S/8, 22M parameters, 384-dimensional embeddings) trained with DINO self-supervision on 19 million patches extracted from public TCGA slides as part of Lunit's CVPR 2023 SSL pathology benchmark (which also evaluated ResNet-50 with Barlow Twins, MoCo v2 and SwAV).",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2023,
+      "venue": "CVPR 2023",
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "nucleus-instance-segmentation"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": "https://github.com/lunit-io/benchmark-ssl-pathology",
+      "code_license": "Lunit, Inc. Public License (non-commercial)",
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://github.com/lunit-io/benchmark-ssl-pathology/releases/tag/pretrained-weights",
+      "weights_license": "Lunit, Inc. Public License (non-commercial)",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "consep",
+          "use": "evaluation",
+          "task": "colonic-nucleus-segmentation"
+        }
+      ],
+      "href": "/pathology-atlas/methods/lunit-dino/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "madeleine",
+      "title": "MADELEINE",
+      "short_name": "MADELEINE",
+      "summary": "A slide-level representation learning model from Mahmood Lab trained by contrasting matched multi-stain slides (H&E paired with immunohistochemistry or special stains from the same tissue block) using InfoNCE and optimal transport over CONCH patch features. At test time it encodes a single H&E slide into a 512-dimensional slide embedding for few-shot classification and retrieval.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": "ECCV 2024",
+      "tasks": [
+        "wsi-classification"
+      ],
+      "organs": [
+        "breast",
+        "kidney"
+      ],
+      "input_granularity": [
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Slide embedding"
+      ],
+      "code_url": "https://github.com/mahmoodlab/MADELEINE",
+      "code_license": "CC-BY-NC-ND 4.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/MahmoodLab/madeleine",
+      "weights_license": "MIT (Hugging Face card) / CC-BY-NC-ND 4.0 (GitHub repository)",
+      "related_methods": [
+        {
+          "method": "conch",
+          "relation": "uses-encoder"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-carcinoma-subtyping"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "cptac-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-lscc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-coad",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/madeleine/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "musk",
+      "title": "MUSK",
+      "short_name": "MUSK",
+      "summary": "A vision-language model built on a BEiT-3-style multimodal transformer (ViT-L scale, about 675M parameters). It is first pretrained with masked modelling on unpaired data, about 50 million TCGA image patches and 1 billion tokens of pathology text, and then aligned on about 1 million image-caption pairs. Its image embeddings are used for patch classification and, pooled over tiles, for slide-level biomarker and outcome prediction, while the text side supports zero-shot classification, retrieval and visual question answering.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2025,
+      "venue": "Nature 638, 769-778 (2025)",
+      "tasks": [
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding",
+        "Text embedding / vision-language alignment",
+        "Zero-shot prediction from text prompts"
+      ],
+      "code_url": "https://github.com/lilab-stanford/MUSK",
+      "code_license": "CC-BY-NC-ND 4.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/xiangjx/musk",
+      "weights_license": "CC-BY-NC-ND 4.0",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "sicapv2",
+          "use": "evaluation",
+          "task": "gleason-pattern-classification"
+        },
+        {
+          "dataset": "bracs",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "ebrains",
+          "use": "evaluation",
+          "task": "glioma-idh-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/musk/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "path-foundation",
+      "title": "Path Foundation",
+      "short_name": "Path Foundation",
+      "summary": "Google's compact ViT-S patch encoder, trained with Masked Siamese Networks plus pathology-specific augmentations on 60 million patches from FFPE TCGA slides of 32 solid-tumour studies, sampled at 5x, 10x and 20x. It turns a 224 x 224 H&E patch into a 384-dimensional embedding and is released as part of Google's Health AI Developer Foundations (HAI-DEF) under its own terms of use.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2023,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": "https://github.com/Google-Health/path-foundation",
+      "code_license": "Apache 2.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/google/path-foundation",
+      "weights_license": "Health AI Developer Foundations terms of use",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/path-foundation/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "phikon",
+      "title": "Phikon",
+      "short_name": "Phikon",
+      "summary": "A ViT-Base tile encoder from Owkin, trained with iBOT masked-image modelling on about 40 million pan-cancer TCGA tiles. Its successor by name, Phikon-v2, is a ViT-L trained with DINOv2 on a different public dataset, so the two are catalogued as separate models.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2023,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": "https://github.com/owkin/HistoSSLscaling",
+      "code_license": null,
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://huggingface.co/owkin/phikon",
+      "weights_license": "Owkin non-commercial licence",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "tcga-luad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-carcinoma-subtyping"
+        },
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-read",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-stad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "evaluation",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "tcga-read",
+          "use": "evaluation",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "tcga-stad",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/phikon/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "phikon-v2",
+      "title": "Phikon-v2",
+      "short_name": "Phikon-v2",
+      "summary": "A ViT-L/16 encoder trained with DINOv2 on PANCAN-XL, about 456 million tiles from 58,359 H&E slides across 132 public datasets (TCGA, CPTAC, GTEx and others) and four internal datasets per the preprint, and benchmarked on slide-level biomarker and diagnosis tasks with external validation cohorts.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": null,
+      "code_license": null,
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://huggingface.co/owkin/phikon-v2",
+      "weights_license": "Owkin non-commercial licence",
+      "related_methods": [
+        {
+          "method": "phikon",
+          "relation": "supersedes"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "cptac-ccrcc",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "cptac-lscc",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "fine-tuning",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "fine-tuning",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "fine-tuning",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "fine-tuning",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "tcga-gbm",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-lgg",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-read",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-stad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-skcm",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-lihc",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "cptac-coad",
+          "use": "pretraining",
+          "task": null
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "fine-tuning",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "tcga-read",
+          "use": "fine-tuning",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/phikon-v2/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "plip",
+      "title": "PLIP",
+      "short_name": "PLIP",
+      "summary": "A CLIP model (ViT-B/32 image encoder plus text encoder) further trained contrastively on OpenPath, about 208,000 pathology images paired with captions taken from medical Twitter posts, their top replies and a pathology-filtered slice of LAION. Its image embeddings feed linear classifiers, and the shared image-text space allows zero-shot labelling and text- or image-based retrieval.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2023,
+      "venue": "Nature Medicine 29, 2307-2316 (2023)",
+      "tasks": [
+        "roi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding",
+        "Text embedding / vision-language alignment",
+        "Zero-shot prediction from text prompts"
+      ],
+      "code_url": "https://github.com/PathologyFoundation/plip",
+      "code_license": "None stated",
+      "weights_availability": "Public download",
+      "weights_availability_key": "public",
+      "weights_url": "https://huggingface.co/vinid/plip",
+      "weights_license": "None stated",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/plip/",
+      "last_verified": "2026-11-28"
+    },
+    {
+      "id": "prism",
+      "title": "PRISM (Pathology Report and Image Summarization Model)",
+      "short_name": "PRISM",
+      "summary": "A multimodal generative slide-level foundation model from Paige and Microsoft Research. Built on frozen Virchow tile embeddings with a Perceiver aggregator and BioGPT language decoder, it is pretrained on MSKCC whole-slide images paired with clinical pathology reports to produce slide embeddings, zero-shot predictions from text prompts and free-text clinical reports.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": null,
+      "tasks": [
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Slide embedding",
+        "Text embedding / vision-language alignment",
+        "Zero-shot prediction from text prompts",
+        "Generated pathology text / report"
+      ],
+      "code_url": null,
+      "code_license": null,
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/paige-ai/Prism",
+      "weights_license": "CC-BY-NC-ND 4.0",
+      "related_methods": [
+        {
+          "method": "virchow",
+          "relation": "uses-encoder"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-carcinoma-subtyping"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-lscc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-coad",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/prism/",
+      "last_verified": "2026-12-19"
+    },
+    {
+      "id": "prov-gigapath",
+      "title": "Prov-GigaPath",
+      "short_name": "Prov-GigaPath",
+      "summary": "A whole-slide foundation model from Providence and Microsoft: a tile encoder pretrained on about 1.3 billion 256 x 256 tiles from 171,189 slides of the Providence health network, plus a LongNet-based slide encoder that turns tile embeddings and their coordinates into slide-level representations.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": "Nature",
+      "tasks": [
+        "representation-learning",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches",
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Patch embedding",
+        "Slide embedding"
+      ],
+      "code_url": "https://github.com/prov-gigapath/prov-gigapath",
+      "code_license": "Apache 2.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/prov-gigapath/prov-gigapath",
+      "weights_license": "Apache 2.0",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/prov-gigapath/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "roam",
+      "title": "ROAM (Region-graph Optimal-transport Mixture-of-experts)",
+      "short_name": "ROAM",
+      "summary": "A mixture-of-experts MIL aggregator for slide classification. Patch features are first pooled into local region tokens, and the regions are then shared out among several attention-pooling experts by optimal transport with a capacity limit per expert, so that no single expert takes over the slide. A graph penalty keeps neighbouring regions with the same expert.",
+      "category": "mil-aggregator",
+      "category_label": "MIL aggregator",
+      "year": 2026,
+      "venue": "IEEE BIBM 2026",
+      "tasks": [
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Slide-level prediction"
+      ],
+      "code_url": "https://github.com/xintian-99/ROAM",
+      "code_license": null,
+      "weights_availability": "None found in official sources",
+      "weights_availability_key": "none-found",
+      "weights_url": null,
+      "weights_license": null,
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-lscc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        }
+      ],
+      "href": "/pathology-atlas/methods/roam/",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "threads",
+      "title": "THREADS",
+      "short_name": "THREADS",
+      "summary": "A slide-level foundation model that turns CONCH v1.5 patch features into one 1024-dimensional slide embedding. Its slide encoder was trained to align each slide with the molecular profile (bulk RNA-seq or targeted DNA panel) of the same tissue, on 47,171 H&E slides from MGH, BWH, TCGA and GTEx.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2025,
+      "venue": "Nature Cancer 7, 1690-1708 (2026)",
+      "tasks": [
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches",
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Slide embedding"
+      ],
+      "code_url": "https://github.com/mahmoodlab/threadsmodel",
+      "code_license": "CC-BY-NC-ND 4.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/MahmoodLab/threads",
+      "weights_license": "CC-BY-NC-ND 4.0",
+      "related_methods": [
+        {
+          "method": "conch-v1-5",
+          "relation": "uses-encoder"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "bracs",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "fine-tuning",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "fine-tuning",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "fine-tuning",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "fine-tuning",
+          "task": "breast-carcinoma-subtyping"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "ebrains",
+          "use": "evaluation",
+          "task": "brain-tumour-subtyping"
+        },
+        {
+          "dataset": "tcga-gbm",
+          "use": "fine-tuning",
+          "task": "glioma-idh-status"
+        },
+        {
+          "dataset": "tcga-lgg",
+          "use": "fine-tuning",
+          "task": "glioma-idh-status"
+        },
+        {
+          "dataset": "ebrains",
+          "use": "evaluation",
+          "task": "glioma-idh-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/threads/",
+      "last_verified": "2026-12-17"
+    },
+    {
+      "id": "titan",
+      "title": "TITAN",
+      "short_name": "TITAN",
+      "summary": "A multimodal whole-slide foundation model: a six-layer ViT slide encoder over CONCH v1.5 patch features, pretrained with iBOT on 335,645 slides (Mass-340K) and then aligned with synthetic region captions and pathology reports. It outputs one slide embedding and also supports zero-shot classification and report generation through its text components.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2025,
+      "venue": "Nature Medicine 31, 3749-3761 (2025)",
+      "tasks": [
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches",
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Slide embedding",
+        "Text embedding / vision-language alignment",
+        "Zero-shot prediction from text prompts"
+      ],
+      "code_url": "https://github.com/mahmoodlab/TITAN",
+      "code_license": "CC-BY-NC-ND 4.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/MahmoodLab/TITAN",
+      "weights_license": "CC-BY-NC-ND 4.0",
+      "related_methods": [
+        {
+          "method": "conch-v1-5",
+          "relation": "uses-encoder"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "bracs",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-lscc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "cptac-ccrcc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-carcinoma-subtyping"
+        },
+        {
+          "dataset": "tcga-brca",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "ebrains",
+          "use": "evaluation",
+          "task": "brain-tumour-subtyping"
+        },
+        {
+          "dataset": "tcga-gbm",
+          "use": "evaluation",
+          "task": "glioma-idh-status"
+        },
+        {
+          "dataset": "tcga-lgg",
+          "use": "evaluation",
+          "task": "glioma-idh-status"
+        },
+        {
+          "dataset": "ebrains",
+          "use": "evaluation",
+          "task": "glioma-idh-status"
+        },
+        {
+          "dataset": "tcga-coad",
+          "use": "evaluation",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "tcga-read",
+          "use": "evaluation",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "cptac-coad",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/titan/",
+      "last_verified": "2026-11-24"
+    },
+    {
+      "id": "transmil",
+      "title": "TransMIL",
+      "short_name": "TransMIL",
+      "summary": "Transformer-based correlated MIL. Instead of treating patches as independent samples, it uses self-attention to model correlations between them, aiming to capture both morphological and spatial information before predicting a slide label.",
+      "category": "mil-aggregator",
+      "category_label": "MIL aggregator",
+      "year": 2021,
+      "venue": "NeurIPS 2021",
+      "tasks": [
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Pre-extracted patch features (bag per WSI)"
+      ],
+      "output_granularity": [
+        "Slide-level prediction"
+      ],
+      "code_url": "https://github.com/szc19990412/TransMIL",
+      "code_license": "GPL-3.0",
+      "weights_availability": "None found in official sources",
+      "weights_availability_key": "none-found",
+      "weights_url": null,
+      "weights_license": null,
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        }
+      ],
+      "href": "/pathology-atlas/methods/transmil/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "uni",
+      "title": "UNI",
+      "short_name": "UNI",
+      "summary": "A ViT-L/16 image encoder pretrained with DINOv2 self-supervision on more than 100 million patches from over 100,000 H&E WSIs. It produces 1024-dimensional patch features that downstream heads (for example attention MIL) turn into slide predictions.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": "Nature Medicine",
+      "tasks": [
+        "representation-learning",
+        "wsi-classification",
+        "roi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": "https://github.com/mahmoodlab/UNI",
+      "code_license": "CC-BY-NC-ND 4.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/MahmoodLab/UNI",
+      "weights_license": "CC-BY-NC-ND 4.0",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "bracs",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "camelyon17-wilds",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "tcga-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-lusc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-luad",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "cptac-lscc",
+          "use": "evaluation",
+          "task": "nsclc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kirp",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "tcga-kich",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "cptac-ccrcc",
+          "use": "evaluation",
+          "task": "rcc-subtyping"
+        },
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "tcga-gbm",
+          "use": "evaluation",
+          "task": "glioma-idh-status"
+        },
+        {
+          "dataset": "tcga-lgg",
+          "use": "evaluation",
+          "task": "glioma-idh-status"
+        },
+        {
+          "dataset": "ebrains",
+          "use": "evaluation",
+          "task": "glioma-idh-status"
+        },
+        {
+          "dataset": "ebrains",
+          "use": "evaluation",
+          "task": "brain-tumour-subtyping"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        },
+        {
+          "dataset": "breakhis",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "chaoyang",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        }
+      ],
+      "href": "/pathology-atlas/methods/uni/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "uni2-h",
+      "title": "UNI 2 (UNI2-h)",
+      "short_name": "UNI2-h",
+      "summary": "The second-generation UNI encoder: a ViT-H/14 trained with DINOv2 on more than 200 million tiles from H&E and IHC slides at Mass General Brigham. It is a separate model from UNI, with its own weights and model card, and produces patch embeddings for downstream heads.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2025,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": "https://github.com/mahmoodlab/UNI",
+      "code_license": "CC-BY-NC-ND 4.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/MahmoodLab/UNI2-h",
+      "weights_license": "CC-BY-NC-ND 4.0",
+      "related_methods": [
+        {
+          "method": "uni",
+          "relation": "supersedes"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "camelyon17-wilds",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "ebrains",
+          "use": "evaluation",
+          "task": "brain-tumour-subtyping"
+        }
+      ],
+      "href": "/pathology-atlas/methods/uni2-h/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "virchow",
+      "title": "Virchow",
+      "short_name": "Virchow",
+      "summary": "A 632M-parameter ViT-H/14 image encoder trained with DINOv2 on about 1.5 million whole-slide images from Memorial Sloan Kettering Cancer Center, used for tile-level probing and as the backbone of a pan-cancer slide-level detector in its paper.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": "Nature Medicine",
+      "tasks": [
+        "representation-learning",
+        "roi-classification",
+        "wsi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": null,
+      "code_license": "Apache 2.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/paige-ai/Virchow",
+      "weights_license": "Apache 2.0",
+      "related_methods": [],
+      "datasets": [
+        {
+          "dataset": "camelyon17-wilds",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "crc-val-he-7k",
+          "use": "evaluation",
+          "task": "colorectal-tissue-classification"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/virchow/",
+      "last_verified": "2026-11-20"
+    },
+    {
+      "id": "virchow2",
+      "title": "Virchow2",
+      "short_name": "Virchow2",
+      "summary": "A successor to Virchow trained on about 3.1 million MSKCC whole-slide images with tiles sampled at several magnifications (5x to 40x). Same ViT-H/14 size as Virchow (plus 4 register tokens) but a separate model with different data, weights and licence.",
+      "category": "foundation-model",
+      "category_label": "Foundation model (encoder)",
+      "year": 2024,
+      "venue": null,
+      "tasks": [
+        "representation-learning",
+        "roi-classification"
+      ],
+      "organs": [],
+      "input_granularity": [
+        "Image patches"
+      ],
+      "output_granularity": [
+        "Patch embedding"
+      ],
+      "code_url": null,
+      "code_license": "CC-BY-NC-ND 4.0",
+      "weights_availability": "Gated (request access)",
+      "weights_availability_key": "gated",
+      "weights_url": "https://huggingface.co/paige-ai/Virchow2",
+      "weights_license": "CC-BY-NC-ND 4.0",
+      "related_methods": [
+        {
+          "method": "virchow",
+          "relation": "supersedes"
+        }
+      ],
+      "datasets": [
+        {
+          "dataset": "camelyon17-wilds",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "pcam",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "mhist",
+          "use": "evaluation",
+          "task": "colorectal-polyp-classification"
+        },
+        {
+          "dataset": "bach",
+          "use": "evaluation",
+          "task": "breast-lesion-subtyping"
+        },
+        {
+          "dataset": "camelyon16",
+          "use": "evaluation",
+          "task": "lymph-node-metastasis-detection"
+        },
+        {
+          "dataset": "panda",
+          "use": "evaluation",
+          "task": "gleason-grading"
+        },
+        {
+          "dataset": "bcnb",
+          "use": "evaluation",
+          "task": "breast-receptor-status"
+        },
+        {
+          "dataset": "paip2020",
+          "use": "evaluation",
+          "task": "msi-status"
+        }
+      ],
+      "href": "/pathology-atlas/methods/virchow2/",
+      "last_verified": "2026-11-20"
+    }
+  ]
+}
