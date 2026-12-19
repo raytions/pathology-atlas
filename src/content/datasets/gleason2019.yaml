@@ -1,0 +1,74 @@
+id: gleason2019
+title: Gleason2019
+aliases: [MICCAI 2019 Gleason Challenge, Gleason 2019]
+summary: >-
+  The MICCAI 2019 prostate Gleason grading challenge dataset of H&E tissue microarray (TMA) cores,
+  each annotated in pixel-level detail by up to six expert pathologists (released as Maps 1–6). It
+  supports both pixel-level Gleason pattern segmentation and core-level Gleason score prediction,
+  explicitly exposing inter-observer variability among pathologists.
+organs: [prostate]
+diseases: [prostate-adenocarcinoma]
+tasks: [gleason-pattern-classification, gleason-grading]
+specimen: H&E prostate cancer tissue microarray (TMA) core images with independent pixel-level Gleason pattern masks from six expert pathologists.
+stains: [he]
+data_units: [tma]
+annotation_granularity: [pixel-mask, slide-label]
+version:
+  value: MICCAI 2019 Grand Challenge release (Training and Test TMA core sets + pathologist label Maps 1-6)
+  source: gleason2019-data
+splits:
+  value: Separate official Training and Test TMA core datasets provided on the Grand Challenge portal; six independent pathologist annotation maps (Maps 1-6) accompany the cores.
+  source: gleason2019-data
+evaluation_protocol:
+  value: Two challenge tracks — Task 1 pixel-level Gleason grade prediction and Task 2 core-level Gleason score prediction, evaluated against multi-expert consensus.
+  source: gleason2019-site
+access:
+  method: platform-account
+  details: Register on Grand Challenge and join the Gleason2019 challenge to access the Training, Test and Maps 1-6 downloads.
+  source: gleason2019-rules
+terms:
+  license: Challenge terms (no named open licence; no redistribution)
+  redistribution: The official rules permit publishing methods developed on the data with citation, and explicitly state "Participating teams are not allowed to share the data."
+  source: gleason2019-rules
+official_url: https://gleason2019.grand-challenge.org/
+primary_paper: nir-2018
+limitations:
+  - value: Exact core counts are omitted from the scale table because the official Grand Challenge pages do not print them and secondary papers disagree on training counts; confirm directly against the downloaded archive.
+    source: gleason2019-data
+  - value: Redistribution of the TMA images or annotations is prohibited by the challenge rules, and annotation maps come from six pathologists with notable inter-observer disagreement.
+    source: gleason2019-rules
+review_status: verified
+last_verified: 2026-12-19
+reviewer_notes: >-
+  Official Grand Challenge pages (overview, Download Data / Register, Rules) were verified in browser
+  on 2026-12-19. Secondary papers often cite 244 train + 87 test = 331 TMA cores (and one open paper
+  printed a typo of 224 + 87 = 331), while Nir et al. 2018 used 333 TMA cores; scale counts are left
+  unverified until an editor inspects the official archive directly.
+sources:
+  - key: gleason2019-site
+    title: "MICCAI 2019 Gleason2019 Challenge: overview page (grand-challenge.org)"
+    url: https://gleason2019.grand-challenge.org/
+    kind: challenge-page
+    accessed: 2026-12-19
+  - key: gleason2019-data
+    title: "MICCAI 2019 Gleason2019 Challenge: Download Data page (grand-challenge.org)"
+    url: https://gleason2019.grand-challenge.org/Register/
+    kind: challenge-page
+    accessed: 2026-12-19
+  - key: gleason2019-rules
+    title: "MICCAI 2019 Gleason2019 Challenge: Rules page (grand-challenge.org)"
+    url: https://gleason2019.grand-challenge.org/Rules/
+    kind: challenge-page
+    accessed: 2026-12-19
+  - key: nir-2018
+    title: "Nir G. et al. Automatic grading of prostate cancer in digitized histopathology images: Learning from multiple experts. Med Image Anal 50, 167-180 (2018)"
+    url: https://doi.org/10.1016/j.media.2018.09.005
+    kind: paper
+    accessed: 2026-12-19
+    note: Primary reference listed on the Gleason2019 challenge overview page.
+  - key: karimi-2020
+    title: "Karimi D. et al. Deep Learning-Based Gleason Grading of Prostate Cancer From Histopathology Images—Role of Multiscale Decision Aggregation and Data Augmentation. IEEE J Biomed Health Inform 24(5), 1413-1426 (2020)"
+    url: https://doi.org/10.1109/JBHI.2019.2944643
+    kind: paper
+    accessed: 2026-12-19
+    note: Second reference listed on the Gleason2019 challenge overview page.

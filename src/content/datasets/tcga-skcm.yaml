@@ -1,0 +1,63 @@
+id: tcga-skcm
+title: TCGA-SKCM
+aliases: [TCGA Skin Cutaneous Melanoma]
+summary: >-
+  Diagnostic H&E whole-slide images from The Cancer Genome Atlas Skin Cutaneous Melanoma project,
+  paired with clinical survival follow-up and genomic profiles. Used widely in pan-cancer survival
+  prediction benchmarks and foundation-model pretraining cohorts.
+organs: [skin]
+diseases: [cutaneous-melanoma]
+tasks: [melanoma-survival-prediction]
+specimen: FFPE H&E diagnostic slides of primary and metastatic cutaneous melanoma from multiple TCGA tissue source sites (Aperio SVS format).
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [patient-label, slide-label]
+scale:
+  patients:
+    value: 433
+    source: gdc-skcm
+    note: Cases with at least one FFPE diagnostic slide in GDC Data Release 46.0 (2026-08-10).
+  slides:
+    value: 475
+    source: gdc-skcm
+    note: FFPE diagnostic slides (SVS) in GDC Data Release 46.0; tissue frozen sections are excluded.
+  storage:
+    value: 549.3 GB (475 diagnostic SVS files)
+    source: gdc-skcm
+version:
+  value: GDC Data Release 46.0 (August 2026)
+  source: gdc-skcm
+access:
+  method: open-download
+  details: Diagnostic slide images and open-tier clinical metadata download directly from the NCI Genomic Data Commons (GDC) portal or GDC Data Transfer Tool without registration.
+  source: gdc-policy
+terms:
+  license: No licence stated by GDC or NCI.
+  redistribution: Open-access TCGA data carry no separate software/data licence from NCI; users follow GDC publication and attribution guidelines and must not attempt patient re-identification.
+  source: gdc-policy
+official_url: https://portal.gdc.cancer.gov/projects/TCGA-SKCM
+primary_paper: tcga-skcm-2015
+limitations:
+  - value: No official train / test split exists; TCGA-SKCM mixes primary and metastatic melanoma samples and appears in the pretraining archives of many pathology foundation models.
+    source: tcga-skcm-2015
+  - value: Diagnostic slides vary in scanner, staining and tissue quality across contributing centres, and clinical follow-up is right-censored.
+    source: gdc-skcm
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: gdc-skcm
+    title: "NCI Genomic Data Commons (GDC): TCGA-SKCM project and diagnostic slide counts (Data Release 46.0)"
+    url: https://portal.gdc.cancer.gov/projects/TCGA-SKCM
+    kind: data-portal
+    accessed: 2026-12-19
+    note: Queried via api.gdc.cancer.gov/files filtering for Slide Image + Diagnostic Slide.
+  - key: gdc-policy
+    title: "NCI Genomic Data Commons: Data Access Policies"
+    url: https://gdc.cancer.gov/access-data/data-access-policies
+    kind: official-site
+    accessed: 2026-12-19
+  - key: tcga-skcm-2015
+    title: "The Cancer Genome Atlas Network. Genomic Classification of Cutaneous Melanoma. Cell 161, 1681-1696 (2015)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4580370/
+    kind: paper
+    accessed: 2026-12-19

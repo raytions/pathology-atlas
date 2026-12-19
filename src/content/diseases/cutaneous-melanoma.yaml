@@ -1,0 +1,16 @@
+id: cutaneous-melanoma
+title: Cutaneous melanoma
+organs: [skin]
+synonyms: [Skin cutaneous melanoma, SKCM, Malignant melanoma of skin]
+summary: >-
+  A malignant neoplasm arising from melanocytes of the skin. In computational pathology, TCGA-SKCM
+  diagnostic slides are used extensively for prognostic modelling, immune-microenvironment analysis
+  and pan-cancer representation pretraining.
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: tcga-skcm-2015
+    title: "The Cancer Genome Atlas Network. Genomic Classification of Cutaneous Melanoma. Cell 161, 1681-1696 (2015)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC4580370/
+    kind: paper
+    accessed: 2026-12-19

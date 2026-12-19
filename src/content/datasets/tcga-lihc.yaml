@@ -1,0 +1,61 @@
+id: tcga-lihc
+title: TCGA-LIHC
+aliases: [TCGA Liver Hepatocellular Carcinoma]
+summary: >-
+  Diagnostic H&E whole-slide images from The Cancer Genome Atlas Liver Hepatocellular Carcinoma
+  project, linked to clinical survival outcomes and multi-omic profiles. Widely used in pan-cancer
+  pretraining corpora and liver prognosis benchmarks.
+organs: [liver]
+diseases: [hepatocellular-carcinoma]
+tasks: [liver-cancer-survival-prediction]
+specimen: FFPE H&E diagnostic slides of hepatocellular carcinoma resections from multiple TCGA tissue source sites (Aperio SVS format).
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [patient-label, slide-label]
+scale:
+  patients:
+    value: 365
+    source: gdc-lihc
+    note: Cases with at least one FFPE diagnostic slide in GDC Data Release 46.0 (2026-08-10).
+  slides:
+    value: 379
+    source: gdc-lihc
+    note: FFPE diagnostic slides (SVS) in GDC Data Release 46.0; tissue frozen sections are excluded.
+  storage:
+    value: 468.9 GB (379 diagnostic SVS files)
+    source: gdc-lihc
+version:
+  value: GDC Data Release 46.0 (August 2026)
+  source: gdc-lihc
+access:
+  method: open-download
+  details: Diagnostic slide images and open-tier clinical metadata download directly from the NCI Genomic Data Commons (GDC) portal or GDC Data Transfer Tool without registration.
+  source: gdc-policy
+terms:
+  license: No licence stated by GDC or NCI.
+  redistribution: Open-access TCGA data carry no separate software/data licence from NCI; users follow GDC publication and attribution guidelines and must not attempt patient re-identification.
+  source: gdc-policy
+official_url: https://portal.gdc.cancer.gov/projects/TCGA-LIHC
+primary_paper: tcga-lihc-2017
+limitations:
+  - value: No official train / test split exists, and TCGA-LIHC is included in the pretraining cohorts of several pan-cancer encoders (such as HIPT and Phikon-v2), which can confound internal cross-validation scores.
+    source: tcga-lihc-2017
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: gdc-lihc
+    title: "NCI Genomic Data Commons (GDC): TCGA-LIHC project and diagnostic slide counts (Data Release 46.0)"
+    url: https://portal.gdc.cancer.gov/projects/TCGA-LIHC
+    kind: data-portal
+    accessed: 2026-12-19
+    note: Queried via api.gdc.cancer.gov/files filtering for Slide Image + Diagnostic Slide.
+  - key: gdc-policy
+    title: "NCI Genomic Data Commons: Data Access Policies"
+    url: https://gdc.cancer.gov/access-data/data-access-policies
+    kind: official-site
+    accessed: 2026-12-19
+  - key: tcga-lihc-2017
+    title: "The Cancer Genome Atlas Research Network. Comprehensive and Integrative Genomic Characterization of Hepatocellular Carcinoma. Cell 169, 1327-1341.e23 (2017)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680778/
+    kind: paper
+    accessed: 2026-12-19

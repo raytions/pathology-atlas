@@ -1,0 +1,16 @@
+id: hepatocellular-carcinoma
+title: Hepatocellular carcinoma
+organs: [liver]
+synonyms: [HCC, Liver hepatocellular carcinoma, LIHC]
+summary: >-
+  The most common primary liver cancer, arising from hepatocytes often in the setting of chronic
+  hepatitis or cirrhosis. Whole-slide benchmarks centre on TCGA-LIHC for pan-cancer pretraining,
+  tumour grading and survival prediction.
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: tcga-lihc-2017
+    title: "The Cancer Genome Atlas Research Network. Comprehensive and Integrative Genomic Characterization of Hepatocellular Carcinoma. Cell 169, 1327-1341.e23 (2017)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680778/
+    kind: paper
+    accessed: 2026-12-19

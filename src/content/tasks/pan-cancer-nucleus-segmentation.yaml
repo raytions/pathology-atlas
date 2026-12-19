@@ -1,7 +1,7 @@
 id: pan-cancer-nucleus-segmentation
 title: Pan-cancer nucleus segmentation & classification
 scope: specific
-organs: [breast, colorectum, kidney, lung, prostate, stomach]
+organs: [breast, colorectum, kidney, liver, lung, prostate, skin, stomach]
 diseases: []
 broader: [nucleus-instance-segmentation]
 prediction_target: Per-nucleus instance masks and five-class cell labels (neoplastic, non-neoplastic epithelial, inflammatory, connective, dead) across multiple tissue types.

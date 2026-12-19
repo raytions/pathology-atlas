@@ -135,6 +135,12 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL heads trained on TCGA-COAD / READ, median bootstrap AUC), "Paip" column: 0.941.
+  - dataset: unitopatho
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: gpfm-preprint
+    note: >-
+      Third-party result, reported by the GPFM authors (Ma et al., arXiv 2407.18449 v1 Extended Data Table A24), not by this model's authors: Balanced ACC 0.522 (0.499-0.550), Weighted F1 0.527 (0.501-0.550), AUC 0.865 (0.855-0.875).
 limitations:
   - value: The publicly released weights omit the multimodal (captioning) decoder; the README states that the image and text encoders are intact.
     source: conch-repo
@@ -172,3 +178,8 @@ sources:
     url: https://arxiv.org/abs/2409.09173v1
     kind: preprint
     accessed: 2026-11-28
+  - key: gpfm-preprint
+    title: "Ma J. et al. Towards A Generalizable Pathology Foundation Model via Unified Knowledge Distillation (arXiv 2407.18449 v1)"
+    url: https://arxiv.org/abs/2407.18449v1
+    kind: preprint
+    accessed: 2026-12-19

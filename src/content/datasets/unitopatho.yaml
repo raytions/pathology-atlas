@@ -1,0 +1,67 @@
+id: unitopatho
+title: UniToPatho
+aliases: [UNITOPATHO]
+summary: >-
+  An annotated colorectal polyp dataset of 9,536 H&E patches extracted from 292 whole-slide images
+  (one slide per patient) at the University of Turin, labelled across six classes covering normal
+  tissue, hyperplastic polyps and tubular or tubulo-villous adenomas with low- or high-grade
+  dysplasia. Released at two physical crop scales (800 µm and 7,000 µm) with a patient-level
+  train / test split.
+organs: [colorectum]
+diseases: [colorectal-polyps]
+tasks: [colorectal-polyp-classification]
+specimen: H&E colorectal polyp slides from patients undergoing cancer screening at the University of Turin, scanned on a Hamamatsu Nanozoomer S210 at 20x (0.4415 µm/px).
+stains: [he]
+data_units: [patch]
+annotation_granularity: [patch-label]
+scale:
+  patients:
+    value: 292
+    source: unitopatho-paper
+    note: One slide per patient (292 WSIs across 292 distinct patients).
+  slides:
+    value: 292
+    source: unitopatho-paper
+    note: Source whole-slide images (204 training, 88 test); the public release ships cropped patches rather than raw WSIs.
+  patches:
+    value: 9536
+    source: unitopatho-paper
+    note: 8,669 patches at 800 x 800 µm (1,812 x 1,812 px) and 867 patches at 7,000 x 7,000 µm (15,855 x 15,855 px).
+version:
+  value: ICIP 2021 public release on IEEE DataPort (paper arXiv 2101.09991 v2)
+  source: unitopatho-paper
+splits:
+  value: Fixed 70:30 slide- and patient-level split (204 training slides, 88 test slides; no patient appears in both splits).
+  source: unitopatho-paper
+evaluation_protocol:
+  value: Six-class colorectal polyp and adenoma dysplasia classification (NORM, HP, TA.LG, TA.HG, TVA.LG, TVA.HG), evaluated with balanced accuracy (BA).
+  source: unitopatho-paper
+access:
+  method: registration
+  details: Open-access dataset hosted on IEEE DataPort (ieee-dataport.org/open-access/unitopatho; requires a free IEEE DataPort account to download); PyTorch and ECVL data loaders are in EIDOSLAB/UNITOPATHO.
+  source: unitopatho-repo
+official_url: https://github.com/EIDOSLAB/UNITOPATHO
+primary_paper: unitopatho-paper
+limitations:
+  - value: Single-centre cohort acquired on a single scanner model (Hamamatsu Nanozoomer S210), and class balance is skewed with relatively few hyperplastic polyp samples.
+    source: unitopatho-paper
+  - value: Patch-level dataset terms on IEEE DataPort were not opened directly here (only open-access hosting and citation notice in the repository README were checked), so licence stays unverified.
+    source: unitopatho-repo
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: unitopatho-paper
+    title: "Barbano C. A. et al. UniToPatho, a Labeled Histopathological Dataset for Colorectal Polyps Classification and Adenoma Dysplasia Grading. IEEE ICIP 2021 (arXiv 2101.09991 v2)"
+    url: https://arxiv.org/abs/2101.09991v2
+    kind: paper
+    accessed: 2026-12-19
+  - key: unitopatho-repo
+    title: EIDOSLAB/UNITOPATHO (GitHub)
+    url: https://github.com/EIDOSLAB/UNITOPATHO
+    kind: repository
+    accessed: 2026-12-19
+  - key: unitopatho-dataport
+    title: "UniToPatho on IEEE DataPort (open-access dataset page)"
+    url: https://ieee-dataport.org/open-access/unitopatho
+    kind: data-portal
+    accessed: 2026-12-19

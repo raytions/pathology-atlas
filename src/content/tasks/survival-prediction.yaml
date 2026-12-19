@@ -1,0 +1,18 @@
+id: survival-prediction
+title: Survival & prognosis prediction
+scope: general
+broader: []
+prediction_target: Patient-level time-to-event risk score (overall or disease-specific survival) from H&E whole-slide images, typically scored with Harrell's concordance index (C-index).
+summary: >-
+  Predicting patient survival outcomes directly from histology slides under right-censored
+  follow-up (commonly via Cox proportional hazards or discrete-time negative log-likelihood heads on
+  frozen patch or slide embeddings). Unlike classification tasks, scores depend heavily on follow-up
+  censoring, cohort composition and whether the encoder was pretrained on the evaluated TCGA cohort.
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: gpfm-preprint
+    title: "Ma J. et al. Towards A Generalizable Pathology Foundation Model via Unified Knowledge Distillation (arXiv 2407.18449 v1)"
+    url: https://arxiv.org/abs/2407.18449v1
+    kind: preprint
+    accessed: 2026-12-19

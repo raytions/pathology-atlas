@@ -7,7 +7,7 @@ summary: >-
   knowledge distillation from UNI, CONCH and Phikon over 190 million patches from ~86,000 slides
   across TCGA, GTEx, CPTAC and over 30 public cohorts.
 category: foundation-model
-tasks: [representation-learning, roi-classification, wsi-classification]
+tasks: [representation-learning, roi-classification, wsi-classification, survival-prediction]
 organs: []
 input_granularity: [patch]
 output_granularity: [patch-embedding]
@@ -101,6 +101,21 @@ datasets:
     task: lymph-node-metastasis-detection
     evidence: gpfm-preprint
     note: Patch-level metastatic tissue classification on PCam (arXiv v1 Extended Data Table A29).
+  - dataset: tcga-skcm
+    use: evaluation
+    task: melanoma-survival-prediction
+    evidence: gpfm-preprint
+    note: >-
+      Five-fold cross-validation survival prediction on TCGA-SKCM (arXiv v1 Extended Data Table
+      A19): C-index 0.777 (95% CI 0.716-0.838). Pretraining archive includes TCGA slides.
+  - dataset: unitopatho
+    use: evaluation
+    task: colorectal-polyp-classification
+    evidence: gpfm-preprint
+    note: >-
+      Patch-level six-class colorectal polyp classification on UniToPatho (arXiv v1 Extended Data
+      Table A24): Balanced ACC 0.444 (0.420-0.463), Weighted F1 0.433 (0.412-0.456), AUC 0.844
+      (0.834-0.851).
 related_methods:
   - method: uni
     relation: distilled-from

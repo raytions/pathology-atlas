@@ -6,7 +6,7 @@ summary: >-
   tissue types, built through seven semi-automatic annotation rounds verified by pathologists.
   Released as three standardised folds of 256 x 256 patches at 40x resolution, it is the primary
   multi-organ benchmark for cell-level segmentation models.
-organs: [breast, colorectum, kidney, lung, prostate, stomach]
+organs: [breast, colorectum, kidney, liver, lung, prostate, skin, stomach]
 diseases: []
 tasks: [pan-cancer-nucleus-segmentation]
 specimen: FFPE H&E tissue fields (frozen sections excluded) resized to 40x resolution across 19 organ/tissue types (including breast, colon, kidney, lung, prostate, stomach, skin, liver and 11 others), retaining realistic clinical artifacts.

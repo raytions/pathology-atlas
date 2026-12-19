@@ -165,6 +165,16 @@ datasets:
     evidence: hipt-preprint
     note: >-
       Appendix A, Table 3 (caption below the table): "STAD" row, 371 slides and 14,664 regions.
+  - dataset: tcga-skcm
+    use: pretraining
+    evidence: hipt-preprint
+    note: >-
+      Appendix A, Table 3 (caption below the table): "SKCM" row, 456 slides and 19,415 regions.
+  - dataset: tcga-lihc
+    use: pretraining
+    evidence: hipt-preprint
+    note: >-
+      Appendix A, Table 3 (caption below the table): "LIHC" row, 375 slides and 19,358 regions.
 limitations:
   - value: >-
       The authors note that ViT-256-16 was pretrained on almost all of TCGA while evaluation lacks

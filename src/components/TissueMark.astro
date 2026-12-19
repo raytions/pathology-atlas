@@ -7,7 +7,7 @@
  * gastric pits and glands in two rows. Pass `organ` to pick the organ's variant.
  * Deterministic pseudo-random layout so builds are reproducible.
  */
-type Variant = 'glands' | 'crypts' | 'node' | 'alveoli' | 'tubules' | 'glia' | 'pits' | 'field';
+type Variant = 'glands' | 'crypts' | 'node' | 'alveoli' | 'tubules' | 'glia' | 'pits' | 'epidermis' | 'lobules' | 'field';
 interface Props {
   variant?: Variant;
   organ?: string;
@@ -22,11 +22,13 @@ const ORGAN_VARIANT: Record<string, Variant> = {
   kidney: 'tubules',
   brain: 'glia',
   stomach: 'pits',
+  skin: 'epidermis',
+  liver: 'lobules',
 };
 const { organ, class: cls } = Astro.props;
 const variant: Variant = (organ ? ORGAN_VARIANT[organ] : undefined) ?? Astro.props.variant ?? 'field';
 
-const SEED: Record<Variant, number> = { glands: 7, crypts: 11, node: 19, alveoli: 23, tubules: 29, glia: 31, pits: 37, field: 3 };
+const SEED: Record<Variant, number> = { glands: 7, crypts: 11, node: 19, alveoli: 23, tubules: 29, glia: 31, pits: 37, epidermis: 41, lobules: 43, field: 3 };
 let seed = SEED[variant];
 const rand = () => {
   seed = (seed * 16807) % 2147483647;
@@ -69,6 +71,14 @@ const glands: Gland[] =
             { cx: 44, cy: 44, r: 13 }, { cx: 104, cy: 30, r: 11 }, { cx: 186, cy: 38, r: 14 },
             { cx: 34, cy: 112, r: 12 }, { cx: 206, cy: 108, r: 13 }, { cx: 52, cy: 178, r: 14 },
             { cx: 120, cy: 186, r: 12 }, { cx: 192, cy: 176, r: 13 },
+          ]
+      : variant === 'epidermis'
+        ? [32, 74, 118, 162, 206].map((cx, i) => ({ cx, cy: 62 + (i % 2) * 14, r: 18, ry: 28 }))
+      : variant === 'lobules'
+        ? [
+            { cx: 68, cy: 66, r: 12 }, { cx: 172, cy: 66, r: 12 },
+            { cx: 120, cy: 122, r: 14 },
+            { cx: 64, cy: 176, r: 11 }, { cx: 176, cy: 176, r: 11 },
           ]
       : [
           { cx: 80, cy: 90, r: 26 },

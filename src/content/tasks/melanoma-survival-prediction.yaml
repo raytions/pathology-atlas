@@ -1,0 +1,19 @@
+id: melanoma-survival-prediction
+title: Melanoma survival prediction
+scope: specific
+organs: [skin]
+diseases: [cutaneous-melanoma]
+broader: [survival-prediction]
+prediction_target: Patient-level survival risk score on cutaneous melanoma WSIs, evaluated with Harrell's C-index.
+summary: >-
+  Estimating patient survival risk from H&E slides of cutaneous melanoma, most commonly evaluated by
+  cross-validation on TCGA-SKCM. Because TCGA-SKCM contains both primary and metastatic specimens,
+  compare case filtering and pretraining overlap alongside C-index values.
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: gpfm-preprint
+    title: "Ma J. et al. Towards A Generalizable Pathology Foundation Model via Unified Knowledge Distillation (arXiv 2407.18449 v1)"
+    url: https://arxiv.org/abs/2407.18449v1
+    kind: preprint
+    accessed: 2026-12-19

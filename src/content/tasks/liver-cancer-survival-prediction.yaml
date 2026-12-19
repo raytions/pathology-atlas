@@ -1,0 +1,19 @@
+id: liver-cancer-survival-prediction
+title: Liver cancer survival prediction
+scope: specific
+organs: [liver]
+diseases: [hepatocellular-carcinoma]
+broader: [survival-prediction]
+prediction_target: Patient-level survival risk score on hepatocellular carcinoma WSIs, evaluated with Harrell's C-index.
+summary: >-
+  Estimating survival outcome from H&E whole-slide images of hepatocellular carcinoma, centred on
+  the TCGA-LIHC cohort. C-index estimates vary across fold splits and clinical endpoints (overall
+  versus disease-specific survival).
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: tcga-lihc-2017
+    title: "The Cancer Genome Atlas Research Network. Comprehensive and Integrative Genomic Characterization of Hepatocellular Carcinoma. Cell 169, 1327-1341.e23 (2017)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC5680778/
+    kind: paper
+    accessed: 2026-12-19

@@ -155,6 +155,16 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Part of the PANCAN-XL pretraining set: 400 FFPE + 755 frozen slides (arXiv v1 Extended Table 6).
+  - dataset: tcga-skcm
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 475 FFPE + 475 frozen slides (arXiv v1 Extended Table 6).
+  - dataset: tcga-lihc
+    use: pretraining
+    evidence: phikon2-preprint
+    note: >-
+      Part of the PANCAN-XL pretraining set: 372 FFPE + 491 frozen slides (arXiv v1 Extended Table 6).
   - dataset: cptac-coad
     use: pretraining
     evidence: phikon2-preprint
