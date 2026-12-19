@@ -1,0 +1,19 @@
+id: colonic-nucleus-segmentation
+title: Colonic nucleus segmentation & classification
+scope: specific
+organs: [colorectum]
+diseases: [colorectal-cancer]
+broader: [nucleus-instance-segmentation]
+prediction_target: Per-nucleus instance masks and six-class colon cell labels (epithelial, lymphocyte, plasma, neutrophil, eosinophil, connective).
+summary: >-
+  Large-scale instance segmentation and six-class typing of colonic nuclei on H&E tissue regions,
+  separating epithelial, connective and four inflammatory cell types. Multi-class panoptic quality
+  is strongly sensitive to rare granulocyte classes (neutrophils and eosinophils).
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: lizard-paper
+    title: "Graham S. et al. Lizard: A Large-Scale Dataset for Colonic Nuclear Instance Segmentation and Classification. ICCVW 2021 (arXiv 2108.11195 v1)"
+    url: https://arxiv.org/abs/2108.11195v1
+    kind: paper
+    accessed: 2026-12-19

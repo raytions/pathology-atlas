@@ -1,0 +1,49 @@
+id: lizard
+title: Lizard
+aliases: [Lizard dataset]
+summary: >-
+  A large-scale colonic H&E dataset with 495,179 exhaustively segmented and classified nuclei across
+  291 tissue regions drawn from six public pathology sources (GlaS, CRAG, CoNSeP, DigestPath,
+  PanNuke and TCGA). Every nucleus carries an instance mask and one of six cell-type labels, making
+  it the primary benchmark for colon nuclear segmentation and tumour-microenvironment profiling.
+organs: [colorectum]
+diseases: [colorectal-cancer]
+tasks: [colonic-nucleus-segmentation]
+specimen: H&E colon tissue regions (average 1,016 x 917 px) at 20x objective magnification (~0.5 µm/px) assembled from six cohorts (DigestPath, CRAG, GlaS, PanNuke, CoNSeP and TCGA).
+stains: [he]
+data_units: [roi]
+annotation_granularity: [instance-mask]
+scale:
+  rois:
+    value: 291
+    source: lizard-paper
+    note: 291 colon tissue image regions containing 495,179 labelled nuclei (244,563 epithelial, 112,309 connective, 101,413 lymphocyte, 28,466 plasma, 4,824 neutrophil, 3,604 eosinophil; Table 3).
+version:
+  value: ICCVW 2021 initial release (paper arXiv 2108.11195 v1)
+  source: lizard-paper
+splits:
+  value: Patient-wise 3-fold cross-validation splits provided with the release, plus the TCGA subset (63,266 nuclei) held out as an independent external test set.
+  source: lizard-paper
+evaluation_protocol:
+  value: Binary Dice, binary panoptic quality (bPQ) and multi-class panoptic quality (mPQ) at IoU > 0.5 across six nucleus classes, reported as mean ± std over 3 folds and on the external TCGA test set.
+  source: lizard-paper
+official_url: https://openaccess.thecvf.com/content/ICCV2021W/CDPath/html/Graham_Lizard_A_Large-Scale_Dataset_for_Colonic_Nuclear_Instance_Segmentation_and_ICCVW_2021_paper.html
+primary_paper: lizard-paper
+limitations:
+  - value: Labels were produced by a multi-stage semi-automatic pipeline (HoVer-Net plus manual refinement and pathologist review); inter-pathologist concordance varies and rare classes (neutrophils 4,824, eosinophils 3,604) remain much harder than epithelial or connective nuclei.
+    source: lizard-paper
+  - value: Access route and release licence are left unverified because the Warwick TIA download page redirected to an institutional login on 2026-12-19.
+    source: lizard-cvf
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: lizard-paper
+    title: "Graham S. et al. Lizard: A Large-Scale Dataset for Colonic Nuclear Instance Segmentation and Classification. ICCVW 2021 (arXiv 2108.11195 v1)"
+    url: https://arxiv.org/abs/2108.11195v1
+    kind: paper
+    accessed: 2026-12-19
+  - key: lizard-cvf
+    title: "Graham S. et al. Lizard (CVF Open Access ICCVW 2021)"
+    url: https://openaccess.thecvf.com/content/ICCV2021W/CDPath/html/Graham_Lizard_A_Large-Scale_Dataset_for_Colonic_Nuclear_Instance_Segmentation_and_ICCVW_2021_paper.html
+    kind: paper
+    accessed: 2026-12-19

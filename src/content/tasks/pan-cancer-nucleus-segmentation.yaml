@@ -1,0 +1,20 @@
+id: pan-cancer-nucleus-segmentation
+title: Pan-cancer nucleus segmentation & classification
+scope: specific
+organs: [breast, colorectum, kidney, lung, prostate, stomach]
+diseases: []
+broader: [nucleus-instance-segmentation]
+prediction_target: Per-nucleus instance masks and five-class cell labels (neoplastic, non-neoplastic epithelial, inflammatory, connective, dead) across multiple tissue types.
+summary: >-
+  Simultaneous segmentation and five-class typing of cell nuclei across diverse organs on H&E
+  patches, led by the 19-tissue PanNuke benchmark. Models are judged by panoptic quality averaged
+  across tissue types so performance on rare organs and small dead nuclei is not hidden by majority
+  classes.
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: pannuke-preprint
+    title: "Gamper J. et al. PanNuke Dataset Extension, Insights and Baselines (arXiv 2003.10778 v1)"
+    url: https://arxiv.org/abs/2003.10778v1
+    kind: preprint
+    accessed: 2026-12-19

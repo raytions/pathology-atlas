@@ -1,0 +1,77 @@
+id: cellvit
+title: CellViT
+short_name: CellViT
+summary: >-
+  A Vision Transformer U-Net architecture for simultaneous nuclear instance segmentation and
+  cell-type classification, pairing pretrained ViT encoders (SAM-H or HIPT ViT-256) with a
+  HoVer-Net-style horizontal/vertical distance decoder. It supports large 1024 x 1024 inference
+  tiles for faster whole-slide processing than CNN baselines.
+category: segmentation-model
+tasks: [nucleus-instance-segmentation]
+organs: []
+input_granularity: [patch, wsi]
+output_granularity: [instance-mask]
+year: 2024
+venue:
+  value: Medical Image Analysis 94, 103143 (2024)
+  source: cellvit-paper
+primary_paper: cellvit-paper
+code:
+  url: https://github.com/TIO-IKIM/CellViT
+  license: Apache 2.0 with Commons Clause (component-dependent)
+  conditions: >-
+    Multi-part LICENSE file: SAM-derivative code and weights are Apache 2.0, while HIPT-derivative
+    components (CellViT256) carry Apache 2.0 with the Commons Clause prohibiting commercial sale or
+    exploitation without written permission from Mahmood Lab. The README notes that development has
+    moved to a successor repository (CellViT++).
+  source: cellvit-repo
+weights:
+  availability: public
+  url: https://github.com/TIO-IKIM/CellViT
+  license: Apache 2.0 (SAM-H) / Apache 2.0 with Commons Clause (CellViT256)
+  conditions: >-
+    PanNuke-trained checkpoints for CellViT-SAM-H and CellViT256 (at 0.25 µm/px and 0.50 µm/px)
+    download openly from links in the repository README, no access request.
+  source: cellvit-repo
+datasets:
+  - dataset: pannuke
+    use: evaluation
+    task: pan-cancer-nucleus-segmentation
+    evidence: cellvit-preprint
+    note: >-
+      Official 3-fold cross-validation at 0.25 µm/px averaged across 19 tissue types (arXiv v2 Table
+      3, HoVer-Net decoder): CellViT-SAM-H achieves mPQ 0.4980 ± 0.0413 and bPQ 0.6793 ± 0.0318;
+      CellViT256 achieves mPQ 0.4846 ± 0.0503 and bPQ 0.6696 ± 0.0340. Downscaled 0.50 µm/px results
+      are reported in Appendix Table A.1.
+related_methods:
+  - method: hover-net
+    relation: related-to
+    source: cellvit-preprint
+    note: Uses a HoVer-Net-style multi-branch horizontal/vertical distance map decoder for separating clustered nuclei.
+  - method: hipt
+    relation: uses-encoder
+    source: cellvit-preprint
+    note: CellViT256 initialises its ViT-S/16 encoder from HIPT's pretrained ViT-256 checkpoint.
+limitations:
+  - value: Performance drops noticeably when trained and evaluated on 0.50 µm/px (20x) slides compared to 0.25 µm/px (40x), especially on small dead-cell nuclei.
+    source: cellvit-preprint
+  - value: The original repository has been superseded by CellViT++ (TIO-IKIM/CellViT-Plus-Plus), and an early training bug required re-uploaded checkpoints.
+    source: cellvit-repo
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: cellvit-paper
+    title: "Hörst F. et al. CellViT: Vision Transformers for precise cell segmentation and classification. Med Image Anal 94, 103143 (2024)"
+    url: https://doi.org/10.1016/j.media.2024.103143
+    kind: paper
+    accessed: 2026-12-19
+  - key: cellvit-preprint
+    title: "Hörst F. et al. CellViT: Vision Transformers for Precise Cell Segmentation and Classification (arXiv 2306.15350 v2)"
+    url: https://arxiv.org/abs/2306.15350v2
+    kind: preprint
+    accessed: 2026-12-19
+  - key: cellvit-repo
+    title: TIO-IKIM/CellViT (GitHub)
+    url: https://github.com/TIO-IKIM/CellViT
+    kind: repository
+    accessed: 2026-12-19

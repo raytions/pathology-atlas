@@ -1,0 +1,66 @@
+id: pannuke
+title: PanNuke
+aliases: [PanNuke dataset]
+summary: >-
+  A pan-cancer H&E dataset for nuclear instance segmentation and five-class cell typing across 19
+  tissue types, built through seven semi-automatic annotation rounds verified by pathologists.
+  Released as three standardised folds of 256 x 256 patches at 40x resolution, it is the primary
+  multi-organ benchmark for cell-level segmentation models.
+organs: [breast, colorectum, kidney, lung, prostate, stomach]
+diseases: []
+tasks: [pan-cancer-nucleus-segmentation]
+specimen: FFPE H&E tissue fields (frozen sections excluded) resized to 40x resolution across 19 organ/tissue types (including breast, colon, kidney, lung, prostate, stomach, skin, liver and 11 others), retaining realistic clinical artifacts.
+stains: [he]
+data_units: [patch]
+annotation_granularity: [instance-mask]
+scale:
+  rois:
+    value: 481
+    source: pannuke-preprint
+    note: 481 visual fields sampled from more than 20,000 WSIs across 19 tissue types, containing 205,343 verified nuclei in arXiv 2003.10778 v1.
+  patches:
+    value: 7904
+    source: cellvit-preprint
+    note: 256 x 256 px patches across the three released folds (CellViT Section 4.1 reports 189,744 annotated nuclei in 7,904 patches).
+version:
+  value: Three-fold public extension release (2020; supersedes the initial 2019 ECDP release)
+  source: pannuke-site
+splits:
+  value: Three official folds (Fold 1, Fold 2, Fold 3) balanced by tissue type for 3-fold cross-validation (each split uses one fold for training, one for validation and one for testing, as listed on the Warwick TIA page).
+  source: pannuke-site
+evaluation_protocol:
+  value: Multi-class panoptic quality (mPQ, averaged across positive nucleus classes and 19 tissue types) and binary panoptic quality (bPQ) at IoU > 0.5, averaged over the three official splits.
+  source: pannuke-preprint
+access:
+  method: open-download
+  details: Fold 1, Fold 2 and Fold 3 archives download directly from the University of Warwick Tissue Image Analytics (TIA) Centre page without registration.
+  source: pannuke-site
+terms:
+  license: CC BY-NC-SA 4.0
+  redistribution: Attribution-NonCommercial-ShareAlike 4.0 International; research purposes only, commercial use is not allowed, and publications must cite the PanNuke papers.
+  source: pannuke-site
+official_url: https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke/
+primary_paper: pannuke-preprint
+limitations:
+  - value: Semi-automatically generated masks refined over seven pathologist verification rounds; small dead-cell nuclei remain difficult and yield low panoptic quality across all baseline models.
+    source: pannuke-preprint
+  - value: Nucleus count reports vary slightly between the 2020 extension preprint (205,343 nuclei across 481 visual fields) and downstream evaluations on the 7,904 released patches (189,744 nuclei in CellViT).
+    source: cellvit-preprint
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: pannuke-preprint
+    title: "Gamper J. et al. PanNuke Dataset Extension, Insights and Baselines (arXiv 2003.10778 v1)"
+    url: https://arxiv.org/abs/2003.10778v1
+    kind: preprint
+    accessed: 2026-12-19
+  - key: pannuke-site
+    title: "Warwick TIA Centre: PanNuke Dataset page"
+    url: https://warwick.ac.uk/fac/cross_fac/tia/data/pannuke/
+    kind: official-site
+    accessed: 2026-12-19
+  - key: cellvit-preprint
+    title: "Hörst F. et al. CellViT: Vision Transformers for Precise Cell Segmentation and Classification (arXiv 2306.15350 v2)"
+    url: https://arxiv.org/abs/2306.15350v2
+    kind: preprint
+    accessed: 2026-12-19

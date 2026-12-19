@@ -1,0 +1,18 @@
+id: nucleus-instance-segmentation
+title: Nucleus instance segmentation & classification
+scope: general
+broader: []
+prediction_target: Per-nucleus instance masks (separating touching or overlapping nuclei) paired with cell-type labels.
+summary: >-
+  Dense cell-level analysis on H&E histology: every individual nucleus in a tile or region is
+  segmented as a distinct instance and assigned a cell type (such as neoplastic, epithelial,
+  inflammatory or connective). Evaluated primarily with binary and multi-class panoptic quality
+  (bPQ and mPQ) rather than slide-level AUC.
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: hovernet-paper
+    title: "Graham S. et al. HoVer-Net: Simultaneous segmentation and classification of nuclei in multi-tissue histology images. Med Image Anal 58, 101563 (2019)"
+    url: https://doi.org/10.1016/j.media.2019.101563
+    kind: paper
+    accessed: 2026-12-19

@@ -1,0 +1,82 @@
+id: hover-net
+title: HoVer-Net
+short_name: HoVer-Net
+summary: >-
+  A multi-branch convolutional network for simultaneous nuclear instance segmentation and cell-type
+  classification in H&E histology. Alongside foreground and cell-type branches, it predicts
+  horizontal and vertical distances from each nuclear pixel to its centre of mass, allowing a
+  watershed post-processor to split densely clustered nuclei.
+category: segmentation-model
+tasks: [nucleus-instance-segmentation]
+organs: []
+input_granularity: [patch, wsi]
+output_granularity: [instance-mask]
+year: 2019
+venue:
+  value: Medical Image Analysis 58, 101563 (2019)
+  source: hovernet-paper
+primary_paper: hovernet-paper
+code:
+  url: https://github.com/vqdang/hover_net
+  license: MIT
+  conditions: Official PyTorch implementation (with an archived TensorFlow branch) covering training, tile inference and whole-slide processing under the MIT licence.
+  source: hovernet-repo
+weights:
+  availability: public
+  url: https://github.com/vqdang/hover_net
+  license: MIT
+  conditions: Pretrained checkpoints for CoNSeP, PanNuke, MoNuSAC, Kumar and CPM17 are linked directly from the repository README without an access request.
+  source: hovernet-repo
+datasets:
+  - dataset: pannuke
+    use: evaluation
+    task: pan-cancer-nucleus-segmentation
+    evidence: pannuke-preprint
+    note: >-
+      Third-party result, reported by the PanNuke authors (Gamper et al., arXiv 2003.10778 v1 Table
+      III, same research group), not in the original 2019 HoVer-Net paper: 3-fold CV averaged across
+      19 tissue types gives mPQ 0.3830 ± 0.0009 and bPQ 0.6512 ± 0.0003. Note that CellViT (arXiv
+      2306.15350 v2 Table 3) cites mPQ 0.4629 ± 0.0076 and bPQ 0.6596 ± 0.0036 from a later PanNuke
+      baseline table; the official hover_net repo also distributes PanNuke-trained weights.
+  - dataset: lizard
+    use: evaluation
+    task: colonic-nucleus-segmentation
+    evidence: lizard-paper
+    note: >-
+      Third-party result, reported by the Lizard authors (Graham et al., ICCVW 2021 / arXiv
+      2108.11195 v1 Table 4, same research group), not in the original 2019 HoVer-Net paper: 3-fold
+      CV Binary Dice 0.828 ± 0.008, bPQ 0.624 ± 0.013, mPQ 0.396 ± 0.022; external TCGA test Binary
+      Dice 0.801 ± 0.023, bPQ 0.582 ± 0.021, mPQ 0.353 ± 0.009.
+limitations:
+  - value: Reference PyTorch environment targets PyTorch 1.6 and CUDA 10.2, and post-processing parameters depend on image magnification (20x vs 40x).
+    source: hovernet-repo
+  - value: Original 2019 benchmarks (CoNSeP, Kumar, CPM-17, TNBC) are not yet catalogued here; the PanNuke and Lizard relations above come from those dataset papers.
+    source: hovernet-paper
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: hovernet-paper
+    title: "Graham S. et al. HoVer-Net: Simultaneous segmentation and classification of nuclei in multi-tissue histology images. Med Image Anal 58, 101563 (2019)"
+    url: https://doi.org/10.1016/j.media.2019.101563
+    kind: paper
+    accessed: 2026-12-19
+  - key: hovernet-preprint
+    title: "Graham S. et al. HoVer-Net: Simultaneous Segmentation and Classification of Nuclei in Multi-Tissue Histology Images (arXiv 1812.06499 v4)"
+    url: https://arxiv.org/abs/1812.06499v4
+    kind: preprint
+    accessed: 2026-12-19
+  - key: hovernet-repo
+    title: vqdang/hover_net (GitHub)
+    url: https://github.com/vqdang/hover_net
+    kind: repository
+    accessed: 2026-12-19
+  - key: pannuke-preprint
+    title: "Gamper J. et al. PanNuke Dataset Extension, Insights and Baselines (arXiv 2003.10778 v1)"
+    url: https://arxiv.org/abs/2003.10778v1
+    kind: preprint
+    accessed: 2026-12-19
+  - key: lizard-paper
+    title: "Graham S. et al. Lizard: A Large-Scale Dataset for Colonic Nuclear Instance Segmentation and Classification. ICCVW 2021 (arXiv 2108.11195 v1)"
+    url: https://arxiv.org/abs/2108.11195v1
+    kind: paper
+    accessed: 2026-12-19
