@@ -182,6 +182,18 @@ datasets:
     evidence: phikon2-preprint
     note: >-
       Third-party result, reported by the Phikon-v2 authors (Owkin), not by this model's authors. arXiv v1 Table 2 (ABMIL heads trained on TCGA-COAD / READ, median bootstrap AUC), "Paip" column: 0.982.
+  - dataset: breakhis
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: gpfm-preprint
+    note: >-
+      Third-party result, reported by the GPFM authors (Ma et al., arXiv 2407.18449 v1 Extended Data Table A31), not by this model's authors: Balanced ACC 0.977 (0.967-0.984), Weighted F1 0.976 (0.968-0.984), AUC 0.998 (0.997-0.999).
+  - dataset: chaoyang
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: gpfm-preprint
+    note: >-
+      Third-party result, reported by the GPFM authors (Ma et al., arXiv 2407.18449 v1 Extended Data Table A32), not by this model's authors: Balanced ACC 0.790 (0.770-0.809), Weighted F1 0.789 (0.770-0.809), AUC 0.952 (0.945-0.958).
 limitations:
   - value: Pretraining data (Mass-100K) comes mostly from private BWH / MGH collections plus public GTEx slides and is not released, so pretraining cannot be reproduced end to end.
     source: uni-model-card
@@ -222,3 +234,8 @@ sources:
     url: https://arxiv.org/abs/2409.09173v1
     kind: preprint
     accessed: 2026-11-28
+  - key: gpfm-preprint
+    title: "Ma J. et al. Towards A Generalizable Pathology Foundation Model via Unified Knowledge Distillation (arXiv 2407.18449 v1)"
+    url: https://arxiv.org/abs/2407.18449v1
+    kind: preprint
+    accessed: 2026-12-19

@@ -47,6 +47,21 @@ datasets:
       2108.11195 v1 Table 4, same research group), not in the original 2019 HoVer-Net paper: 3-fold
       CV Binary Dice 0.828 ± 0.008, bPQ 0.624 ± 0.013, mPQ 0.396 ± 0.022; external TCGA test Binary
       Dice 0.801 ± 0.023, bPQ 0.582 ± 0.021, mPQ 0.353 ± 0.009.
+  - dataset: consep
+    use: evaluation
+    task: colonic-nucleus-segmentation
+    evidence: hovernet-preprint
+    note: >-
+      Original benchmark introduced in the HoVer-Net paper (arXiv v4 Table III): on the CoNSeP test
+      set, HoVer-Net achieves Dice 0.853, AJI 0.571, DQ 0.702, SQ 0.778 and bPQ 0.547.
+  - dataset: monuseg
+    use: evaluation
+    task: pan-cancer-nucleus-segmentation
+    evidence: hovernet-preprint
+    note: >-
+      Evaluated on the 30-image Kumar subset (the MoNuSeg training cohort split 16 train / 14 test,
+      arXiv v4 Table III): HoVer-Net achieves Dice 0.826, AJI 0.618, DQ 0.770, SQ 0.773 and bPQ
+      0.597.
 limitations:
   - value: Reference PyTorch environment targets PyTorch 1.6 and CUDA 10.2, and post-processing parameters depend on image magnification (20x vs 40x).
     source: hovernet-repo

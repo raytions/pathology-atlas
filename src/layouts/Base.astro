@@ -14,7 +14,9 @@ const nav = [
   { href: withBase('/tasks/'), label: 'Tasks' },
   { href: withBase('/datasets/'), label: 'Datasets' },
   { href: withBase('/methods/'), label: 'Methods & Models', short: 'Methods' },
+  { href: withBase('/compare/'), label: 'Compare' },
   { href: withBase('/graph/'), label: 'Graph' },
+  { href: withBase('/search/'), label: 'Search' },
   { href: withBase('/about/'), label: 'About' },
 ];
 const isCurrent = (href: string) => path.startsWith(href);
@@ -92,10 +94,22 @@ const isCurrent = (href: string) => path.startsWith(href);
         </p>
         <p class="md:text-right">
           <a href={withBase('/about/#editorial-policy')}>Editorial policy</a><span aria-hidden="true"> · </span>
+          <a href={withBase('/catalog.json')}>JSON catalogue</a><span aria-hidden="true"> · </span>
           <a href="https://github.com/raytions/pathology-atlas/issues/new?template=fact-error.yml" target="_blank" rel="noopener noreferrer" aria-describedby="new-tab-note">Report an error</a>
-          <br /><span class="text-xs text-ink-3">Content CC BY 4.0 · Code MIT</span>
+          <br /><span class="text-xs text-ink-3">Content CC BY 4.0 · Code MIT · Press <kbd class="border border-rule px-1 font-mono text-[0.7rem]">/</kbd> to search</span>
         </p>
       </div>
     </footer>
+    <script define:vars={{ searchHref: withBase('/search/') }}>
+      document.addEventListener('keydown', (e) => {
+        if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+        const t = e.target;
+        if (t instanceof HTMLElement && (t.tagName === 'INPUT' || t.tagName === 'TEXTAREA' || t.tagName === 'SELECT' || t.isContentEditable)) return;
+        e.preventDefault();
+        const input = document.getElementById('atlas-search-input');
+        if (input instanceof HTMLInputElement) input.focus();
+        else window.location.href = searchHref;
+      });
+    </script>
   </body>
 </html>

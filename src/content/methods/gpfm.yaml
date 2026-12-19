@@ -116,6 +116,22 @@ datasets:
       Patch-level six-class colorectal polyp classification on UniToPatho (arXiv v1 Extended Data
       Table A24): Balanced ACC 0.444 (0.420-0.463), Weighted F1 0.433 (0.412-0.456), AUC 0.844
       (0.834-0.851).
+  - dataset: breakhis
+    use: evaluation
+    task: breast-lesion-subtyping
+    evidence: gpfm-preprint
+    note: >-
+      Patch-level breast lesion classification on BreakHis (8:2 split, arXiv v1 Extended Data Table
+      A31): Balanced ACC 0.974 (0.965-0.984), Weighted F1 0.976 (0.968-0.984), AUC 0.998
+      (0.997-0.999).
+  - dataset: chaoyang
+    use: evaluation
+    task: colorectal-tissue-classification
+    evidence: gpfm-preprint
+    note: >-
+      Four-class colon tissue classification on Chaoyang official split (4,021 train / 2,139 test,
+      arXiv v1 Extended Data Table A32): Balanced ACC 0.797 (0.776-0.817), Weighted F1 0.803
+      (0.784-0.821), AUC 0.956 (0.950-0.963).
 related_methods:
   - method: uni
     relation: distilled-from

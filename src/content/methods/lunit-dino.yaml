@@ -7,7 +7,7 @@ summary: >-
   slides as part of Lunit's CVPR 2023 SSL pathology benchmark (which also evaluated ResNet-50 with
   Barlow Twins, MoCo v2 and SwAV).
 category: foundation-model
-tasks: [representation-learning, roi-classification]
+tasks: [representation-learning, roi-classification, nucleus-instance-segmentation]
 organs: []
 input_granularity: [patch]
 output_granularity: [patch-embedding]
@@ -60,6 +60,14 @@ datasets:
       TCGA-pretrained ViT-S DINO on MHIST (arXiv v2 Table 3, top-1 accuracy): DINO p=16 achieves
       76.15% (linear) and 79.43% (fine-tune); DINO p=8 achieves 77.89% (linear) and 78.40%
       (fine-tune).
+  - dataset: consep
+    use: evaluation
+    task: colonic-nucleus-segmentation
+    evidence: lunit-preprint
+    note: >-
+      TCGA-pretrained ViT-S DINO paired with a HoVer-Net decoder on CoNSeP (arXiv v2 Table 4, mPQ):
+      DINO p=16 achieves 32.54 (linear) and 38.43 (fine-tune); DINO p=8 achieves 42.71 (linear) and
+      46.70 (fine-tune).
 limitations:
   - value: Only the 19M-patch TCGA-pretrained checkpoints are released; the combined TCGA + internal TULIP (32.6M patches) checkpoints from Table 5 are not public.
     source: lunit-repo

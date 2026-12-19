@@ -1,0 +1,65 @@
+id: chaoyang
+title: Chaoyang
+aliases: [Chaoyang colon dataset]
+summary: >-
+  A 6,160-patch H&E colorectal histology dataset from Chaoyang Hospital (Beijing) covering four
+  tissue classes (normal, serrated, adenocarcinoma and adenoma) at 20x magnification. Notable for
+  retaining real-world inter-pathologist label noise in the training split while providing a
+  multi-pathologist consensus test set.
+organs: [colorectum]
+diseases: [colorectal-cancer, colorectal-polyps]
+tasks: [colorectal-tissue-classification]
+specimen: H&E colorectal tissue patches (512 x 512 px) extracted from whole-slide images scanned at 20x objective magnification at Chaoyang Hospital.
+stains: [he]
+data_units: [patch]
+annotation_granularity: [patch-label]
+scale:
+  patches:
+    value: 6160
+    source: gpfm-preprint
+    note: 1,816 normal, 1,163 serrated, 2,244 adenocarcinoma and 937 adenoma patches (4,021 training / 2,139 test; GPFM Section 4.4, p.25).
+version:
+  value: Initial public release (November 2021, IEEE TMI 2022)
+  source: chaoyang-repo
+splits:
+  value: Official fixed train / test split of 4,021 training patches and 2,139 consensus-labelled test patches.
+  source: gpfm-preprint
+evaluation_protocol:
+  value: Four-class colon tissue classification (normal, serrated, adenocarcinoma, adenoma), commonly reported with accuracy, balanced accuracy, weighted F1 and macro AUC.
+  source: gpfm-preprint
+access:
+  method: registration
+  details: Fill out the name/institution registration form and accept the licence on the HSA-NRL project page to receive the dataset download link.
+  source: chaoyang-site
+terms:
+  license: Non-commercial research licence
+  redistribution: Project page licence grants free use to academic and non-academic entities for non-commercial purposes (academic research, teaching, scientific publications or personal experimentation) with citation.
+  source: chaoyang-site
+official_url: https://bupt-ai-cz.github.io/HSA-NRL/
+primary_paper: chaoyang-paper
+limitations:
+  - value: Single-hospital cohort whose training set intentionally contains noisy labels (designed for noise-robust learning studies), which affects linear-probe ceiling scores.
+    source: chaoyang-site
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: chaoyang-site
+    title: "HSA-NRL / Chaoyang Dataset project page (bupt-ai-cz.github.io)"
+    url: https://bupt-ai-cz.github.io/HSA-NRL/
+    kind: official-site
+    accessed: 2026-12-19
+  - key: chaoyang-repo
+    title: bupt-ai-cz/HSA-NRL (GitHub)
+    url: https://github.com/bupt-ai-cz/HSA-NRL
+    kind: repository
+    accessed: 2026-12-19
+  - key: chaoyang-paper
+    title: "Zhu C. et al. Hard Sample Aware Noise Robust Learning for Histopathology Image Classification. IEEE Trans Med Imaging 41(4), 881-894 (2022)"
+    url: https://doi.org/10.1109/TMI.2021.3125459
+    kind: paper
+    accessed: 2026-12-19
+  - key: gpfm-preprint
+    title: "Ma J. et al. Towards A Generalizable Pathology Foundation Model via Unified Knowledge Distillation (arXiv 2407.18449 v1)"
+    url: https://arxiv.org/abs/2407.18449v1
+    kind: preprint
+    accessed: 2026-12-19

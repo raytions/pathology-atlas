@@ -1,0 +1,24 @@
+id: liver-tumour-segmentation
+title: Liver cancer (HCC) segmentation
+scope: specific
+organs: [liver]
+diseases: [hepatocellular-carcinoma]
+broader: [tissue-segmentation]
+prediction_target: Whole-slide binary pixel masks for whole tumour area and viable tumour cell nests in hepatocellular carcinoma resections.
+summary: >-
+  Segmenting whole tumour extent and viable tumour nests on H&E hepatocellular carcinoma whole-slide
+  images, and estimating viable tumour burden (ratio of viable to whole tumour area), benchmarked by
+  the MICCAI PAIP 2019 challenge.
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: paip2019-site
+    title: "PAIP 2019 Challenge: overview page (grand-challenge.org)"
+    url: https://paip2019.grand-challenge.org/
+    kind: challenge-page
+    accessed: 2026-12-19
+  - key: paip2019-paper
+    title: "Kim Y. J. et al. PAIP 2019: Liver cancer segmentation challenge. Med Image Anal 67, 101854 (2021)"
+    url: https://doi.org/10.1016/j.media.2020.101854
+    kind: paper
+    accessed: 2026-12-19

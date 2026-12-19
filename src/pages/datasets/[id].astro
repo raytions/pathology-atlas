@@ -3,6 +3,7 @@ import { withBase } from '../../lib/paths';
 import Base from '../../layouts/Base.astro';
 import Field from '../../components/Field.astro';
 import Cite from '../../components/Cite.astro';
+import CiteBox from '../../components/CiteBox.astro';
 import Sources from '../../components/Sources.astro';
 import RelatedMethods from '../../components/RelatedMethods.astro';
 import DatasetCard from '../../components/DatasetCard.astro';
@@ -157,6 +158,8 @@ const scaleRows = [
         </section>
       )
     }
+
+    {primary && <CiteBox id={ds.id} title={d.title} primary={primary} />}
 
     <Sources sources={d.sources} lastVerified={d.last_verified} />
   </article>

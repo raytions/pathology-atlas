@@ -1,0 +1,61 @@
+id: breakhis
+title: BreakHis (Breast Cancer Histopathological Database)
+aliases: [BreaKHis, BreaKHis v1.0]
+summary: >-
+  A multi-magnification H&E breast tumour image dataset from 82 patients collected at P&D
+  Laboratory in Brazil, containing 7,909 microscopic images (700 x 460 px) across four
+  magnifications (40x, 100x, 200x, 400x) and eight histological subtypes (four benign, four
+  malignant). Standard public benchmark for breast lesion classification.
+organs: [breast]
+diseases: [breast-lesions, invasive-breast-carcinoma]
+tasks: [breast-lesion-subtyping]
+specimen: H&E breast surgical open biopsy (SOB) microscopic fields (700 x 460 px, 8-bit RGB PNG) captured at 40x, 100x, 200x and 400x magnification.
+stains: [he]
+data_units: [roi]
+annotation_granularity: [roi-label]
+scale:
+  patients:
+    value: 82
+    source: breakhis-site
+    note: 82 patients from P&D Laboratory (Paraná, Brazil).
+  rois:
+    value: 7909
+    source: breakhis-site
+    note: "BreaKHis 1.0 breakdown table lists 7,909 images (2,480 benign, 5,429 malignant: 1,995 at 40x, 2,081 at 100x, 2,013 at 200x, 1,820 at 400x). Note that the UFPR page lead paragraph also mentions 9,109 images while the table sums to 7,909."
+version:
+  value: BreaKHis v1.0 (BreaKHis_v1.tar.gz, 2016)
+  source: breakhis-site
+splits:
+  value: No single mandatory test fold in the archive; original Spanhol et al. (2016) protocol uses patient-level 5-fold 70:30 train / test splits so images from the same patient do not leak across splits.
+  source: breakhis-paper
+evaluation_protocol:
+  value: Binary (benign vs malignant) or 8-class subtype classification (adenosis, fibroadenoma, phyllodes tumour, tubular adenoma; ductal, lobular, mucinous, papillary carcinoma), reported at image level and patient level per magnification.
+  source: breakhis-site
+access:
+  method: open-download
+  details: Direct download archive (BreaKHis_v1.tar.gz) on the UFPR VRI website with an optional post-download form; public mirrors also exist on Kaggle.
+  source: breakhis-site
+terms:
+  license: CC BY 4.0
+  redistribution: Official UFPR page states the dataset is licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+  source: breakhis-site
+official_url: https://web.inf.ufpr.br/vri/databases/breast-cancer-histopathological-database-breakhis/
+primary_paper: breakhis-paper
+limitations:
+  - value: Small single-laboratory patient cohort (82 patients); random image-level splits without patient grouping inflate accuracy substantially.
+    source: breakhis-site
+  - value: The UFPR landing page mentions 9,109 images in the opening sentence while the BreaKHis 1.0 release table lists 7,909 images (2,480 benign + 5,429 malignant).
+    source: breakhis-site
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: breakhis-site
+    title: "UFPR VRI Laboratory: Breast Cancer Histopathological Database (BreakHis)"
+    url: https://web.inf.ufpr.br/vri/databases/breast-cancer-histopathological-database-breakhis/
+    kind: official-site
+    accessed: 2026-12-19
+  - key: breakhis-paper
+    title: "Spanhol F. A. et al. A Dataset for Breast Cancer Histopathological Image Classification. IEEE Trans Biomed Eng 63(7), 1455-1462 (2016)"
+    url: https://doi.org/10.1109/TBME.2015.2496264
+    kind: paper
+    accessed: 2026-12-19

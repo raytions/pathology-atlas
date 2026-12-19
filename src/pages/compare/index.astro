@@ -1,0 +1,321 @@
+---
+import Base from '../../layouts/Base.astro';
+import { loadCatalog, url } from '../../lib/catalog';
+import { relAnchor } from '../../lib/relations';
+import {
+  INPUT_GRANULARITY,
+  METHOD_CATEGORY,
+  METHOD_RELATION,
+  METHOD_RELATION_INVERSE,
+  OUTPUT_GRANULARITY,
+  RELATION_KIND,
+  WEIGHTS_AVAILABILITY,
+} from '../../lib/vocab';
+
+const catalog = await loadCatalog();
+
+const methodsData = catalog.methods.map((m) => {
+  const d = m.data;
+  const outgoing = d.related_methods
+    .filter((r) => catalog.method(r.method))
+    .map((r) => `${METHOD_RELATION[r.relation]} ${catalog.method(r.method)?.data.short_name ?? catalog.title(r.method)}`);
+  const incoming = catalog
+    .incomingMethodRelations(m.id)
+    .map((r) => `${METHOD_RELATION_INVERSE[r.relation]} ${r.method.data.short_name ?? r.method.data.title}`);
+  const rels = catalog.relations(m).map((r) => ({
+    dataset: r.dataset,
+    datasetTitle: catalog.title(r.dataset),
+    datasetHref: url.dataset(r.dataset),
+    use: r.use,
+    useShort: RELATION_KIND[r.use].short,
+    task: r.task ?? null,
+    taskTitle: r.task ? catalog.title(r.task) : null,
+    anchor: `${url.method(m.id)}#${relAnchor(r)}`,
+  }));
+  return {
+    id: m.id,
+    name: d.short_name ?? d.title,
+    fullTitle: d.title,
+    href: url.method(m.id),
+    category: METHOD_CATEGORY[d.category],
+    year: d.year ?? null,
+    venue: d.venue?.value ?? null,
+    input: d.input_granularity.map((x) => INPUT_GRANULARITY[x]),
+    output: d.output_granularity.map((x) => OUTPUT_GRANULARITY[x]),
+    codeLicense: d.code ? (d.code.license ?? 'No licence stated') : 'Not verified',
+    weightsAvail: d.weights ? WEIGHTS_AVAILABILITY[d.weights.availability] : 'Not verified',
+    weightsLicense: d.weights?.license ?? (d.weights ? 'Not stated' : 'Not verified'),
+    lineage: [...outgoing, ...incoming],
+    relations: rels,
+  };
+});
+
+const presets = [
+  { label: 'Patch encoders (2024–25)', ids: ['uni2-h', 'virchow2', 'h-optimus-1', 'hibou-l'] },
+  { label: 'Slide-level models', ids: ['titan', 'threads', 'prism', 'cobra'] },
+  { label: 'Vision-language', ids: ['conch', 'conch-v1-5', 'musk', 'plip'] },
+  { label: 'Nucleus segmenters', ids: ['hover-net', 'cellvit'] },
+  { label: 'MIL aggregators', ids: ['abmil', 'clam', 'transmil', 'roam'] },
+];
+---
+
+<Base
+  title="Compare methods"
+  description="Compare up to four computational pathology models side by side across licences, weights gating, input/output granularity, lineage and shared datasets."
+>
+  <section class="wrap pt-10">
+    <p class="eyebrow">Side-by-side comparison</p>
+    <h1 class="mt-2 text-4xl md:text-5xl">Compare methods &amp; models</h1>
+    <p class="mt-3 max-w-3xl text-ink-2">
+      Inspect 2 to 4 catalogued models side by side: input/output granularity, code and weights licensing, model lineage,
+      and which datasets each model was pretrained on, fine-tuned on or evaluated on. Every dataset cell links straight to the verified evidence note.
+    </p>
+
+    <div class="mt-6 border border-rule bg-card p-5">
+      <div class="flex flex-wrap items-center gap-2">
+        <span class="field-label mr-1">Presets:</span>
+        {presets.map((p) => (
+          <button
+            type="button"
+            class="preset-btn cursor-pointer border border-rule bg-paper px-2.5 py-1 text-xs text-ink-2 transition-colors hover:border-hema hover:text-hema"
+            data-ids={p.ids.join(',')}
+          >
+            {p.label}
+          </button>
+        ))}
+      </div>
+
+      <div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4" id="compare-pickers">
+        {[0, 1, 2, 3].map((slot) => (
+          <div>
+            <label for={`slot-${slot}`} class="field-label block">Model {slot + 1}{slot >= 2 ? ' (optional)' : ''}</label>
+            <select
+              id={`slot-${slot}`}
+              data-slot={slot}
+              class="compare-select mt-1 w-full border border-rule-strong bg-paper px-2.5 py-2 text-sm text-ink focus:border-hema focus:outline-none"
+            >
+              <option value="">— None —</option>
+              {methodsData.map((m) => (
+                <option value={m.id}>{m.name} ({m.year ?? 'n/a'})</option>
+              ))}
+            </select>
+          </div>
+        ))}
+      </div>
+
+      <div class="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-ink-3">
+        <label class="inline-flex cursor-pointer items-center gap-2">
+          <input id="shared-only" type="checkbox" class="accent-hema" />
+          <span>Show only datasets shared by 2+ selected models</span>
+        </label>
+        <button
+          id="copy-compare-link"
+          type="button"
+          class="cursor-pointer border border-rule bg-paper px-2.5 py-1 text-xs text-ink-2 hover:border-hema hover:text-hema"
+        >
+          Copy comparison link
+        </button>
+      </div>
+    </div>
+
+    <div id="compare-root" class="mt-8 overflow-x-auto"></div>
+  </section>
+
+  <script id="compare-data" type="application/json" set:html={JSON.stringify(methodsData)}></script>
+</Base>
+
+<script>
+  interface MethodRel {
+    dataset: string;
+    datasetTitle: string;
+    datasetHref: string;
+    use: string;
+    useShort: string;
+    task: string | null;
+    taskTitle: string | null;
+    anchor: string;
+  }
+  interface MethodRow {
+    id: string;
+    name: string;
+    fullTitle: string;
+    href: string;
+    category: string;
+    year: number | null;
+    venue: string | null;
+    input: string[];
+    output: string[];
+    codeLicense: string;
+    weightsAvail: string;
+    weightsLicense: string;
+    lineage: string[];
+    relations: MethodRel[];
+  }
+
+  const raw = document.getElementById('compare-data')?.textContent ?? '[]';
+  const allMethods: MethodRow[] = JSON.parse(raw);
+  const byId = new Map(allMethods.map((m) => [m.id, m]));
+  const selects = Array.from(document.querySelectorAll<HTMLSelectElement>('.compare-select'));
+  const sharedToggle = document.getElementById('shared-only') as HTMLInputElement | null;
+  const copyBtn = document.getElementById('copy-compare-link');
+  const root = document.getElementById('compare-root');
+
+  const BADGE_CLASS: Record<string, string> = {
+    evaluation: 'border-moss/40 bg-moss-soft text-moss',
+    'fine-tuning': 'border-hema/35 bg-hema-soft text-hema',
+    pretraining: 'border-eosin/40 bg-eosin-soft text-eosin',
+    background: 'border-rule bg-paper text-ink-2',
+  };
+
+  function esc(s: string) {
+    return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+
+  function currentIds(): string[] {
+    const seen = new Set<string>();
+    const out: string[] = [];
+    for (const s of selects) {
+      const v = s.value;
+      if (v && byId.has(v) && !seen.has(v)) {
+        seen.add(v);
+        out.push(v);
+      }
+    }
+    return out;
+  }
+
+  function applyIds(ids: string[]) {
+    selects.forEach((s, i) => {
+      s.value = ids[i] ?? '';
+    });
+    render();
+  }
+
+  function render() {
+    const ids = currentIds();
+    const params = new URLSearchParams();
+    if (ids.length) params.set('m', ids.join(','));
+    if (sharedToggle?.checked) params.set('shared', '1');
+    const qs = params.toString();
+    history.replaceState(null, '', qs ? `?${qs}` : location.pathname);
+
+    if (!root) return;
+    if (!ids.length) {
+      root.innerHTML = `<p class="text-sm text-ink-2">Select at least one model above or pick a preset to compare.</p>`;
+      return;
+    }
+
+    const picked = ids.map((id) => byId.get(id)!);
+    const colsHtml = picked.map((m) => `
+      <th scope="col" class="min-w-[13rem] border-b border-rule-strong px-3 py-3 text-left align-top">
+        <a href="${esc(m.href)}" class="font-serif text-xl font-normal text-ink hover:text-hema">${esc(m.name)}</a>
+        <span class="mt-0.5 block text-xs font-normal text-ink-3">${esc(m.category)}${m.year ? ` · ${m.year}` : ''}</span>
+      </th>
+    `).join('');
+
+    const specRow = (label: string, fn: (m: MethodRow) => string) => `
+      <tr class="border-b border-rule align-top">
+        <th scope="row" class="field-label w-40 py-3 pr-4 text-left font-normal">${esc(label)}</th>
+        ${picked.map((m) => `<td class="px-3 py-3 text-sm text-ink">${fn(m)}</td>`).join('')}
+      </tr>
+    `;
+
+    // Collect union of datasets across selected models
+    const dsMap = new Map<string, { id: string; title: string; href: string; count: number }>();
+    for (const m of picked) {
+      const seenDs = new Set<string>();
+      for (const r of m.relations) {
+        if (!dsMap.has(r.dataset)) dsMap.set(r.dataset, { id: r.dataset, title: r.datasetTitle, href: r.datasetHref, count: 0 });
+        if (!seenDs.has(r.dataset)) {
+          seenDs.add(r.dataset);
+          dsMap.get(r.dataset)!.count += 1;
+        }
+      }
+    }
+    const dsList = Array.from(dsMap.values())
+      .filter((d) => !sharedToggle?.checked || d.count >= 2)
+      .sort((a, b) => b.count - a.count || a.title.localeCompare(b.title));
+
+    const dsRowsHtml = dsList.length
+      ? dsList.map((ds) => `
+          <tr class="border-b border-rule align-top">
+            <th scope="row" class="py-2.5 pr-4 text-left font-normal">
+              <a href="${esc(ds.href)}" class="font-serif text-base text-ink hover:text-hema">${esc(ds.title)}</a>
+            </th>
+            ${picked.map((m) => {
+              const rels = m.relations.filter((r) => r.dataset === ds.id);
+              if (!rels.length) return `<td class="px-3 py-2.5 text-xs text-ink-3">—</td>`;
+              const badges = rels.map((r) => {
+                const cls = BADGE_CLASS[r.use] ?? BADGE_CLASS.background;
+                const taskNote = r.taskTitle ? ` (${r.taskTitle})` : '';
+                return `<a href="${esc(r.anchor)}" class="mb-1 mr-1 inline-block border px-1.5 py-0.5 text-[0.72rem] no-underline ${cls}" title="${esc(r.useShort + taskNote)}">${esc(r.useShort)}</a>`;
+              }).join('');
+              return `<td class="px-3 py-2.5">${badges}</td>`;
+            }).join('')}
+          </tr>
+        `).join('')
+      : `<tr><td colspan="${picked.length + 1}" class="py-4 text-sm text-ink-2">No ${sharedToggle?.checked ? 'shared ' : ''}dataset relations recorded for this combination.</td></tr>`;
+
+    root.innerHTML = `
+      <table class="w-full border-collapse text-left">
+        <thead>
+          <tr>
+            <th scope="col" class="field-label w-40 border-b border-rule-strong py-3 pr-4 font-normal">Attribute</th>
+            ${colsHtml}
+          </tr>
+        </thead>
+        <tbody>
+          ${specRow('Venue', (m) => m.venue ? esc(m.venue) : '<span class="not-verified">Preprint / unverified</span>')}
+          ${specRow('Input', (m) => esc(m.input.join(', ')))}
+          ${specRow('Output', (m) => esc(m.output.join(', ')))}
+          ${specRow('Code licence', (m) => esc(m.codeLicense))}
+          ${specRow('Weights access', (m) => esc(m.weightsAvail))}
+          ${specRow('Weights licence', (m) => esc(m.weightsLicense))}
+          ${specRow('Model lineage', (m) => m.lineage.length ? m.lineage.map((x) => `<span class="block text-xs">${esc(x)}</span>`).join('') : '<span class="text-xs text-ink-3">None recorded</span>')}
+        </tbody>
+      </table>
+
+      <h2 class="mt-10 text-2xl">Dataset coverage &amp; pretraining overlap (${dsList.length})</h2>
+      <p class="mt-1 text-xs text-ink-3">Click any badge to jump directly to the cited source note on that model's page. Pretraining badges highlight potential overlap with downstream benchmarks.</p>
+      <table class="mt-3 w-full border-collapse text-left">
+        <thead>
+          <tr>
+            <th scope="col" class="field-label w-40 border-b border-rule-strong py-2 pr-4 font-normal">Dataset</th>
+            ${picked.map((m) => `<th scope="col" class="field-label border-b border-rule-strong px-3 py-2 font-normal">${esc(m.name)}</th>`).join('')}
+          </tr>
+        </thead>
+        <tbody>${dsRowsHtml}</tbody>
+      </table>
+    `;
+  }
+
+  selects.forEach((s) => s.addEventListener('change', render));
+  sharedToggle?.addEventListener('change', render);
+  document.querySelectorAll<HTMLButtonElement>('.preset-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const ids = (btn.dataset.ids ?? '').split(',').filter(Boolean);
+      applyIds(ids);
+    });
+  });
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      const orig = copyBtn.textContent;
+      copyBtn.textContent = 'Link copied';
+      window.setTimeout(() => { copyBtn.textContent = orig; }, 2000);
+    } catch { /* ignore */ }
+  });
+
+  const params = new URLSearchParams(location.search);
+  const fromUrl = (params.get('m') ?? '').split(',').map((s) => s.trim()).filter((id) => byId.has(id));
+  if (params.get('shared') === '1' && sharedToggle) sharedToggle.checked = true;
+  if (fromUrl.length === 1) {
+    // Pair a single incoming model with a sensible peer for immediate comparison
+    const peer = fromUrl[0] === 'uni2-h' ? 'virchow2' : 'uni2-h';
+    applyIds([fromUrl[0], peer]);
+  } else if (fromUrl.length >= 2) {
+    applyIds(fromUrl.slice(0, 4));
+  } else {
+    applyIds(['uni2-h', 'virchow2', 'h-optimus-1', 'hibou-l']);
+  }
+</script>

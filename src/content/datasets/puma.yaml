@@ -1,0 +1,55 @@
+id: puma
+title: PUMA (Melanoma Nuclei & Tissue Segmentation)
+aliases: [PUMA dataset, PUMA challenge]
+summary: >-
+  An open-access H&E cutaneous melanoma benchmark from UMC Utrecht and TU Eindhoven with joint
+  tissue-compartment semantic masks and per-nucleus instance / cell-type annotations across 310
+  high-resolution ROIs (155 primary, 155 metastatic). Its 206 public training ROIs are released
+  under CC0 1.0 on Zenodo alongside MIT-licensed baseline and evaluation code.
+organs: [skin]
+diseases: [cutaneous-melanoma]
+tasks: [melanoma-nucleus-tissue-segmentation]
+specimen: H&E primary and metastatic cutaneous melanoma ROIs (1,024 x 1,024 px) scanned at 40x magnification (0.23 µm/px) from University Medical Center Utrecht.
+stains: [he]
+data_units: [roi]
+annotation_granularity: [instance-mask, pixel-mask]
+scale:
+  rois:
+    value: 310
+    source: puma-paper
+    note: 310 manually selected melanoma ROIs total (155 primary, 155 metastatic); 206 ROIs (103 primary, 103 metastatic) are publicly released as the training set, while 104 ROIs are held out for hidden challenge evaluation.
+version:
+  value: GigaScience 2025 public training release (206 public ROIs; Zenodo record 15050523)
+  source: puma-paper
+splits:
+  value: 206 public training ROIs (103 primary + 103 metastatic melanoma); 104 held-out test ROIs kept private for Grand Challenge evaluation.
+  source: puma-paper
+evaluation_protocol:
+  value: Two challenge tracks pairing semantic tissue segmentation with multi-class nuclear instance segmentation and immune-cell typing across primary and metastatic melanoma ROIs.
+  source: puma-paper
+access:
+  method: open-download
+  details: Public training set (206 ROIs with GeoJSON tissue and nuclei annotations) downloads openly from Zenodo (record 15050523) with no registration; held-out test ROIs are evaluated via Grand Challenge.
+  source: puma-paper
+terms:
+  license: CC0 1.0
+  redistribution: Public-domain dedication (CC0 1.0) for the dataset with no non-academic restrictions; accompanying baseline and evaluation code is MIT-licensed.
+  source: puma-paper
+official_url: https://zenodo.org/records/15050523
+primary_paper: puma-paper
+limitations:
+  - value: Only 206 of the 310 ROIs are publicly downloadable; the 104 test ROIs remain private for challenge scoring, and all ROIs originate from a single Dutch academic centre.
+    source: puma-paper
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: puma-paper
+    title: "Schuiveling M. et al. A novel dataset for nuclei and tissue segmentation in melanoma with baseline nuclei segmentation and tissue segmentation benchmarks. GigaScience 14, giaf011 (2025)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11837757/
+    kind: paper
+    accessed: 2026-12-19
+  - key: puma-zenodo
+    title: "PUMA Melanoma Nuclei and Tissue Segmentation Dataset (Zenodo record 15050523)"
+    url: https://zenodo.org/records/15050523
+    kind: data-portal
+    accessed: 2026-12-19

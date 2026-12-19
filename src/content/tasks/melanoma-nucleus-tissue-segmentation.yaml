@@ -1,0 +1,19 @@
+id: melanoma-nucleus-tissue-segmentation
+title: Melanoma nuclei & tissue segmentation
+scope: specific
+organs: [skin]
+diseases: [cutaneous-melanoma]
+broader: [nucleus-instance-segmentation, tissue-segmentation]
+prediction_target: Joint pixel-level tissue compartment masks and per-nucleus instance segmentation / cell-type classification on melanoma H&E ROIs.
+summary: >-
+  Simultaneous segmentation of tissue compartments and immune / tumour cell nuclei in primary and
+  metastatic cutaneous melanoma H&E regions, enabling quantitative immune-microenvironment
+  profiling as benchmarked by the PUMA dataset and challenge.
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: puma-paper
+    title: "Schuiveling M. et al. A novel dataset for nuclei and tissue segmentation in melanoma with baseline nuclei segmentation and tissue segmentation benchmarks. GigaScience 14, giaf011 (2025)"
+    url: https://pmc.ncbi.nlm.nih.gov/articles/PMC11837757/
+    kind: paper
+    accessed: 2026-12-19

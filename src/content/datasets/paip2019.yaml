@@ -1,0 +1,73 @@
+id: paip2019
+title: PAIP 2019 (Liver Cancer Segmentation Challenge)
+aliases: [PAIP2019, PAIP 2019]
+summary: >-
+  The MICCAI 2019 Pathology AI Platform challenge dataset for hepatocellular carcinoma segmentation
+  on 100 H&E whole-slide images (one slide per patient) from Seoul National University hospitals.
+  Supplies pathologist-verified binary pixel masks for both whole tumour extent and viable tumour
+  cell nests, alongside viable tumour burden targets.
+organs: [liver]
+diseases: [hepatocellular-carcinoma]
+tasks: [liver-tumour-segmentation]
+specimen: H&E hepatocellular carcinoma resection (and test biopsy) whole-slide images scanned on an Aperio AT2 at 20x magnification (SVS format) from three Seoul National University affiliated hospitals (2005–2018).
+stains: [he]
+data_units: [wsi]
+annotation_granularity: [pixel-mask, slide-label]
+scale:
+  patients:
+    value: 100
+    source: paip2019-data
+    note: "100 patients (one slide per patient: 50 training, 10 validation, 40 test)."
+  slides:
+    value: 100
+    source: paip2019-data
+    note: 50 annotated training WSIs + 10 unlabelled validation WSIs + 40 unlabelled test WSIs.
+  centers:
+    value: 3
+    source: paip2019-data
+    note: Three Seoul National University affiliated hospitals (SNUH, SNUBH, SMG-SNU BMC).
+version:
+  value: MICCAI 2019 Grand Challenge release (50 train / 10 val / 40 test WSIs)
+  source: paip2019-data
+splits:
+  value: Official split of 50 training WSIs (with whole-tumour and viable-tumour binary TIF masks), 10 validation WSIs and 40 test WSIs (ground-truth masks held back for challenge scoring).
+  source: paip2019-data
+evaluation_protocol:
+  value: Two challenge tasks — Task 1 liver cancer segmentation (binary pixel masks for whole and viable tumour area) and Task 2 viable tumour burden estimation (ratio of viable to whole tumour area).
+  source: paip2019-site
+access:
+  method: platform-account
+  details: Register a single account on the PAIP 2019 Grand Challenge portal and agree to the Data Use and Confidentiality Agreement.
+  source: paip2019-rules
+terms:
+  license: Challenge Data Use and Confidentiality Agreement (no named open licence)
+  redistribution: Restricted to use within the scope of the PAIP 2019 Data Use and Confidentiality Agreement.
+  source: paip2019-rules
+official_url: https://paip2019.grand-challenge.org/
+primary_paper: paip2019-paper
+limitations:
+  - value: Only the 50 training WSIs ship with public ground-truth masks; validation and test annotations are held out, and training slides exclude multi-focal/satellite lesions.
+    source: paip2019-data
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: paip2019-site
+    title: "PAIP 2019 Challenge: overview page (grand-challenge.org)"
+    url: https://paip2019.grand-challenge.org/
+    kind: challenge-page
+    accessed: 2026-12-19
+  - key: paip2019-data
+    title: "PAIP 2019 Challenge: Dataset page (grand-challenge.org)"
+    url: https://paip2019.grand-challenge.org/Dataset/
+    kind: challenge-page
+    accessed: 2026-12-19
+  - key: paip2019-rules
+    title: "PAIP 2019 Challenge: Rules page (grand-challenge.org)"
+    url: https://paip2019.grand-challenge.org/Rules/
+    kind: challenge-page
+    accessed: 2026-12-19
+  - key: paip2019-paper
+    title: "Kim Y. J. et al. PAIP 2019: Liver cancer segmentation challenge. Med Image Anal 67, 101854 (2021)"
+    url: https://doi.org/10.1016/j.media.2020.101854
+    kind: paper
+    accessed: 2026-12-19

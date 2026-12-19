@@ -1,0 +1,67 @@
+id: monuseg
+title: MoNuSeg (Multi-Organ Nuclei Segmentation)
+aliases: [MoNuSeg 2018, Kumar dataset]
+summary: >-
+  A classic multi-organ H&E benchmark for binary nuclear instance segmentation built from 40x TCGA
+  whole-slide images across multiple hospitals and organs. The 30 training tiles (first published as
+  the Kumar 2017 dataset, ~22,000 nuclear boundaries) and 14 held-out test tiles (~7,000 nuclear
+  boundaries) are widely used to test cross-organ generalisation of nuclear segmenters.
+organs: [breast, colorectum, kidney, liver, prostate, stomach]
+diseases: []
+tasks: [pan-cancer-nucleus-segmentation]
+specimen: H&E tissue tiles (1,000 x 1,000 px) cropped from 40x TCGA WSIs across seven training organs (breast, liver, kidney, prostate, bladder, colon, stomach) plus additional test organs.
+stains: [he]
+data_units: [roi]
+annotation_granularity: [instance-mask]
+scale:
+  rois:
+    value: 44
+    source: monuseg-data
+    note: 30 training images (~22,000 annotated nuclear boundaries, originally Kumar et al. 2017) plus 14 test images (~7,000 annotated nuclear boundaries) in the MoNuSeg 2018 release.
+version:
+  value: MoNuSeg 2018 (30 training + 14 test images; extends Kumar et al. 2017)
+  source: monuseg-data
+splits:
+  value: "Official MoNuSeg 2018 split: 30 training images and 14 test images (XML nuclear boundary annotations). Note that earlier Kumar-only studies (such as HoVer-Net Table III) split the 30 Kumar images 16 train / 14 test instead."
+  source: monuseg-data
+evaluation_protocol:
+  value: Binary nuclear instance segmentation (no cell-type labels), typically scored with Aggregated Jaccard Index (AJI) or binary panoptic quality (bPQ).
+  source: monuseg-paper-2020
+access:
+  method: open-download
+  details: Training and test zip archives download directly from links on the MoNuSeg Grand Challenge Data page.
+  source: monuseg-data
+terms:
+  license: CC BY-NC-SA 4.0
+  redistribution: The official Data page states that the challenge data are released under Creative Commons CC BY-NC-SA 4.0 and requests citing both the 2017 and 2020 IEEE TMI papers.
+  source: monuseg-data
+official_url: https://monuseg.grand-challenge.org/Data/
+primary_paper: monuseg-paper-2020
+limitations:
+  - value: Provides binary nuclear instance boundaries only (no cell-type classes), and contains only 44 tiles in total.
+    source: monuseg-data
+  - value: Papers differ on whether they evaluate on the 14-image MoNuSeg 2018 test set (e.g. CellViT) or on a 16/14 split of the original 30 Kumar tiles (e.g. HoVer-Net), so scores across those protocols are not directly comparable.
+    source: hovernet-preprint
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: monuseg-data
+    title: "MoNuSeg 2018 Challenge: Data page (grand-challenge.org)"
+    url: https://monuseg.grand-challenge.org/Data/
+    kind: challenge-page
+    accessed: 2026-12-19
+  - key: monuseg-paper-2017
+    title: "Kumar N. et al. A Dataset and a Technique for Generalized Nuclear Segmentation for Computational Pathology. IEEE Trans Med Imaging 36(7), 1550-1560 (2017)"
+    url: https://doi.org/10.1109/TMI.2017.2677499
+    kind: paper
+    accessed: 2026-12-19
+  - key: monuseg-paper-2020
+    title: "Kumar N. et al. A Multi-Organ Nucleus Segmentation Challenge. IEEE Trans Med Imaging 39(5), 1380-1391 (2020)"
+    url: https://doi.org/10.1109/TMI.2019.2947628
+    kind: paper
+    accessed: 2026-12-19
+  - key: hovernet-preprint
+    title: "Graham S. et al. HoVer-Net: Simultaneous Segmentation and Classification of Nuclei in Multi-Tissue Histology Images (arXiv 1812.06499 v4)"
+    url: https://arxiv.org/abs/1812.06499v4
+    kind: preprint
+    accessed: 2026-12-19

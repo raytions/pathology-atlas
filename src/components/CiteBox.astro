@@ -1,0 +1,66 @@
+---
+import { buildBibtex, buildPlainCitation, type CitationSource } from '../lib/citation';
+
+interface Props {
+  id: string;
+  title: string;
+  year?: number;
+  venue?: string;
+  primary?: CitationSource;
+}
+
+const { id, title, year, venue, primary } = Astro.props;
+const bibtex = buildBibtex({ id, title, year, venue, primary });
+const plain = buildPlainCitation({ id, title, year, venue, primary });
+---
+
+<section aria-labelledby="cite-h" class="rule-t mt-12 pt-6">
+  <div class="flex flex-wrap items-baseline justify-between gap-2">
+    <h2 id="cite-h" class="text-2xl">Cite primary source</h2>
+    <div class="flex items-center gap-2 text-xs">
+      <button
+        type="button"
+        class="cite-copy cursor-pointer border border-rule bg-card px-2.5 py-1 text-ink-2 transition-colors hover:border-hema hover:text-hema"
+        data-copy-target="bibtex"
+      >
+        Copy BibTeX
+      </button>
+      <button
+        type="button"
+        class="cite-copy cursor-pointer border border-rule bg-card px-2.5 py-1 text-ink-2 transition-colors hover:border-hema hover:text-hema"
+        data-copy-target="plain"
+      >
+        Copy plain
+      </button>
+      <span class="cite-status text-xs text-moss" aria-live="polite"></span>
+    </div>
+  </div>
+  <p class="mt-1 text-xs text-ink-3">
+    Generated from the verified primary source metadata above; verify author list and bibliographic fields against the publisher page before submission.
+  </p>
+  <pre class="mt-3 overflow-x-auto border border-rule bg-card p-4 font-mono text-xs leading-relaxed text-ink" data-cite-bibtex>{bibtex}</pre>
+  <p class="sr-only" data-cite-plain>{plain}</p>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.cite-copy').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const box = btn.closest('section');
+      if (!box) return;
+      const target = btn.dataset.copyTarget;
+      const el = target === 'plain' ? box.querySelector('[data-cite-plain]') : box.querySelector('[data-cite-bibtex]');
+      const status = box.querySelector('.cite-status');
+      const text = el?.textContent?.trim() ?? '';
+      if (!text) return;
+      try {
+        await navigator.clipboard.writeText(text);
+        if (status) {
+          status.textContent = target === 'plain' ? 'Plain citation copied' : 'BibTeX copied';
+          window.setTimeout(() => { status.textContent = ''; }, 2400);
+        }
+      } catch {
+        if (status) status.textContent = 'Select and copy manually';
+      }
+    });
+  });
+</script>

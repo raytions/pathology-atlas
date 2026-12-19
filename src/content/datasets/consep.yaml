@@ -1,0 +1,49 @@
+id: consep
+title: CoNSeP (Colorectal Nuclear Segmentation and Phenotypes)
+aliases: [CoNSeP]
+summary: >-
+  An H&E colorectal adenocarcinoma benchmark introduced with HoVer-Net, comprising 41 tiles
+  (1,000 x 1,000 px at 40x) from University Hospitals Coventry and Warwickshire with 24,319
+  exhaustively segmented and typed nuclei. Widely used to benchmark simultaneous nuclear instance
+  segmentation and classification as well as self-supervised backbone transfer.
+organs: [colorectum]
+diseases: [colorectal-cancer]
+tasks: [colonic-nucleus-segmentation]
+specimen: H&E colorectal adenocarcinoma image tiles (1,000 x 1,000 px) scanned at 40x (0.25 µm/px) at University Hospitals Coventry and Warwickshire (UHCW), covering stroma, glands, muscle, collagen, adipose and tumour.
+stains: [he]
+data_units: [roi]
+annotation_granularity: [instance-mask]
+scale:
+  rois:
+    value: 41
+    source: hovernet-preprint
+    note: 41 H&E tiles (1,000 x 1,000 px) containing 24,319 exhaustively segmented and class-labelled nuclei (Table II of arXiv 1812.06499 v4).
+version:
+  value: HoVer-Net 2019 release (Medical Image Analysis 58, 101563)
+  source: hovernet-paper
+splits:
+  value: Official train / test split of the 41 tiles (27 training / 14 test in the released archive; arXiv v4 p.8 prints "26 and 14").
+  source: hovernet-preprint
+evaluation_protocol:
+  value: Nuclear instance segmentation (Dice, AJI, DQ, SQ, bPQ) and multi-class nuclear typing (mPQ and per-class F1 across grouped cell phenotypes).
+  source: hovernet-preprint
+official_url: https://doi.org/10.1016/j.media.2019.101563
+primary_paper: hovernet-paper
+limitations:
+  - value: Single-centre cohort (UHCW) with 41 tiles; several fine-grained classes are commonly merged into four broader groups (epithelial, inflammatory, spindle-shaped, miscellaneous) during evaluation.
+    source: hovernet-preprint
+  - value: Access route and dataset licence remain unverified because the Warwick TIA CoNSeP download page redirected to an institutional login on 2026-12-19.
+    source: hovernet-paper
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: hovernet-paper
+    title: "Graham S. et al. HoVer-Net: Simultaneous segmentation and classification of nuclei in multi-tissue histology images. Med Image Anal 58, 101563 (2019)"
+    url: https://doi.org/10.1016/j.media.2019.101563
+    kind: paper
+    accessed: 2026-12-19
+  - key: hovernet-preprint
+    title: "Graham S. et al. HoVer-Net: Simultaneous Segmentation and Classification of Nuclei in Multi-Tissue Histology Images (arXiv 1812.06499 v4)"
+    url: https://arxiv.org/abs/1812.06499v4
+    kind: preprint
+    accessed: 2026-12-19

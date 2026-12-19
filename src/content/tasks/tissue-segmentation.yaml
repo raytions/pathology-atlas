@@ -1,0 +1,17 @@
+id: tissue-segmentation
+title: Tissue & tumour region segmentation
+scope: general
+broader: []
+prediction_target: Pixel- or region-level semantic masks delineating tumour, viable tumour or tissue compartments on H&E tiles and whole-slide images.
+summary: >-
+  Dense semantic segmentation of anatomical tissue compartments or tumour extent on H&E histology
+  (distinct from individual nucleus instance segmentation). Evaluated with Dice, Jaccard / IoU or
+  challenge-specific tumour-burden metrics.
+review_status: verified
+last_verified: 2026-12-19
+sources:
+  - key: paip2019-paper
+    title: "Kim Y. J. et al. PAIP 2019: Liver cancer segmentation challenge. Med Image Anal 67, 101854 (2021)"
+    url: https://doi.org/10.1016/j.media.2020.101854
+    kind: paper
+    accessed: 2026-12-19
